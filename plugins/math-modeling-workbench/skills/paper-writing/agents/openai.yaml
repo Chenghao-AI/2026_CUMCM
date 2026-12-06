@@ -1,0 +1,4 @@
+interface:
+  display_name: "建模论文写作"
+  short_description: "生成证据完整的正文、附录和支撑材料"
+  default_prompt: "使用 $paper-writing 从已验证产物撰写或检查数学建模论文。"

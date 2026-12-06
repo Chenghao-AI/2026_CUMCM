@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型设计与实现"
+  short_description: "机理推导、主算法、独立复核与可辨识性检查"
+  default_prompt: "使用 $model-development 设计并实现可验证的数学模型。"

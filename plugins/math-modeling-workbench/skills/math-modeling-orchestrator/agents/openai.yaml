@@ -1,0 +1,4 @@
+interface:
+  display_name: "数学建模总控"
+  short_description: "从新赛题自动推进语义审计、建模、论文与支撑包"
+  default_prompt: "使用 $math-modeling-orchestrator 读取我提供的新赛题及附件，自动建立项目并端到端推进；在优化前审计目标与约束，在最终交付前完成论文、附录、逐页视觉检查和独立复审。"

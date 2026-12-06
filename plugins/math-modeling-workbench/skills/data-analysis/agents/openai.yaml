@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据审计与探索"
+  short_description: "检查数据质量并生成可复现的处理链"
+  default_prompt: "使用 $data-analysis 审计赛题数据并建立预处理流程。"

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "workload_class": "unknown",
+  "kernel_type": "unknown",
+  "parameter_dimension": null,
+  "estimated_evaluations": null,
+  "estimated_memory_per_worker_mb": 512,
+  "estimated_runtime_minutes": null,
+  "vectorizable": null,
+  "differentiable": null,
+  "branch_heavy": null,
+  "gpu_allowed": true,
+  "final_fidelity": "unknown",
+  "notes": "Complete after framing and literature research, before expensive modeling runs."
+}

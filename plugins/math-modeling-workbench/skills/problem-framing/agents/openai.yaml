@@ -1,0 +1,4 @@
+interface:
+  display_name: "赛题解析与路线设计"
+  short_description: "重述问题、审计假设并比较候选模型"
+  default_prompt: "使用 $problem-framing 分析赛题并生成候选建模路线。"

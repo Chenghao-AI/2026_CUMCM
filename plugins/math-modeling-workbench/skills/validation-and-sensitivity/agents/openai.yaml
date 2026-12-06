@@ -1,0 +1,4 @@
+interface:
+  display_name: "验证与敏感性分析"
+  short_description: "基线、误差、稳健性、消融和极端场景检查"
+  default_prompt: "使用 $validation-and-sensitivity 验证主模型并检查结论稳健性。"

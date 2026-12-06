@@ -1,0 +1,143 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=windows]{ctexart}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx,float,caption}
+\usepackage{fancyhdr,enumitem,listings,url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\linespread{1.28}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+
+\ctexset{
+  section={name={},number=\arabic{section},format=\centering\heiti\zihao{4},beforeskip=1.1ex,afterskip=.8ex},
+  subsection={name={},number=\thesection.\arabic{subsection},format=\heiti\zihao{-4},beforeskip=.9ex,afterskip=.5ex},
+  subsubsection={name={},number=\thesubsection.\arabic{subsubsection},format=\heiti\zihao{5},beforeskip=.7ex,afterskip=.3ex}
+}
+
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 全国大学生数学建模竞赛}
+\fancyhead[R]{\small {{PROJECT_NAME}}}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\lstset{basicstyle=\ttfamily\scriptsize,numbers=left,numberstyle=\tiny,frame=single,
+  breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\zihao{2}\bfseries {{PROJECT_NAME}}\par}
+\end{center}
+\vspace{0.8em}
+\begin{center}{\heiti\zihao{4}\bfseries 摘\quad 要}\end{center}
+
+% 摘要应从 problem-brief 与 claim-evidence-matrix 动态取得问题数量，依题目顺序一问一段说明模型、算法、确定数值与决定性验证，版面接近满页但不得溢出。
+% 每段使用 \textbf{问题...：}；纯文本数值用 \textbf{...}，数学环境中的决定性数值必须用 \bm{...} 或局部 \boldmath，不能写成无效的 \textbf{$...$}；最终 PDF 将执行字体级检查。
+% 先给题目要求的明确模型内答案，再说明敏感性；不得用区间或模糊措辞替代点答案。
+【待以已登记实验结果填写约一页摘要，不得写入未经验证的数值。】
+
+\noindent\textbf{关键词：}【4--6 个关键词】
+
+\clearpage
+
+\section{问题背景与重述}
+\subsection{问题背景}
+【说明现实背景、研究对象与建模意义，并为外部事实给出已核验引用。】
+
+\subsection{问题重述}
+【按题目要求逐项重述输出，不提前混入求解。】
+
+\section{问题分析}
+\subsection{逐问分析}
+【按题面实际问题数量展开为“问题一的分析、问题二的分析、……”，逐问指出机理、难点、拟采用的模型、算法和检验；不得保留不存在的问题或漏掉后续问题。】
+
+\section{模型假设}
+【每条假设写明必要性、偏差方向和后续检验。】
+
+\section{符号说明}
+\begin{table}[H]
+  \centering
+  \caption{主要符号说明}
+  \begin{tabularx}{0.90\textwidth}{c X c}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    【符号】 & 【含义】 & 【单位】 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{模型建立与求解}
+\subsection{各子问题：模型建立与求解}
+【按题面实际问题数量为每一问复制下列完整闭环。】
+\subsubsection{理论基础与模型建立}
+【说明公式来自何种定律或已核验文献；给出关键中间步骤、符号、量纲、边界条件与极限退化。】
+
+\subsubsection{求解算法}
+【写明输入、初始化、约束、更新、停止条件与输出。多阶段或分支算法须加入与代码一致的 TikZ 流程图，并给出收敛轨迹或条件剖面。】
+
+\subsubsection{结果及可靠性分析}
+【给出注册实验结果、独立或不同偏差复核、误差与直接答案。】
+
+【每问保持“机理—公式—算法—结果—复核—可靠性—答案”的完整闭环；对有序输出先再现全域趋势、尾部、平台、收敛或转折，再讨论局部指标。】
+
+\section{模型检验及合理性分析}
+\subsection{基线与独立检验}
+【与透明基线及不同误差通道的复核路线比较。】
+
+\subsection{稳健性与敏感性分析}
+【区分置信区间、重采样波动、求解器稳定性和参数敏感性包络。】
+
+\subsection{整体趋势一致性检验}
+【明确观测与计算在全域趋势、收敛、平台、尾部、转折、分区和组间次序上的一致性。失败则返回模型而不是文字解释。】
+
+\subsection{实验矩阵与证据闭环}
+【登记基线、主模型、异源复核、敏感性、消融、连续留出和失败案例；说明每幅分析图支持的具体判断。】
+
+\section{模型评价与展望}
+\subsection{模型优点}
+【只写有证据支持的优点。】
+
+\subsection{模型局限}
+【说明何时失效及缺少的外部验证。】
+
+\subsection{改进与推广}
+【给出能对应局限的具体改进。】
+
+\subsection{主要结论}
+【按题目顺序逐项回答并给出精度、单位和适用边界。】
+
+\section{物理常数与模型参数}
+【仅在需要时保留；区分固定、拟合、决策和派生参数，并标注来源。】
+
+\begin{thebibliography}{99}
+  \bibitem{placeholder} 【只加入 sources/source-registry.csv 中已核验且正文实际引用的来源。】
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{附录\Alph{section}}
+\section{支撑材料说明}
+【列出支撑材料中的文件、作用和哈希；与 manifest 及压缩包一致。】
+
+\section{完整源程序}
+% 示例：\lstinputlisting[language=Python,caption={主程序}]{../models/src/main.py}
+【按竞赛规则加入全部完整、可运行源程序；不要用代码截图或节选代替。】
+
+\end{document}

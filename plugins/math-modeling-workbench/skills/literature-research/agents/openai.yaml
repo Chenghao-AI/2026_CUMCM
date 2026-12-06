@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献检索与证据管理"
+  short_description: "Search and verify papers, datasets, and citations"
+  default_prompt: "Use $literature-research to find, verify, and register literature for this modeling project."

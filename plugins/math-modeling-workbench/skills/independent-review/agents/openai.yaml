@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立盲审"
+  short_description: "审计模型证据、官方格式、附录和复现材料"
+  default_prompt: "使用 $independent-review 对当前数学建模论文执行独立盲审。"

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "profile_path": "state/compute-profile.json",
+  "requirements_path": "analysis/compute-requirements.json",
+  "selected_backend": "unselected",
+  "backend_reason": "",
+  "cpu_workers": 1,
+  "threads_per_worker": 1,
+  "memory_reserve_gb": 3.0,
+  "memory_hard_floor_gb": 1.0,
+  "gpu_memory_reserve_mb": 768,
+  "batch_size": null,
+  "representative_benchmark_required": false,
+  "representative_benchmark_path": "",
+  "final_recompute_experiment_id": "",
+  "algorithmic_acceleration": [],
+  "warnings": []
+}

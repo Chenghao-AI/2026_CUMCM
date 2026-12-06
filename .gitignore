@@ -1,0 +1,17 @@
+# 依赖与缓存
+.deps/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+
+# 临时目录与工具缓存
+tmp/
+transfer/
+.agents/
+.codex/
+Thumbs.db
+desktop.ini

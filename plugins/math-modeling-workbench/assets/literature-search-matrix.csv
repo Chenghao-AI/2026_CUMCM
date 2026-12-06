@@ -1,0 +1,6 @@
+need_id,subproblem,need_type,query_zh,query_en,exact_query,discovery_routes,chain_search,key_source_ids,status,evidence_gap,model_impact,saturation_evidence
+LIT001,all,exact-near-exact,,,,,,,,,,
+LIT002,all,mechanism-experiment,,,,,,,,,,
+LIT003,all,method-algorithm,,,,,,,,,,
+LIT004,all,parameter-data-standard,,,,,,,,,,
+LIT005,all,validation-failure,,,,,,,,,,

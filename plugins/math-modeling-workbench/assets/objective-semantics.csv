@@ -1,0 +1,1 @@
+metric_id,subproblem,metric_name,event_predicate,evaluation_domain,quantifier_order,aggregation_rule,overlap_rule,multi_resource,label_semantics,cross_effect_scope,synthetic_case,synthetic_expected,implementation_path,test_experiment_ids,status,notes
