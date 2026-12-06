@@ -1,0 +1,19 @@
+{
+  "geometry": {"length_m": 0.25, "radius_m": 0.02},
+  "initial": {"temperature_c": 28.0, "moisture_dry_basis": 2.55},
+  "transfer": {"heat_w_m2_k": 25.0, "mass_m_s": 8e-7},
+  "environment_tail": "hold_last_observation",
+  "moisture_boundary": "robin",
+  "temperature_boundaries": ["convective", "convective_with_latent"],
+  "latent_heat_model": "IAPWS-consistent linear approximation, 2.5008e6-2360*T_C J/kg",
+  "solver": {
+    "method": "BDF",
+    "rtol": 1e-6,
+    "atol_temperature": 1e-7,
+    "atol_moisture": 1e-9,
+    "production_nodes": 101,
+    "max_step_s": 120.0
+  },
+  "drying_threshold": {"value": 0.15, "predicate": "max_r_C_strictly_less_than_value"},
+  "output": {"fixed_radius_step_m": 0.001, "q1_time_step_s": 1, "q2_time_step_s": 1, "q3_q4_time_step_s": 60}
+}

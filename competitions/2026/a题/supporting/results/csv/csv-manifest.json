@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "rows": {
+    "result1": 1800,
+    "result2": 205842,
+    "result3": 3431,
+    "result4": 3050
+  },
+  "columns": {
+    "result1": 22,
+    "result2": 22,
+    "result3": 22,
+    "result4": 22
+  },
+  "finish_time_s": {
+    "q3": 205841.6014045372,
+    "q4": 182958.8885397929
+  },
+  "last_times_s": {
+    "result1": 1800.0,
+    "result2": 205841.6014045372,
+    "result3": 205841.6014045372,
+    "result4": 182958.8885397929
+  },
+  "runtime_s": 34.2229642868042
+}

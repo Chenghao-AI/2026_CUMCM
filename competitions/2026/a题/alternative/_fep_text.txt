@@ -1,0 +1,771 @@
+
+===== PAGE 1 =====
+Food Engineering Progress. 
+Vol. 3, No. 1 ，뀐P‘ 15‘ 21 (1999) 
+인삼 열풍건조시 템퍼링 과정의 영향에 관한 수치해석적 연구 
+검명호 · 검철수 · 벅송제 · 이종호 
+전북대학교 농과대학 농업기계공학과 
+Numerical Study of Tempering Effect on Hot-air Drying of Ginseng 
+Myoung Ho Kim, Chul Soo Kim, Seung Je Park and Chong Ho Lee 
+Department 01 Agricultural Machinery Engineering, Chonbuk National University 
+Abstract 
+Effects of tempering practice on Ginseng drying was evaluated from a simulation study. Ginseng drying 
+process was first modeled and corresponding implicit finite difference equations were formulated and solved 
+for the moisture contents. Drying time, drying rate, and energy consumption was calculated from the 
+simulation results on a continuous hot-air drying and three cyclic drying where a period consis피19 of 30 min 
+drying phase and subsequent tempering phase of 30, 60, and 90 min, respectively, is repeated throughout the 
+entire process. The diffusion type simulation model provided a satisfactory prediction of Ginseng drying. 
+Model predictability, however, was likely to improve if the effective moisture d뼈lsivity would be further 
+refined. Total drying time increased as the time ratio of tempering to drying phase increased, but not 
+necess따ily proportionally. Energy consumption decreased as the time ratio of tempering to drying phase 
+increased since a majority of energy was consumed to heat the drying air required in the drying phases. 
+Overall drying rate was not affected by either the existence or the length of tempering phase, although it is 
+expected to increase due to a uniform moisture gradient achievable during tempering. Assumption of 
+tempering being a practice of passing unheated air through the thin-layer of Ginseng is believed to have 
+something to do with this finding. 
+Key words: Ginseng, hot-air drying, tempering, numerical analysis, simulation 
+서 
+론 
+농산물， 특히 곡류의 건조에 있어서 건조속도의 증 
+가， 소요 에너지의 절감， 피건조물의 품질 열화 방지 
+퉁을 위해 많은 노력이 기울여지고 있다. 이들은 건조 
+공정의 물리적 현상 자체를 보다 더 잘 이해함으로써 
+건조의 효율성을 높이려는 최적화， 자동 제어를 포함 
+한 건조공정의 자동화 및 기계화， 새로운 건조방식의 
+개발， 그리고 기존 건조공정의 수정을 통한 건조방법 
+의 개선이라는 네 가지로 대분할 수 있다. 건조방법의 
+개선과 관련하여 템퍼링 (tempering)은 공기흐름이 없 
+는 공간 내에 피건조물을 일정시간 거치하는 조작을 
+의미하며， 그 방법에 따라 피건조물과 외부대기 간의 
+열 및 물질전달이 모두 차단되거나 또는 물질전달만 
+이 차단되게 된다. 광의의 댐퍼링은 가온이나 가습을 
+행하지 않은 상온상태의 공기를 열풍건조 도중 피건 
+Corresponding author: Myoung Ho Kim, Department of 
+Agricultur외 Machinery 암19inee미19， 다lOnbuk National Univ-
+ersity, Chonju, Chonbuk 561-756, Korea 
+15 
+조물에 일정시간 저속으로 송풍함을 뜻하기도 하며 
+(Ezeike와 Otten, 1981), 이 러한 댐퍼 령의 효과로는 건 
+조 도중 또는 건조 완료 후 피건조물의 균열발생 감 
+소， 후속 공정에서의 건조속도 증가 및 이로 인한 전 
+체적인 건조 소요에너지의 감소 퉁이 보고되고 있다 
+(Brooker et aL, 1992; Gustafson et al., 1983; Velupillai와 
+Verma, 1986). 
+농산물 및 식품의 건조 중 함수율 변화를 기술하는 
+model은 크게 두 종류로 분류된다. 보통 건조방정식이 
+라 부르는 실험식들이 그 첫 번째 부류로서， Page 
+model, 유사확산형 model, Thompson model, Wang 
+model 퉁이 이에 속하며(Jayas et al., 1991), 피건조물 
+의 평균함수율 또는 함수율비와 건조시간 간의 관계 
+를 표시 
+하기 때 문에 포괄적 
+인 건조식 (lumped drying 
+equation)이 라고도 한다. 거의 모든 건조방정식들은 두 
+개 이상의 매개변수를 포함하고 있는데， 이들은 실제 
+건조실험치에 대한 회귀분석을 거쳐 건조공기의 온 
+도， 상대습도， 풍속 둥과 같은 건조요인들의 함수로서 
+결정된다. 
+
+
+===== PAGE 2 =====
+산업식품공학 제 3 권 제 1 호 (1999) 
+:온도("q 
+: 건조공기의 온도("q 
+:시간(se이 
+: 차분화된 반경방향 거리를 정의하기 위해 사 
+용된지수 
+: 차분화된 건조시간을 정의하기 위해 사용된 
+지수 
+@지배방정식 
+뽑=않[다tt<T， M)r 뿔] 
+·m 
+T 
+T 
+t 
+·I 
+@초기조건및경계조건 
+dM 
+t=O, M=Mj ; r=O, ~~.~ =0; r=R, M= Meπ떠"rh때) 
+dr 
+상기 편미분방정식의 해인 건조 중 인삼의 함수율 M 
+(r，t솜 Crank-Nicho1son method를 이 용， 지 
+배 방정 식 을 
+다음의 차분근사식으로 변환시켜 구하였다. 건조 시 
+료인 원형 인삼의 직경은 대편으로 간주되는 약 26 
+mm로 가정하였고，&-과 ðt의 값으로는 각각 1.2 mm 
+와 30 sec를 사용하였다. 반경방향으로의 대칭성에 따 
+라 총 12개의 격자점을 인삼 중심부 
+(i=l)로부터 표면 
+(i=n)까지 동간격으로 설정하였으며， 이들 위치에서의 
+함수율은 아래의 연립방정식을 수치해석적으로 뚫으 
+로써 구하였다. 
+분산형 건조식 
+(며s미buted drying equation)은 피건조 
+물 내부에서의 수분이동을 지배하는 확산， 모세관흐 
+름， 증발-응축， 유출， 포와젤 유동과 같은 물리적 현상 
+에 대한 수학적 기술로부터 출발하여 유도된 건조 
+mode1로서 앞에서 언급한 건조실험식들보다는 더욱 
+논리적 인 준거를 가진다고 할 수 있다(Waananen et 
+al., 1993). 분산형 건조 mode1은 보통 포물선형 면미 
+분방정식의 형태를 가지므로 거의 모든 경우에 수치 
+해석적 풀이가 요구된다는 단점은 있지만 경계조건과 
+건조방법이 다른다양한건조과정들에의 적용성이 뛰 
+어나며 건조 중 피건조물의 온도가 비정상상태인 경 
+우도 손쉽게 다룰 수 있다는 장점을 갖고 있다. 또한， 
+평균함수율 뿐만 아니라 피건조물 내부 함수율 구배 
+의 예측이 가능하며， 주요 건조요인들이 건조에 미치 
+는 영향도 어느 정도 파악할 수 있다. 
+새로운 건조기법과 건조기의 개발， 그리고 건조기 
+의 효율적 운전과 관련한 연구에 이같은 장점을 가진 
+건조 mode1이 사용된다면 큰 도움이 되리 라 판단되어 
+본 연구에서는， 건조 중의 수분전달을 확산현상으로 
+해석한 인삼 열풍건조의 sim비ation too1을 개발하여 
+그 유용성을 검토하고， 또 이를 이용하여， 인삼의 열풍 
+건조 공정에 도입한 댐퍼령 과정이 전체 건조시간과 
+소요에너지에 미치는 영향을 이론적으로 분석하고자 
+하였다. 
+16 
+CD i=2, . ", n-1에 대해서는， 
+-ß폈) 
+(De잃+1 쐐 
++{1 +2輔+1}때+1 
+-ß(펼)꽤+1 쐐 
+=ß(펀) 
+(De꽤1+ 때(De잃}Mi 
++ß(펀)(D돼찌1 
+(여기서 P=g」L)
+(L1r)2 J 
+@i=l (즉， r=O)에서는， 
+{1+4ß(D，꽤I}Mt
+l _4αD폐+IM~+1 
+=4ß(De삶 
+M~+{1-4ß(D꽤)Mi 
+재료 및 방법 
+해석적 모텔의 차분근사화와 수치해석 
+인삼의 열풍건조를 다음과 같은 해석적 mode1로 먼 
+저 표시하였다. 즉， 건조는 퉁온과정으로 이휘지며， 건 
+조과정 중의 수분전달현상은 Fickian 확산식으로 기술 
+될 수 있고 수분은 반경방향으로만 이통한다고 가정 
+하였다.또한，본연구에서 인삼의 댐퍼링은상온저속 
+통풍 조작을 통하여 행한다고 상정하였으므로， 댐퍼 
+링 과정 역시 통일한 mode1로써 해석하였다. 해석적 
+mode1 및 차분근사식의 기술에 쓰인 각 기호와 첨자 
+에 대한 설명은 다음과 같다. 
+@ i=n (즉， r=R)에서 
+는， 경 계조건 M=M.로부터 , M!= 
+M, (rh"", T,,,) 
+상기 mode1의 적합성은 함수율 예측치와 실제 실 
+: 유효수분확산계수(m
+2
+/s) 
+: 함수율(건량기준， 소수) (-) 
+:평형함수율(-) 
+:초기함수율(-) 
+:반지름(m) 
+:반경방향거리(m) 
+: 건조콩기의 상대습도(-) 
+f 
+t 
+g 
+M 
+M 
+M 
+R 
+r 
+rh", 
+
+
+===== PAGE 3 =====
+인삼 열풍건조시 템퍼링 과정의 영향에 관한 수치해석적 연구 
+험치(최병민 둥， 1 992a)를 비교， 평균상대오차율(mean 
+relative percentage deviation) P를 계산하여 검증하였 
+다. 또， 최병민 퉁(1992a)의 유사확산형 건조실험식에 
+의한 예측치와의 상대비교도 실시하였다. 아래와 같 
+이 정의된 평균상대오차율은， 인삼의 건조실험치 중 
+에서 건조과정의 대부분이라 볼 수 있는 습량기준 함 
+수율 65%에서 20%까지의 범위에 한하여 측정 함수율 
+과 건조 model에 의하여 예측된 함수율과의 잔차를 
+측정치로 나누어 표준화시킨 후， 그 평균치를 계산하 
+여 백분율화한것이다 
+1 ~ IY-Y ’| 
+P(%) = 100x 감
+1'" 
+~ I 
+여기서， Y, Y’:각각실측및 예측함수율 
+N: 측정치의 갯수 
+필요물성의결정 
+윗 식의 풀이를 위해서는 인삼의 유효수분확산계수 
+Dot!(T，M)와 평형함수율 M，(T，;" rh，;，)가 필요하며， 본 연 
+구에서는 다음 값들을 사용하였다. 
+1) 유효수분확산계수 Don(T,M): 유효수분확산계수 
+Deff는 함수율비 MR과 건조시간 
+t간의 관계를 이용한 
+slope법으로 구하였다. 즉， Fick’s law로 기술되는 원통 
+형 물체에서의 수분확산현상의 해는 다음과 같다. 
+MR= 설exp냄많
+l 
+n=1 따 I ,- Rl I 
+여기서 R.，는 인삼몸통의 반경 , β1은 1차 
+Bessel함수의 
+근이며， 위의 무한급수로 주어진 해는 건조시간 t가 
+커지면 첫째 항만으로도 충분히 근사화할 수 있다. 즉， 
+첫째 항만을 취하고 양변을 
+In로 변환시키면 윗 식은 
+다음과 같은 형태를 갖게 되어， In MR과 
+t간의 건조곡 
+선의 기울기로부터 D빠를 계산할 수 있게 된다. 
+D_와 
+In MR = -2.124 - 5.783-푸」 
+Rt 
+위와 같은 
+slope법은 대개 도해적으로 사용되어 D，jf가 
+구해지지만， 본 연구에서는 인삼의 건조곡선을 崔동 
+(1992a)이 추천한 다음의 유사확산형 건조실험식을 사 
+용하여 수식화한후，해석적인 방법으로써 Deff를결정 
+하였다. 
+MR = Aexp( -kt) 
+여기서，A와 
+k는 각각 인삼의 직경， 건조공기의 온 
+도， 상대습도로 표시된 매개변수 
+17 
+유효수분확산계수는 보통 온도와 함수율에 따라 변화 
+한다고 알려져 있으므로， 어떤 한 건조온도에서 얻어 
+진 건조곡선에 대해 건량기준 함수율 0.2-2.5 범위 내 
+의 5개 함수율 수준에서 그 기울기 값을 계산하였으 
+며， 이들에 대해 회귀분석을 실시하여 아래와 같은 
+D，jf.의 회귀식을 구하였다. 
+De와r，M) = -0.2123 x 10-5 + 0.1397 x 1~ 
+-0.1344 X 10-8’f2 + 0.5525 X 10-11'f3 
+여기서，D"，: 인삼의 유효수분확산계수(m깨r) 
+T: 온도("C) 
+2) 평형합수율 M,(T,;" rh,;,): 평형함수율은 아래와 같 
+은 Oswin model로 표시된 崔동 
+(1992b)의 결과를 사 
+용하였다. 
+Meπaiv rh,,;,.) 
+(0.1272 - 0.000742 Tair) 
+(-)OA1M-O뻐3없L 
+rhair 
+1-rhair 
+여 기서 , M,: 평 형함수율(db ， dec) 
+T,;,: 공기의 온도(OC) 
+rh,;,: 공기의 상대습도(dec) 
+인삼 건조과정의 시률레이션 
+인삼의 열풍건조에 미치는 댐퍼링 과정의 영향을조 
+사하고자 각각 
+30분 열풍건조+30분 템퍼링，30분 열풍 
+건조+6Q.분 댐퍼링，
+30분 열풍건조+90분 댐퍼링을 반 
+복하여 약 30% (습량기준)의 최종 함수율까지 인삼을 
+건조시키는 세 가지 간헐건조법을 상정하였다. 이 때， 
+열풍건조 과정과 댐퍼링 파정에서의 건조조건은 각각 
+공기온도 50"C, 상대습도 45% 및 공기온도 20"C, 상대 
+습도 60%로 가정하였다. 이들과 비교목적으로 온도 
+50
+0C, 상대습도 45%의 열풍을 연속 사용하는 관행 건 
+조법에 대한 분석 역시 실시하였다. 건조 소요에너지 
+의 분석을 위해서 상용화된 회분식 선반형 건조기를 
+사용한다고 가정했으며， 이 경우 열풍은 직접연소식 
+석유 버너와 도풍관 붙이 축류 팬(풍량 100 m3/min, 발 
+생 정 압 20 mmHg, 팬 효율 0.65, 전통기 효율 
+0.75)에 
+의해 공급되는 것으로 가정하였다. 전체 건조 소요에 
+너지는 건조공기의 가열과 팬 구동에 필요한 에너지이 
+며 이들은 다음 식에 의해 계산되었다. 
+π
+ω
+ A
+없
+ 
+「
+냐
+ 
+Q-” 
+n
+μ
+ 
+-
+따
+ 
+얘
+ 
+; 
+κ
+W
+ 
+F
+잃
+ 
+
+
+===== PAGE 4 =====
+18 
+산업식품공학 제 3 권 제 1 호 (1999) 
+여기서， q",: 공기 가열 에너지(kJ) 
+Er",: 팬 구동 에너지 (kJ) 
+p.": 공기의 밀도(kg!m') 
+Q: 풍량(m'/s) 
+c.,: 공기의 비열에/ kgoC) 
+1'/ ... , 1'/motm: 팬 및 팬 구동모터의 효율 
+L1T: 건조공기의 온도 
+증가량("c) 
+L1p: 팬의 발생 정 압(mm Hg) 
+t: 시간(sec) 
+월과및고찰 
+인삼 열풍건조의 simulation model 개발 
+본 연구에서 개 발한 인삼 열풍건조의 simulation 
+model에 의 한 함수율 예측치 와 최 병 민 퉁(1992a)이 구 
+한 유사확산형 건조방정식에 의한 예측치 및 실험치 
+를 Figs. 1-3에 비교하여 나타내었다. Fig. 1에서와 같 
+이 건조 공기온도 30
+0C, 상대습도 45%의 조건에서는 
+본 연구에서 개발한 simulation model은 함수율을 실 
+제 측정치보다 낮게， 유사확산형 건조방정식은 실험 
+치보다 높게 예측하였다. Fig. 
+2는 건조 공기온도 
+50
+0C, 상대습도 45%의 경우로서， simulation model과 
+실험식 공히 만족할 만한 예측성능을 보여주었으며， 
+특히 simulation model의 경우 건조시작 
+8시간 이후부 
+터는 실험치와 거의 통일한 예측치를 보여주었다. 일 
+반적으로 유사확산형 건조방정식은 건조말기에는 정 
+확도가 높지만 건조초기에 큰 오차를 보인다고 알려 
+져 있는데， Fig. 2에 나타낸 건조초기 약 
+5시간 동안의 
+3.0 
+-- pn:sett tmdd 
+.. A짜ox. 빼ffiIIionm피d 
+x 
+Experimmt퍼 빼ta 
+ι
+”
+ 
+”x 
+·x 
+” x 
+. ‘( 
+j 
+>(
+ι
+ 
+x 
+·x 
+사
+ 
+x 
+·V( 
+1 x 
+·x 
+• X 
+L. x 
+·x 
+” x 
+• 
+><
+” 
+x 
+·x 
+·x 
+시
+ 
+X 
+. x 
+사
+ 
+X 
+·V( 
+•• x 
+• x 
+··% 
+• x 
+.JX 
+ι
+〈
+& 
+0.0 0481216
+찌찌
+28 
+32 
+36 
+Qying tirne (hr) 
+댄g. 1. Comparison between predicted and measured 
+moisture contents during Ginseng drying (TaIr=30
+uC, 
+rh .... =45%). 
+3.0 
+훌 20~Xx 
+뼈
+ 빼
+ 
+離
+빼
+ 
+椰
+빼
+ 
+0.0 o 
+4 
+8 
+12 
+~ ~ ~ 28 
+32 
+36 
+Qying 마ne (hr) 
+Fig. 2. Compa꺼son between predicted and measured 
+moisture contents during Ginseng drying (T ~50oC， 
+야μ，=45%). 
+실측치와 예측치간 비교로부터도 이같은 경향을 재확 
+인할 수 있었다. 비교적 고온인 건조 공기온도 70"C, 상 
+대습도 50%의 조건에서도 거의 전 건조기간의 반에 해 
+당하는 초기 10시간 동안 유사확산형 건조실험식에 의 
+한 예측치는 큰 오차를 보여주었으나， sim띠ation model 
+에 의한 예측치는 건조초기 약간의 오차를 제외하고 
+는 전 건조기간 동안 실제 실험치와 잘 일치하였다 
+(Fig.3). 
+평균상대오차율을사용하여 이상의 3가지 건조조건 
+하에서 함수율 예측의 정확도를 조사한 결과， 유사확 
+산형의 건조식은 각각 8.9, 13.2, 18.5% (평균 13.5%), 
+본 연구에서 사용한 분산형 건조 model은 각각 14.6, 
+3.0 
+훌 20센x 
+--Pr훌art roode1 
+"'AAXOκ ‘뼈l엌m roode1 
+x 
+당perillDl빼 뼈1& 
+0.0 
+O 
+8 
+12 
+16 
+20 
+~ 
+다ying tirne (hr) 
+댄19. 3. Comparison between predicted and measured 
+moisture contents during Ginseng drying ('I‘'aIr=70
+uC, 
+r~=50%). 
+4 
+
+
+===== PAGE 5 =====
+19 
+총 건조 소요시간이 연속 건조법에서의 소요시간에 
+비해 정확히 2배，3배， 그리고 
+4배가 아닌 것은 템퍼링 
+구간에서도 상온통풍에 의한 건조가 다소 진행되었기 
+때문으로 생각되며， 분석 결과 건조 소요시간을 기준 
+30+30 찌n 
+3O+(J()뻐n 
+3O+9O min 
+--No ten.，.，ru핑 
++ 
+0 
+x 
+인삼 열풍건조시 템퍼링 과정의 영향에 관한 수치해석적 연구 
+3.0 
+0.0 
+O 
+4.9, 8.6% (명균 9.4%)의 명균상대오차율을 보여 본 
+연구에서 사용된 simulation model이 기존의 유사확산 
+형 건조실험식에 비해 인삼의 실제 건조과정을 더 정 
+확하게 예측할 수 있올 것으로 생각되었다. 
+건조 중의 수분확산현상을 수치해석적으로 풀이할 
+때 요구되는 두 가지 중요한 물성 중 하나인 유효수 
+분확산계수 D'ff는 농산물과 식품의 경우， 온도와는 
+지수함수， 함수율과는 지수함수 또는 선형적인 함수 
+관계가 있다고 보통 알려져 있으나(Jayas et al., 
+1991), 본 연구에서 사용된 인삼의 D'ff값은 온도의 1/ 
+2승에 비례하였지만 함수율에는 좌우되지 않았다. 피 
+건조물의 유효수분확산계수 
+D'ff는 건조와 관련된 가 
+장 중요한 물성 중의 하나라는 사실과 인삼의 경우 
+수분확산계수와 온도， 함수율 간의 관계가 여타 농산 
+물과는 다른 양상이었다는 점을 고려할 때， 인삼의 
+유효수분확산계수 D'ff의 정 밀한 측정과 D'ff값과 온 
+도， 함수율 간의 상관관계에 대한 연구의 필요성이 
+인식되었다. 
+:!) 
+30 
+40 
+~ 
+T여빼 마끼I멤 피ne (br) 
+Fig. 4. Predicted moisture content change witb total 
+drying time for each drying metbod (f‘1r=50.C, 배 
+.... = 
+45%). 
+(
+“
+용
+ ，
+쉽
+)
+ 혐
+톨
+g
+ 
+윌
+훌
+혹
+-
+8 
+12 
+16
+찌찌
+28 
+타lèctive åying 1Ín톨 (11') 
+Fig. 5. pr빼icted moisture content 야an왈 witb etTective 
+drying time for each drying method (T....=50.C, rh‘r= 
+45%). 
+깨 
+36 
+4 
+3O+30rrin 
+3O+(J() rrin 
+3O+9O rrin 
+--No1elqlCring 
+32 
+@ 
+。
+x 
++ 
+10 
+0.0 O 
+1.0 
+3.0 
+O.S 
+2S 
+템펴링효과의분석 
+백삼의 관행 건조법에 따르면 습량기준 약 7S% (건 
+량기준으로는 300%)의 초기 함수율을 가진 수삼은 온 
+도 40-SS.C, 상대습도 40-60%의 열풍에 의해 습량기 
+준 13% (건량기준 14.9%)의 최종 합수율까지 건조되 
+는데， 원료수삼의 직경이 약 2.5 cm일 경우 SS시간이 
+소요된다 (최 병 민 동， 1992a). Fig. 4와 5 및 Table 1은 
+단기간의 열풍건조 구간과 상온통풍 댐퍼링 구간을 
+조합하여 이 과정을 주기적으로 반복하는 간헐건조법 
+을 백삼건조에 사용할 경우， 건조시간과 건조 소요에 
+너지의 예측결과를 나타내고 있다. 
+습량기준 초기 함수율 73% (건량기준으로는 270%) 
+인 원료수삼을 약 23%의 습량기준 함수율(건량기준 
+30%)까지 건조시킬 때， 총 소요시간은 연속 건조의 경 
+우는 
+33.S시간， 열풍건조 구간과 댐퍼 
+링 구간을 
+30분+ 
+30분，30분+60분，30분+90분으로 하여 이를 반복시 
+킨 
+간헐건조의 경우는 각각 SO.5시간，
+62시간 및 68.S시 
+간으로 예측되었다(Fig. 4). 각각의 간헐건조법에서의 
+30+90 min 
+68.5 
+17.5 
+3,823 
+165 
+3,988 
+30+60 min 
+62.0 
+21.0 
+4,588 
+150 
+4,738 
+Table 1. Predicted drying time and energy consumption for each drying method 
+No tempering 
+30+ 30 min 
+33.5 
+50.5 
+33.5 
+25.5 
+7,319 
+5,571 
+81 
+122 
+7,400 
+5,693 
+Total time (hη 
+Active drying time (hr) 
+Energy req’d for heating air α{J) 
+Energy r며’d for fan α{J) 
+Total energy req’d α11) 
+
+
+===== PAGE 6 =====
+20 
+산업식품공학 제 3 권 제 1 호 (1999) 
+으로 하면 간헐건조시 템퍼링 구간이 갖는 건조에의 
+기여도는 열풍 건조구간의 약 1/3에 해당하였다. 
+총 건조 소요시간 중 실제로 
+50"C의 열풍이 가해진 
+유효건조시간은 열풍건조 구간과 템퍼링 구간 간의 
+시간비에 비례하므로， Fig. 5에서와 같이 연속건조의 
+경우는 33.5시간이었고 3가지 간헐건조의 경우는 각 
+각 
+25.5시간，21시간 및 17.5시간이었다. 또한， 건조공 
+기의 가열과 팬 구동에 필요한 단위 시간당 에너지의 
+추정치는 각각 218.5 MJ과 2 .4 M]로서 , 전 건조기 간 
+에 걸쳐 소요되는 송풍 에너지는 열풍건조 구간에서 
+만 계산되는 열 에너지 소요량에 비해 무시할 정도였 
+으므로， Table 1에서와 같이 각 건조방법 간 전체 소요 
+에너지의 비 역시 유효건조시간의 비와 큰 차이를 보 
+이지 않았다. 
+건조와 관련하여 일반적으로 언급되는 댐퍼령의 효 
+과 중 하나로서 피건조물 내부의 함수율 구배 평탄화 
+와 이로 언한 후속 공정에서의 건조속도 증가를 들 수 
+있다. Figs. 6-8은 습량기준 평균 함수율이 각각 60%, 
+45%，33%일 때， 탬퍼링 구간 직후의 해당 열풍 건조 
+구간에서의 건조속도를 예측하여 각 건조방법 별로 
+비교한결과이다. 
+건조가 시작되면 인삼 표면의 함수율은 건조공기의 
+온도와 상대습도에 영향을 받아 일반적으로 매우 낮 
+은 평형함수율 값으로 수렴되며， 이로 인해 상대적으 
+로 표면과 가까운 부분에는 상당한 크기의 건조 추진 
+력이 발생하여 높은 건조속도가 나타나게 된다. 이 러 
+한 경향은 건조가 진행됨에 따라 점차 내부로 전파되 
+고 최고 건조속도를 보이는 위치 역시 인삼의 중앙부 
+쪽으로 이동하며(Fig.6)， 일정 시간 후에는 인삼 내부 
+16 
+훌 4 
+-x- 30+30JIÚn 
+-용- 3o+{j() JIÚn 
+-←-30+90 r피n 
+-→-No 뼈I후JCring 
+0 
+O.OR 
+0.Z7R 
+0.8:깅R 
+O."R 
+R뼈빼location 
+뀐g. 6. Predicted drying rate profiles for each drying 
+methods when M.v.=60% (w.h.). 
+16 
+”“ 
+8 
+4 
+(
+혼
+.
+a
+·정
+a
+e
+ 
+양
+좌
+]
+ 
+-x- 30+30 nin 
+-←3o+{j()마n 
+-용-30+90 r삐n 
+---No~rit훌 
+0 
+O.OR 
+0.Z7R 
+o.sm 
+R뼈i때location 
+Fig. 7. Predicted drying rate protues for each drying 
+methods when M.v.=45% (w.b.). 
+0.8끽R 
+16 
+n 
+g 
+4 
+(
+눌
+럭
+(
+결
+￡
+ 
+일
+밍
+뼈
+김
+%
+a
+ 
+-x- 30+30 뻐n 
+--- 3o+{j() min 
+-송-30+90뼈n 
+-응-}‘o tetqx:rir훌 
+0 
+0.Z7R 
+O."R 
+R빼빼l<x빼m 
+Fig. 8. Predicted drying rate profiles for each drying 
+methods when M •• x=33% (w.b.). 
+0.82R 
+O.OR 
+위치별 건조속도는 중심부σ=0)에서 최대가 되고 중심 
+에서 멀어짐에 따라 감소하는 형태가 확립됨을 알 수 
+있었다(Figs. 7-8). 
+그러나， Figs. 6-8에서 각 건조방법 별 건조속도의 
+비교로부터 알 수 있듯이 템퍼링 과정의 유무 및 댐퍼 
+링 시간의 장단에 따른 건조속도의 변화는 예견되지 
+않았다.이러한결과는본연구에서 사용한댐퍼링 과 
+정의 정의， 즉 인삼의 댐퍼링 과정은 상온 저속통풍 
+조작을 통하여 행해진다는 가정과 밀접한 관련이 있 
+지 않나추정된다.전술한바와같이，댐퍼링 구간에서 
+도 상온통풍에 의한 건조가 다소 진행되었으며 이는 
+오히려 피건조물 내부의 함수율 구배 명탄화라는 템 
+퍼링 자체의 효과에 불리하게 작용하였을 것으로 생 
+각된다. 
+
+
+===== PAGE 7 =====
+인삼 열풍건조시 템퍼링 과정의 영향에 관한 수치해석적 연구 
+21 
+요 
+약 
+1. 건조과정 중의 수분이동을 확산현상으로 해석한 
+건조 model에 대해 수치해석을 수행， 함수율 예측치 
+를 구하고 이를 실측치와 비교함으로써 model의 유용 
+성을검토하였다. 
+2. 본 연구에서 사용된 분산형 건조 
+model은 유사확 
+산형 건조방정식과 거의 동퉁한 수준의 함수율 예측 
+도를 보였지만， 인삼의 유효수분확산계수 D빠의 정밀 
+한 측정， 그리고 
+D'ff값과 온도， 함수율 간의 상관관계 
+에 대한추가연구의 필요성이 인식되었다. 
+3. 연속 건조와 간헐 건조에서의 총 건조 소요시간 
+은 템퍼링이 전체 건조과정에서 차지하는 비율에 따 
+라 증가하였으나， 댐퍼링 구간과 열흥건조 구간 간의 
+시간비에 정확히 비례하지는 않았다. 반면， 건조 소요 
+에너지는 댐퍼링 구간과 열풍건조 구간 간의 시간비 
+가커짐에 따라감소함이 예측되었다. 
+4. 템퍼링에 의해 피건조물 내부의 함수율 구배는 
+명탄화되어 후속 공정에서의 건조속도 증가를 가져온 
+다는 정셜과는 달리 각 건조방법에서의 건조속도들은 
+서로 차이점을 보이지 않아， 탬퍼링 과정의 유무 및 
+댐퍼링 기간의 장단은건조속도와는무관함이 예측되 
+었다. 이는 본 연구에서 채택한 템퍼링 과정의 정의에 
+서 비롯된 것으로추정되었다. 
+감사의률 
+본 연구는 농림부의 농림수산특정연구과제의 연구 
+결과 중 일부이며， 연구비 지원에 감사드립니다. 
+문 
+헌 
+최병민， 이종호， 벅숭제. 1992a. 인삼의 건조특성 구명 및 건 
+조모델 개발에 관한 연구. 고려인삼학회지 16(2): 111-123 
+최병민， 이종호， 박숭제， 김철수， 이중용. 1992b. 인삼의 평 
+형함수율에 관한 연구. 한국농업기계화회지 17(3): 247-
+259 
+Brooker, D.B., F.W. Bakker-Arkema and C.W. H머1. 1992. 
+Drying 뼈:d Storage of Grains an:d αlse，싫$. Van Nostrand 
+Reinhold, New York, N. Y. 
+Ezeike, G.O.1. and L. Otten. 1981. Theoretical an삐ysis of 
+the ternpering phase of a cyclic drying process. Trans. of 
+ASAE 24(6): 1590-1594 
+Gusta월on ， R.J., A.Y. Mahrnoud and G.E. Hall. 1983. 
+Breakage susceptibility reduction by short-terrn ternpering 
+of ∞rn. Trans. of ASAE 26β): 918-922 
+Jayas, D.S., S. Cenkowski, S. Pabis 때d W. E. Muir. 1991. 
+Review of thin-layer drying and wetting equations. Drying 
+Technology 9(3): 551-588 
+Velupillai, L. and L.R. Verrna. 1986. Drying and ternpering 
+effects on parboiled rice qu외ity. Trans. of ASAE 29(1): 
+312-319 
+Waananen, K. W., J.B. Litchfield, and M.R. Okos. 1993. 
+Classification of drying rnodels for porous solids. Dying 
+Technology 11(1): 1-40 

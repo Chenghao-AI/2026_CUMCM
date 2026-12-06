@@ -1,0 +1,22 @@
+constraint_id,subproblem,source_location,verbatim_requirement,formal_constraint,scope,boundary_case,implementation_path,test_experiment_ids,status,notes
+C001,all,A题.pdf p1,长25cm半径2cm,L=0.25m and R0=0.02m,geometry,axis and surface,models/configs/base.json,EXP-SEMANTICS-001,audited,SI conversion
+C002,Q1,A题.pdf p1,初温28C初始水分2.55kg/kg,T(r 0)=301.15K and C(r 0)=2.55,initial condition,all nodes,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,
+C003,Q1,A题.pdf p1,给出100至1800s指定时刻,t in requested set,paper table,exact times,models/src/run_experiments.py,EXP-MODEL-001,audited,
+C004,Q1,A题.pdf p1,距离0至2cm指定位置,r in requested set,paper table,center and surface,models/src/run_experiments.py,EXP-MODEL-001,audited,
+C005,Q1,A题.pdf p1,1800s内每1s每0.1cm,dt_out=1s and dr_out=0.001m,result workbook,endpoints included,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,1801 by 21 values per sheet
+C006,all,A题.pdf p1,结果保留四位小数,rounding=4,all exports,negative zero prohibited,models/src/run_experiments.py,EXP-MODEL-001,audited,internal precision retained
+C007,Q2,A题.pdf p2,一般持续2到3天,48h<=t_dry<=72h is plausibility not target,physics check,outside range investigated,models/src/run_experiments.py,EXP-MODEL-001,audited,Q3 primary 57.1782h
+C008,Q2,A题.pdf p2,3h内每0.5h,t={0.5...3.0}h,paper table,hours converted to seconds,models/src/run_experiments.py,EXP-MODEL-001,audited,
+C009,Q2,A题.pdf p2,每1s每0.1cm,dt_out=1s and dr_out=0.001m,result workbook,finish event included,models/src/drying_solver.py,EXP-SEMANTICS-001;EXP-MODEL-001,audited,
+C010,Q3,A题.pdf p2,各处低于0.15,for all r C(r t)<0.15,entire domain,equality fails,models/src/semantics_tests.py,EXP-SEMANTICS-001,audited,no spatial averaging
+C011,Q3,A题.pdf p2,每6h每0.5cm,paper rows every 21600s,paper table,finish appended,models/src/run_experiments.py,EXP-MODEL-001,audited,
+C012,Q3,A题.pdf p2,每60s每0.1cm,dt_out=60s and dr_out=0.001m,result workbook,finish event appended,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,
+C013,Q4,A题.pdf p2-3,水分流失发生尺寸变化,R=R(t) from attachment2,moving geometry,positive nonincreasing,models/src/drying_solver.py,EXP-SEMANTICS-001;EXP-SENS-001,audited,PCHIP preserves measured monotonicity
+C014,Q4,A题.pdf p3,每6h至药材表面,paper rows every 21600s on current domain,moving table,surface always included,models/src/run_experiments.py,EXP-MODEL-001,audited,outside fixed radii left blank
+C015,Q4,A题.pdf p3,每60s每0.1cm,dt_out=60s physical dr<=0.001m,result workbook,current surface included,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,
+C016,Q1,A题.pdf p4附录2,对流换热25Wm-2K-1,hT=25,heat boundary,positive incoming convection,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,latent and no-latent variants
+C017,Q1,A题.pdf p4附录2,传质系数8e-7m/s与扩散公式,hm=8e-7 and D=7e-9 exp(-0.89/C),moisture boundary,C positive,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,Robin is primary
+C018,Q2-Q3,A题.pdf p4附录3,采用给定经验公式,rho cp k D exactly as printed,whole state range,positive coefficients,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,temperature in K
+C019,Q4,A题.pdf p4附录4,采用问题4经验公式,rho cp k D exactly as printed,moving state range,positive coefficients,models/src/drying_solver.py,EXP-SEMANTICS-001,audited,temperature in K
+C020,all,2026论文格式规范,正文无目录且不超过30页,no TOC and body<=30 pages,paper,28-30 substantive pages target,paper/main.tex,EXP-MODEL-001,audited,visual QA required later
+C021,all,2026AI规定,参考文献前声明AI使用,AI declaration before references,paper and support,user manual verification required,paper/main.tex,EXP-MODEL-001,audited,detailed disclosure PDF in support

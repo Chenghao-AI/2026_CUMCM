@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "writer": "XlsxWriter constant_memory fallback after artifact-tool OOM at 10GB heap",
+  "output": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\supporting\\results\\result2.xlsx",
+  "size_bytes": 27530686,
+  "zip_crc_error": null,
+  "required_parts_present": true,
+  "sheets": [
+    {
+      "sheet": "温度",
+      "rows": 205842,
+      "columns": 22,
+      "last_time": 205841.601405
+    },
+    {
+      "sheet": "水分浓度",
+      "rows": 205842,
+      "columns": 22,
+      "last_time": 205841.601405
+    }
+  ],
+  "runtime_s": 38.45122790336609
+}

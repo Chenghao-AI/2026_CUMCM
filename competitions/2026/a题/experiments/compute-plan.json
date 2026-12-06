@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "approved",
+  "workload_class": "moderate",
+  "kernel_type": "sparse_linear_algebra",
+  "profile_path": "state/compute-profile.json",
+  "requirements_path": "analysis/compute-requirements.json",
+  "compute_python": "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe",
+  "selected_backend": "cpu",
+  "backend_reason": "GPU runtime unavailable or workload is not GPU-suitable",
+  "cpu_workers": 1,
+  "threads_per_worker": 16,
+  "memory_reserve_gb": 2.5,
+  "memory_hard_floor_gb": 1.07,
+  "gpu_memory_reserve_mb": 768,
+  "batch_size": null,
+  "representative_benchmark_required": false,
+  "representative_benchmark_path": "",
+  "backend_acceptance": {
+    "max_relative_error": 1e-08,
+    "minimum_gpu_speedup": 1.25
+  },
+  "final_recompute_experiment_id": "EXP-Q23-BOUNDARY-LATENT-001",
+  "algorithmic_acceleration": [
+    "vectorize evaluator",
+    "cache invariant terms",
+    "checkpoint and resume",
+    "coarse-to-fine search",
+    "deterministic seeds"
+  ],
+  "warnings": [
+    "system RAM below 24 GB; chunk arrays and avoid duplicating datasets across workers",
+    "GPU VRAM below 10 GB; use chunked batches and keep final validation outputs off-device"
+  ]
+}

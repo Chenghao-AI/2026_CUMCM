@@ -1,0 +1,110 @@
+{
+  "status": "completed",
+  "model": "Modified Halsey; Ce=0.092; n=1.5; N=401",
+  "tail_interpretation": {
+    "w_kg_water_per_kg_dry_air": 0.04986,
+    "converted_RH": 0.6039395178099729,
+    "Lewis_hm_m_s": 0.02441820943466621,
+    "ratio_to_appendix2_Robin_hm": 30522.761793332764
+  },
+  "H_coupled_heat_and_Lewis_mass_sensitivity": [
+    {
+      "H_W_m2K": 12.5,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 87.21366355708028,
+      "nfev": 10962,
+      "runtime_s": 4.176977799972519
+    },
+    {
+      "H_W_m2K": 20.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 73.15640137935978,
+      "nfev": 11563,
+      "runtime_s": 4.260266099998262
+    },
+    {
+      "H_W_m2K": 25.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 68.63885570368535,
+      "nfev": 12042,
+      "runtime_s": 4.513085500017041
+    },
+    {
+      "H_W_m2K": 30.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 65.70397546246134,
+      "nfev": 12170,
+      "runtime_s": 4.616156500007492
+    },
+    {
+      "H_W_m2K": 37.5,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 62.8567765921493,
+      "nfev": 12714,
+      "runtime_s": 4.74390110000968
+    }
+  ],
+  "hm_multiplier_only_sensitivity": [
+    {
+      "hm_multiplier": 0.5,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 70.86950195174131,
+      "nfev": 11250,
+      "runtime_s": 4.320758300018497
+    },
+    {
+      "hm_multiplier": 0.8,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 69.19928561480963,
+      "nfev": 11750,
+      "runtime_s": 4.43363970000064
+    },
+    {
+      "hm_multiplier": 1.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 68.63885570368535,
+      "nfev": 12042,
+      "runtime_s": 4.422206299990648
+    },
+    {
+      "hm_multiplier": 1.2,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 68.26387940998913,
+      "nfev": 12312,
+      "runtime_s": 4.482587199978298
+    },
+    {
+      "hm_multiplier": 2.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 67.50995146570108,
+      "nfev": 12948,
+      "runtime_s": 4.699683699989691
+    },
+    {
+      "hm_multiplier": 10.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 66.59609705092252,
+      "nfev": 15005,
+      "runtime_s": 5.35101409998606
+    },
+    {
+      "hm_multiplier": 30.0,
+      "ok": true,
+      "reached": true,
+      "t_dry_h": 66.44253084160503,
+      "nfev": 15865,
+      "runtime_s": 5.833403500000713
+    }
+  ]
+}

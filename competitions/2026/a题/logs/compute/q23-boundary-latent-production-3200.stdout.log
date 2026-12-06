@@ -1,0 +1,10 @@
+[check 1600] robin_no_latent
+[check 1600] robin_latent_mismatch
+[check 1600] modified_oswin_latent
+[production 3200] robin_no_latent
+  dry=57.171914138 h
+[production 3200] robin_latent_mismatch
+  dry=65.415652139 h
+[production 3200] modified_oswin_latent
+  dry=70.918961940 h
+{"status": "completed", "plot": "..\\代码\\更贴近实际的边界条件和收缩方程修正\\2、3问Robin+潜热\\q23_boundary_temperature_comparison.png", "rows": [{"scenario": "robin_no_latent", "scenario_cn": "原 Robin（不计潜热）", "minimum_surface_temperature_c": 28.0, "minimum_time_s": 0.0, "maximum_drop_vs_no_latent_0_1800s_k": 0.0, "maximum_drop_vs_no_latent_full_horizon_k": 0.0, "surface_temperature_1800s_c": 35.41302013896739, "drying_time_s": 205818.89089836754, "drying_time_h": 57.171914138435426, "check_n_cells": 1600, "drying_time_check_grid_h": 57.17684334222664, "grid_change_check_to_production_s": -17.745133648364572, "nfev": 98077, "wall_time_s": 109.30746510002064}, {"scenario": "robin_latent_mismatch", "scenario_cn": "原 Robin + 潜热（失配诊断）", "minimum_surface_temperature_c": -16.217733775703834, "minimum_time_s": 805.0, "maximum_drop_vs_no_latent_0_1800s_k": 48.5112997594509, "maximum_drop_vs_no_latent_full_horizon_k": 48.52052515948698, "surface_temperature_1800s_c": -13.09827962048351, "drying_time_s": 235496.34769904384, "drying_time_h": 65.41565213862329, "check_n_cells": 1600, "drying_time_check_grid_h": 65.42068493923915, "grid_change_check_to_production_s": -18.11808221708634, "nfev": 219746, "wall_time_s": 513.9050524000195}, {"scenario": "modified_oswin_latent", "scenario_cn": "Modified Oswin 气相边界 + 潜热", "minimum_surface_temperature_c": 26.83170506653695, "minimum_time_s": 107.0, "maximum_drop_vs_no_latent_0_1800s_k": 1.9546795767272656, "maximum_drop_vs_no_latent_full_horizon_k": 8.917442904442872, "surface_temperature_1800s_c": 33.458340562240124, "drying_time_s": 255308.26298324708, "drying_time_h": 70.91896193979086, "check_n_cells": 1600, "drying_time_check_grid_h": 70.91919158217858, "grid_change_check_to_production_s": -0.8267125957936514, "nfev": 300223, "wall_time_s": 655.6950957999798}]}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 4,
+  "project": "a题",
+  "year": "2026",
+  "quality_profile": "contest-specific",
+  "current_stage": "release",
+  "created_at": "2026-09-10T13:39:47.248161+00:00",
+  "updated_at": "2026-09-11T07:56:53+08:00",
+  "stages": {
+    "intake": {
+      "status": "completed",
+      "artifacts": [
+        "input/input-manifest.csv",
+        "input/A题.pdf",
+        "input/附件/~$附件1.xlsx",
+        "input/附件/~$附件2.xlsx",
+        "input/附件/附件1.xlsx",
+        "input/附件/附件2.xlsx",
+        "input/附件/附件3/result1.xlsx",
+        "input/附件/附件3/result2.xlsx",
+        "input/附件/附件3/result3.xlsx",
+        "input/附件/附件3/result4.xlsx"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-10T14:22:00+00:00"
+    },
+    "framing": {
+      "status": "completed",
+      "artifacts": [
+        "analysis/problem-brief.md",
+        "analysis/assumptions.md",
+        "analysis/model-candidates.md",
+        "analysis/solution-architecture.md",
+        "analysis/objective-semantics.csv",
+        "analysis/constraint-ledger.csv",
+        "analysis/compute-requirements.json",
+        "state/compute-profile.json",
+        "experiments/compute-plan.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-10T16:10:00+00:00"
+    },
+    "literature": {
+      "status": "completed",
+      "artifacts": [
+        "sources/literature-search-matrix.csv",
+        "sources/source-registry.csv",
+        "sources/search-log.md",
+        "analysis/literature-review.md",
+        "sources/literature-audit.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-10T14:22:00+00:00"
+    },
+    "data": {
+      "status": "completed",
+      "artifacts": [
+        "data/processed/raw-inputs.json",
+        "data/processed/environment.csv",
+        "data/processed/radius.csv",
+        "data/processed/data-summary.json",
+        "data/data-audit.md",
+        "figures/environment-boundary.png",
+        "figures/radius-shrinkage.png"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-11T07:56:53+08:00"
+    },
+    "modeling": {
+      "status": "completed",
+      "artifacts": [
+        "models/src/drying_solver.py",
+        "models/src/run_experiments.py",
+        "models/configs/base.json",
+        "experiments/results/model-summary.json",
+        "experiments/results/table1-temperature.csv",
+        "experiments/results/table2-moisture.csv",
+        "experiments/results/table3-temperature.csv",
+        "experiments/results/table4-moisture.csv",
+        "experiments/results/table5-moisture.csv",
+        "experiments/results/table6-moisture.csv"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-11T07:56:53+08:00"
+    },
+    "validation": {
+      "status": "completed",
+      "artifacts": [
+        "experiments/results/semantics-tests.json",
+        "experiments/results/grid-convergence.csv",
+        "experiments/results/convergence-analysis.json",
+        "experiments/results/sensitivity.csv",
+        "experiments/results/tail-sensitivity.csv",
+        "experiments/results/profile-monotonicity.json",
+        "analysis/model-evidence-audit.json",
+        "analysis/logic-semantics-audit.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-11T07:56:53+08:00"
+    },
+    "writing": {
+      "status": "completed",
+      "artifacts": [
+        "paper/main.tex",
+        "paper/build/main.pdf",
+        "paper/claim-evidence-matrix.csv",
+        "paper/visual-qa.md",
+        "paper/qa/visual-audit.json",
+        "supporting/人工智能工具使用情况详细说明.pdf"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-11T07:56:53+08:00"
+    },
+    "review": {
+      "status": "completed",
+      "artifacts": [
+        "reviews/review-20260911-082735.md",
+        "release/submission-audit.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-11T08:27:35+08:00"
+    },
+    "release": {
+      "status": "in_progress",
+      "artifacts": [
+        "release/2026A-论文.pdf",
+        "release/result1.xlsx",
+        "release/result2.xlsx",
+        "release/result3.xlsx",
+        "release/result4.xlsx",
+        "release/supporting-materials.zip"
+      ],
+      "blockers": [
+        "参赛队员需完成AI使用说明中的人工复核与签名信息",
+        "需确认赛事平台为27.53 MB的result2.xlsx提供独立结果文件上传槽位"
+      ],
+      "verified_at": null
+    }
+  }
+}

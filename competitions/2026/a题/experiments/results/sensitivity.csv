@@ -1,0 +1,10 @@
+﻿problem,factor,level,finish_time_h
+3,mass-transfer,0.8,58.99985205321956
+3,mass-transfer,1.0,57.38793757777963
+3,mass-transfer,1.2,56.45520952708039
+4,mass-transfer,0.8,51.521984819422094
+4,mass-transfer,1.0,50.84073231097072
+4,mass-transfer,1.2,50.45347890123144
+4,fixed-radius-ablation,0.0,129.196997130301
+3,latent,1.0,62.62131681303165
+4,latent,1.0,56.109458862729404

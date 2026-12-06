@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "crc_error": null,
+  "size_bytes": 27530686,
+  "records": [
+    {
+      "sheet": "温度",
+      "rows_including_header": 205843,
+      "data_rows": 205842,
+      "max_column": 22,
+      "first_time": 1.0,
+      "last_time": 205841.601405,
+      "last_value_col22": 50.165
+    },
+    {
+      "sheet": "水分浓度",
+      "rows_including_header": 205843,
+      "data_rows": 205842,
+      "max_column": 22,
+      "first_time": 1.0,
+      "last_time": 205841.601405,
+      "last_value_col22": 0.0525
+    }
+  ]
+}

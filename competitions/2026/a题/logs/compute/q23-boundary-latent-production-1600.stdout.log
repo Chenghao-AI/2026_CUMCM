@@ -1,0 +1,10 @@
+[check 800] robin_no_latent
+[check 800] robin_latent_mismatch
+[check 800] modified_oswin_latent
+[production 1600] robin_no_latent
+  dry=57.176843342 h
+[production 1600] robin_latent_mismatch
+  dry=65.420684939 h
+[production 1600] modified_oswin_latent
+  dry=70.919191582 h
+{"status": "completed", "plot": "..\\代码\\更贴近实际的边界条件和收缩方程修正\\2、3问Robin+潜热\\q23_boundary_temperature_comparison.png", "rows": [{"scenario": "robin_no_latent", "scenario_cn": "原 Robin（不计潜热）", "minimum_surface_temperature_c": 28.0, "minimum_time_s": 0.0, "maximum_drop_vs_no_latent_0_1800s_k": 0.0, "maximum_drop_vs_no_latent_full_horizon_k": 0.0, "surface_temperature_1800s_c": 35.413020259028706, "drying_time_s": 205836.63603201605, "drying_time_h": 57.17684334222668, "check_n_cells": 800, "drying_time_check_grid_h": 57.188661379123, "grid_change_check_to_production_s": -42.5449328267423, "nfev": 97588, "wall_time_s": 58.53447040001629}, {"scenario": "robin_latent_mismatch", "scenario_cn": "原 Robin + 潜热（失配诊断）", "minimum_surface_temperature_c": -16.21731318322466, "minimum_time_s": 805.0, "maximum_drop_vs_no_latent_0_1800s_k": 48.51111035319846, "maximum_drop_vs_no_latent_full_horizon_k": 48.5203467015391, "surface_temperature_1800s_c": -13.098090094169754, "drying_time_s": 235514.46578125976, "drying_time_h": 65.42068493923882, "check_n_cells": 800, "drying_time_check_grid_h": 65.4327595745994, "grid_change_check_to_production_s": -43.46868729806738, "nfev": 172834, "wall_time_s": 205.92003109998768}, {"scenario": "modified_oswin_latent", "scenario_cn": "Modified Oswin 气相边界 + 潜热", "minimum_surface_temperature_c": 26.83170530189771, "minimum_time_s": 107.0, "maximum_drop_vs_no_latent_0_1800s_k": 1.9546797077609028, "maximum_drop_vs_no_latent_full_horizon_k": 8.917442901246979, "surface_temperature_1800s_c": 33.4583405512678, "drying_time_s": 255309.0896958165, "drying_time_h": 70.91919158217125, "check_n_cells": 800, "drying_time_check_grid_h": 70.9200783905924, "grid_change_check_to_production_s": -3.1925103160901926, "nfev": 130028, "wall_time_s": 106.94648019998567}]}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "q23-boundary-latent-production-1600",
+  "command": [
+    "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe",
+    "..\\代码\\更贴近实际的边界条件和收缩方程修正\\2、3问Robin+潜热\\q23_boundary_latent_high_precision.py",
+    "--n-cells",
+    "1600",
+    "--check-cells",
+    "800",
+    "--max-days",
+    "4",
+    "--max-step",
+    "60",
+    "--outdir",
+    "..\\代码\\更贴近实际的边界条件和收缩方程修正\\2、3问Robin+潜热",
+    "--paper-figure",
+    "..\\论文\\figure\\q23_boundary_temperature_comparison.png"
+  ],
+  "started_at": "2026-09-12T14:56:18.149247+00:00",
+  "finished_at": "2026-09-12T15:04:09.763403+00:00",
+  "duration_seconds": 471.614,
+  "return_code": 0,
+  "status": "completed",
+  "backend": "cpu",
+  "compute_python": "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe",
+  "cpu_workers": 1,
+  "threads_per_worker": 16,
+  "preflight_memory": {
+    "total_gb": 15.218,
+    "available_gb": 4.416,
+    "percent_used": 70.0
+  },
+  "minimum_available_memory_gb": 2.666,
+  "peak_gpu_utilization_percent": 0,
+  "minimum_gpu_free_mb": 7888,
+  "timed_out": false,
+  "memory_guard_triggered": false,
+  "stdout_path": "logs/compute/q23-boundary-latent-production-1600.stdout.log",
+  "stderr_path": "logs/compute/q23-boundary-latent-production-1600.stderr.log",
+  "sample_count": 125
+}

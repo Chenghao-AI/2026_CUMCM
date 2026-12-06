@@ -1,0 +1,58 @@
+checkpoint Q3 heat_transfer -50%
+checkpoint Q3 heat_transfer -40%
+checkpoint Q3 heat_transfer -30%
+checkpoint Q3 heat_transfer -20%
+checkpoint Q3 heat_transfer -10%
+checkpoint Q3 heat_transfer +0%
+checkpoint Q3 heat_transfer +10%
+checkpoint Q3 heat_transfer +20%
+checkpoint Q3 heat_transfer +30%
+checkpoint Q3 heat_transfer +40%
+checkpoint Q3 heat_transfer +50%
+checkpoint Q3 mass_transfer -50%
+checkpoint Q3 mass_transfer -40%
+checkpoint Q3 mass_transfer -30%
+checkpoint Q3 mass_transfer -20%
+checkpoint Q3 mass_transfer -10%
+checkpoint Q3 mass_transfer +0%
+checkpoint Q3 mass_transfer +10%
+checkpoint Q3 mass_transfer +20%
+checkpoint Q3 mass_transfer +30%
+checkpoint Q3 mass_transfer +40%
+checkpoint Q3 mass_transfer +50%
+checkpoint Q4 heat_transfer -50%
+checkpoint Q4 heat_transfer -40%
+checkpoint Q4 heat_transfer -30%
+checkpoint Q4 heat_transfer -20%
+checkpoint Q4 heat_transfer -10%
+checkpoint Q4 heat_transfer +0%
+checkpoint Q4 heat_transfer +10%
+checkpoint Q4 heat_transfer +20%
+checkpoint Q4 heat_transfer +30%
+checkpoint Q4 heat_transfer +40%
+checkpoint Q4 heat_transfer +50%
+checkpoint Q4 mass_transfer -50%
+checkpoint Q4 mass_transfer -40%
+checkpoint Q4 mass_transfer -30%
+checkpoint Q4 mass_transfer -20%
+checkpoint Q4 mass_transfer -10%
+checkpoint Q4 mass_transfer +0%
+checkpoint Q4 mass_transfer +10%
+checkpoint Q4 mass_transfer +20%
+checkpoint Q4 mass_transfer +30%
+checkpoint Q4 mass_transfer +40%
+checkpoint Q4 mass_transfer +50%
+{
+  "status": "completed",
+  "config_sha256": "e9a0e3cce505c0a393323af4631941dfdc866431b4a714185f25d7d66010c643",
+  "row_count": 44,
+  "figures": [
+    "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\figures\\sensitives\\Robin边界下3、4问的对流换热系数和对流传质系数\\Q3_对流换热系数敏感性.png",
+    "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\figures\\sensitives\\Robin边界下3、4问的对流换热系数和对流传质系数\\Q3_对流传质系数敏感性.png",
+    "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\figures\\sensitives\\Robin边界下3、4问的对流换热系数和对流传质系数\\Q4_对流换热系数敏感性.png",
+    "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\figures\\sensitives\\Robin边界下3、4问的对流换热系数和对流传质系数\\Q4_对流传质系数敏感性.png"
+  ],
+  "results_csv": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\figures\\sensitives\\Robin边界下3、4问的对流换热系数和对流传质系数\\敏感性分析结果.csv",
+  "max_event_residual": 2.7755575615628914e-17,
+  "total_solver_wall_time_s": 490.6830551000312
+}

@@ -1,0 +1,22 @@
+{
+  "q1_lumped_max_abs_difference_c": 1.174707791854921,
+  "q1_lumped_end_difference_c": 1.174707791854921,
+  "q3": {
+    "finish_h": 57.20984334331142,
+    "final_radius_cm": 2.0,
+    "surface_biot_min": 1.4898434608540692,
+    "surface_biot_max": 5190.620484372485,
+    "peak_boundary_c_flux_m_s": 2.0242959999999997e-06,
+    "average_moisture_at_finish": 0.12439129827139196,
+    "center_surface_diff_at_finish": 0.09746125432074053
+  },
+  "q4": {
+    "finish_h": 50.825610697245324,
+    "final_radius_cm": 1.2,
+    "surface_biot_min": 6.8198373681204165,
+    "surface_biot_max": 1028.95591349085,
+    "peak_boundary_c_flux_m_s": 2.0242959999999997e-06,
+    "average_moisture_at_finish": 0.11840752262560954,
+    "center_surface_diff_at_finish": 0.0975033934943364
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "problem": 3,
+      "latent": false,
+      "finish_time_s": null,
+      "finish_time_h": null,
+      "temperature_c_range": [
+        50.164999999999964,
+        50.16500000000008
+      ],
+      "moisture_range": [
+        0.05133227582789204,
+        0.21570468105404114
+      ],
+      "nfev": 4082
+    },
+    {
+      "problem": 3,
+      "latent": true,
+      "finish_time_s": null,
+      "finish_time_h": null,
+      "temperature_c_range": [
+        50.0899619209884,
+        50.08999959592512
+      ],
+      "moisture_range": [
+        0.05143440826091158,
+        0.22425797123208174
+      ],
+      "nfev": 4165
+    },
+    {
+      "problem": 4,
+      "latent": false,
+      "finish_time_s": 208406.64234005078,
+      "finish_time_h": 57.89073398334744,
+      "temperature_c_range": [
+        50.164999999999964,
+        50.16500000000008
+      ],
+      "moisture_range": [
+        0.05240997433909843,
+        0.15
+      ],
+      "nfev": 2644
+    },
+    {
+      "problem": 4,
+      "latent": true,
+      "finish_time_s": 228528.70411775997,
+      "finish_time_h": 63.48019558826666,
+      "temperature_c_range": [
+        50.02338841479076,
+        50.02389543423385
+      ],
+      "moisture_range": [
+        0.05239824248115987,
+        0.15
+      ],
+      "nfev": 2920
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array,xcolor,hyperref,enumitem,amssymb}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.35}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{2026年A题\\人工智能工具使用情况详细说明}
+\author{提交前由参赛队员补充队号及签名信息}
+\date{2026年9月}
+
+\begin{document}
+\maketitle
+
+\section{使用原则与责任边界}
+本项目使用OpenAI Codex（GPT-5系列）及个人安装的\texttt{math-modeling-workbench}工作流辅助完成题意结构化、资料检索、模型代码草拟、实验编排、图表与论文排版。人工智能不被当作数值或文献事实来源：所有正式数值均来自可重复运行的Python实验，所有引用均登记出处、DOI或官方链接，并由独立校验脚本检查。账号、密码、Cookie与会话令牌未写入项目文件。
+
+工具提出的建模路线必须接受题面参数闭合性、量纲、边界符号、极端情形和数值收敛检查。最终学术责任仍属于参赛队员；提交前必须完成第\ref{sec:human}节的人工作者复核并补充队伍信息。
+
+\section{工具与用途登记}
+\small\begin{longtable}{p{.16\textwidth}p{.16\textwidth}p{.27\textwidth}p{.25\textwidth}}
+\toprule 工具/版本&使用阶段&主要用途&未授权或未采用的用途\\\midrule\endhead
+OpenAI Codex（GPT-5系列）&全流程&读取题面与附件、提出模型、生成和修改代码、汇总证据、草拟论文&不作为实验数据、参数真值或文献真伪的单一来源\\
+数学建模工作台\newline 版本0.1.0+codex.\newline 20260909073830&阶段编排与质量门&项目初始化、文献/模型/实验/论文登记规范、确定性审计&不以模板占位替代实际实验；不自动宣称获奖等级\\
+Python 3 / SciPy&数值计算&有限体积离散、BDF积分、事件定位、敏感性与消融&不使用语言模型直接生成最终数值\\
+XeLaTeX / Matplotlib&论文与图表&排版、引用、可追溯图表生成&不人工美化或改写图中实验数据\\
+结构化元数据接口与公开网页&文献核验&核对标题、作者、DOI、官方物性来源&未绕过登录、验证码或付费访问控制\\
+\bottomrule
+\end{longtable}\normalsize
+
+\section{关键交互与模型影响}
+下表概括对结果有实质影响的交互。为便于复核，提示语采用内容摘要而非逐字抄录；完整证据保存在项目的\texttt{state/}、\texttt{analysis/}、\texttt{sources/}和\texttt{experiments/}目录。
+
+\small\begin{longtable}{p{.14\textwidth}p{.25\textwidth}p{.25\textwidth}p{.22\textwidth}}
+\toprule 阶段&提示/任务摘要&AI辅助产出&事实核验方式\\\midrule\endhead
+题意解析&递归读取2026年A题及附件，明确四问、单位、阈值和输出格式&需求分解、对象语义表、约束账本&逐项回查题面PDF和附件行列\\
+边界选择&仔细选择水分边界；温度分别考虑有潜热和无潜热&推荐水分Robin边界；建立两类热边界并列实验&量纲核对；附件给定$h_m,h_T$；Q1预热曲线反证全额潜热\\
+文献阶段&检索圆柱热湿耦合、收缩移动边界、潜热物性与验证证据&候选文献、引文链、模型影响说明&DOI/出版社/官方IAPWS页面及本地原文核对\\
+模型实现&建立轴对称圆柱固定域和$x=r/R(t)$移动域模型&有限体积、调和平均、BDF、连续事件函数代码&语义测试、守恒恒等式、网格加密、极端边界测试\\
+结果生成&按题定时间和径向分辨率输出四个工作簿&CSV和XLSX生成程序、图表和结果摘要&首末行、行列数、ZIP CRC、独立XML流解析\\
+论文写作&形成无目录的中文竞赛论文，增加公式推导和证据图&LaTeX正文、参考文献、附录代码&三遍编译、全33页渲染、越界与引用警告检查\\
+\bottomrule
+\end{longtable}\normalsize
+
+\section{被否决或降级的AI建议}
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{把表面含水率直接钳制为环境含水率：}题面给出表面对流传质系数，直接Dirichlet条件会丢失外部阻力；因此只把Dirichlet作为$h_m\to\infty$的极限检查，正式模型采用Robin条件。
+\item \textbf{把水分通量全部等价成潜热：}在缺少水活度与蒸汽分压映射时，该闭合不可辨识。若直接全额扣除，初始潜热负荷约$1.14\,\mathrm{kW,m^{-2}}$而初始显热驱动力为零，导致30分钟仅约$3$--$4\,^{\circ}\mathrm C$，与预热机理冲突。因此无潜热模型用于正式填表，含潜热模型保留为结构不确定性情景。
+\item \textbf{把收缩问题仍按固定半径求解：}保持Q4物性不变的受控消融给出$129.1970\,\mathrm h$，而移动边界为$50.8219\,\mathrm h$，故不能忽略附件2的半径信息。
+\item \textbf{用更多小数代表真实精度：}论文与工作簿按题意保留四位小数，但通过误差预算明确其为输出格式，不等同于实验置信度。
+\end{enumerate}
+
+\section{数值、文献与文件核验链}
+正式数值的生成路径为：只读原始附件$\rightarrow$清洗后的边界序列$\rightarrow$版本化配置$\rightarrow$有限体积/BDF实验$\rightarrow$登记的结果CSV$\rightarrow$图表、论文表格与工作簿。关键终止时刻由连续事件函数定位，不由60秒或1秒的输出采样近似。1601节点结果与801节点相比，Q3和Q4终止时间分别相差$0.0316\,\mathrm h$和$0.0037\,\mathrm h$；离散守恒相对残差为$4.11\times10^{-15}$。
+
+文献采用前先登记检索式、元数据、访问链接和对模型的具体影响。外部论文用于支持模型类型和检验思路，不把其他材料的经验参数移植到本题。潜热公式来自IAPWS官方物性发布；题面参数则始终以题目附件为准。
+
+四个结果工作簿均检查表名、列数和首末时刻。规模最大的\texttt{result2.xlsx}含两张各205842行、22列的工作表，使用独立XML流解析确认两表均为205843个XML行（含表头）、最大列号22，且ZIP CRC无错误。
+
+\section{提交前人工复核清单}\label{sec:human}
+以下项目必须由参赛队员在最终提交前亲自完成并在方框内打勾：
+\begin{itemize}[label=$\square$,leftmargin=2.2em]
+\item 对照原题核对四问、初始条件、边界参数、阈值$C<0.15$及输出格式；
+\item 阅读并认可水分Robin边界、无潜热主模型及含潜热情景的取舍；
+\item 抽查论文表1--16与实验CSV、四个XLSX首末行的一致性；
+\item 核对参考文献题名、作者、年份、DOI/官方链接，确认无虚构引用；
+\item 打开最终PDF逐页检查中文字体、图表、公式、页码与匿名要求；
+\item 根据赛事平台规则确认大文件\texttt{result2.xlsx}的单独上传方式；
+\item 在本说明首页补充队号/签名或赛事要求的信息。
+\end{itemize}
+
+\section{可追溯文件索引}
+\small\begin{longtable}{p{.34\textwidth}p{.56\textwidth}}
+\toprule 路径&内容\\\midrule\endhead
+\nolinkurl{state/decision-log.md}&边界、潜热、网格和发布决策\\
+\nolinkurl{sources/source-registry.csv}&采用文献及核验链接\\
+\nolinkurl{experiments/experiment-registry.csv}&实验命令、输入、输出与状态\\
+\nolinkurl{analysis/objective-semantics.csv}&题目对象、单位、条件和时间语义\\
+\nolinkurl{paper/claim-evidence-matrix.csv}&论文主张与实验/图表证据映射\\
+\nolinkurl{paper/qa/}&编译报告、逐页渲染和视觉检查记录\\
+\bottomrule
+\end{longtable}\normalsize
+
+\vfill
+\noindent 参赛队员确认：\underline{\hspace{4.3cm}}\hfill 日期：\underline{\hspace{2.5cm}}
+\end{document}

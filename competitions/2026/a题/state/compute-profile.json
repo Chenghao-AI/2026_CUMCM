@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-09-12T15:04:58.979232+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "cpu": {
+    "logical": 32,
+    "physical": 16
+  },
+  "memory": {
+    "total_gb": 15.218,
+    "available_gb": 4.371,
+    "percent_used": 71.0
+  },
+  "disk": {
+    "free_gb": 287.98,
+    "total_gb": 924.42
+  },
+  "nvidia": {
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "driver_version": "596.13",
+    "memory_total_mb": 8151,
+    "memory_free_mb": 7891,
+    "temperature_c": 54,
+    "utilization_percent": 0,
+    "compute_capability": "12.0"
+  },
+  "current_python": {
+    "path": "C:\\Users\\24307\\miniconda3\\python.exe",
+    "version": "3.14.7",
+    "packages": {
+      "numpy": false,
+      "scipy": false,
+      "pandas": false,
+      "sklearn": false,
+      "numba": false,
+      "cupy": false,
+      "torch": false,
+      "jax": false,
+      "optuna": false,
+      "pymoo": false,
+      "joblib": false,
+      "psutil": false
+    }
+  },
+  "python_candidates": [
+    {
+      "version": "3.12.14",
+      "packages": {
+        "numpy": true,
+        "scipy": true,
+        "pandas": true,
+        "sklearn": true,
+        "numba": true,
+        "cupy": true,
+        "torch": false,
+        "jax": false,
+        "optuna": true,
+        "pymoo": true,
+        "joblib": true,
+        "psutil": true
+      },
+      "cupy_cuda": true,
+      "torch_cuda": false,
+      "cupy_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "path": "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe"
+    },
+    {
+      "version": "3.14.7",
+      "packages": {
+        "numpy": false,
+        "scipy": false,
+        "pandas": false,
+        "sklearn": false,
+        "numba": false,
+        "cupy": false,
+        "torch": false,
+        "jax": false,
+        "optuna": false,
+        "pymoo": false,
+        "joblib": false,
+        "psutil": false
+      },
+      "cupy_cuda": false,
+      "torch_cuda": false,
+      "path": "C:\\Users\\24307\\miniconda3\\python.exe"
+    }
+  ],
+  "selected_compute_python": {
+    "version": "3.12.14",
+    "packages": {
+      "numpy": true,
+      "scipy": true,
+      "pandas": true,
+      "sklearn": true,
+      "numba": true,
+      "cupy": true,
+      "torch": false,
+      "jax": false,
+      "optuna": true,
+      "pymoo": true,
+      "joblib": true,
+      "psutil": true
+    },
+    "cupy_cuda": true,
+    "torch_cuda": false,
+    "cupy_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "path": "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe"
+  }
+}

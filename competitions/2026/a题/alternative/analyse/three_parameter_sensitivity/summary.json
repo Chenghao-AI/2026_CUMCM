@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "definition": {
+    "theta1_center": 0.1272,
+    "theta2_center_per_C": -0.000742,
+    "theta3_center_function": "1/(0.4164+0.001368*T_C)",
+    "theta3_center_at_50.165C": 2.0617463337820516,
+    "theta3_variation_rule": "scale the full temperature-dependent center function"
+  },
+  "design": {
+    "points_per_curve": 101,
+    "total_PDE_runs": 303,
+    "range": "center +/-10%",
+    "nodes": 161,
+    "workers": 3
+  },
+  "production_center_reference_h_N1601": 70.91991347458355,
+  "curve_summaries": [
+    {
+      "parameter": "theta1",
+      "center_value": 0.1272,
+      "center_drying_time_h_N161": 71.02067815441573,
+      "minimum_time_h": 68.86265497315524,
+      "minimum_at": 0.11448000000000001,
+      "maximum_time_h": 76.36450782824063,
+      "maximum_at": 0.13992000000000002,
+      "range_h": 7.501852855085389,
+      "monotonic_increasing": true,
+      "monotonic_decreasing": false
+    },
+    {
+      "parameter": "theta2",
+      "center_value": -0.000742,
+      "center_drying_time_h_N161": 71.02067815441573,
+      "minimum_time_h": 70.168199105458,
+      "minimum_at": -0.0008162000000000001,
+      "maximum_time_h": 72.12029334480468,
+      "maximum_at": -0.0006678000000000001,
+      "range_h": 1.9520942393466783,
+      "monotonic_increasing": true,
+      "monotonic_decreasing": false
+    },
+    {
+      "parameter": "theta3_ref",
+      "center_value": 2.0617463337820516,
+      "center_drying_time_h_N161": 71.02067815441573,
+      "minimum_time_h": 70.4983056503613,
+      "minimum_at": 2.267920967160257,
+      "maximum_time_h": 71.78395625646453,
+      "maximum_at": 1.8555717004038466,
+      "range_h": 1.285650606103232,
+      "monotonic_increasing": false,
+      "monotonic_decreasing": true
+    }
+  ],
+  "center_formula_max_abs_error": 2e-13,
+  "wall_time_s": 127.38804659998277,
+  "range_type": "one-at-a-time parameter sensitivity range"
+}

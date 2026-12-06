@@ -1,0 +1,199 @@
+﻿基准点(白参) N=1601: ('t1', 0.1272, 70.9547095662628, 1)
+
+### t1  N=1601  63点 119.6s
+   t1= 0.0950000  t=67.383 h  reached=1
+   t1= 0.0956333  t=67.398 h  reached=1
+   t1= 0.0962667  t=67.414 h  reached=1
+   t1= 0.0969000  t=67.432 h  reached=1
+   t1= 0.0975333  t=67.451 h  reached=1
+   t1= 0.0981667  t=67.471 h  reached=1
+   t1= 0.0988000  t=67.493 h  reached=1
+   t1= 0.0994333  t=67.516 h  reached=1
+   t1= 0.1000667  t=67.54 h  reached=1
+   t1= 0.1007000  t=67.566 h  reached=1
+   t1= 0.1013333  t=67.593 h  reached=1
+   t1= 0.1019667  t=67.622 h  reached=1
+   t1= 0.1026000  t=67.652 h  reached=1
+   t1= 0.1032333  t=67.684 h  reached=1
+   t1= 0.1038667  t=67.718 h  reached=1
+   t1= 0.1045000  t=67.754 h  reached=1
+   t1= 0.1051000  t=67.789 h  reached=1
+   t1= 0.1051333  t=67.791 h  reached=1
+   t1= 0.1057667  t=67.83 h  reached=1
+   t1= 0.1064000  t=67.872 h  reached=1
+   t1= 0.1070333  t=67.915 h  reached=1
+   t1= 0.1076667  t=67.961 h  reached=1
+   t1= 0.1083000  t=68.008 h  reached=1
+   t1= 0.1089333  t=68.058 h  reached=1
+   t1= 0.1095667  t=68.111 h  reached=1
+   t1= 0.1102000  t=68.165 h  reached=1
+   t1= 0.1108333  t=68.223 h  reached=1
+   t1= 0.1114667  t=68.283 h  reached=1
+   t1= 0.1121000  t=68.345 h  reached=1
+   t1= 0.1127333  t=68.411 h  reached=1
+   t1= 0.1133667  t=68.479 h  reached=1
+   t1= 0.1140000  t=68.55 h  reached=1
+   t1= 0.1146333  t=68.625 h  reached=1
+   t1= 0.1152667  t=68.702 h  reached=1
+   t1= 0.1159000  t=68.783 h  reached=1
+   t1= 0.1165333  t=68.868 h  reached=1
+   t1= 0.1171667  t=68.956 h  reached=1
+   t1= 0.1178000  t=69.048 h  reached=1
+   t1= 0.1184333  t=69.143 h  reached=1
+   t1= 0.1190667  t=69.243 h  reached=1
+   t1= 0.1197000  t=69.347 h  reached=1
+   t1= 0.1203333  t=69.455 h  reached=1
+   t1= 0.1209667  t=69.567 h  reached=1
+   t1= 0.1216000  t=69.685 h  reached=1
+   t1= 0.1222333  t=69.807 h  reached=1
+   t1= 0.1228667  t=69.934 h  reached=1
+   t1= 0.1235000  t=70.066 h  reached=1
+   t1= 0.1241333  t=70.204 h  reached=1
+   t1= 0.1247667  t=70.347 h  reached=1
+   t1= 0.1254000  t=70.496 h  reached=1
+   t1= 0.1260333  t=70.652 h  reached=1
+   t1= 0.1266667  t=70.813 h  reached=1
+   t1= 0.1272000  t=70.955 h  reached=1
+   t1= 0.1273000  t=70.982 h  reached=1
+   t1= 0.1279333  t=71.157 h  reached=1
+   t1= 0.1285667  t=71.34 h  reached=1
+   t1= 0.1292000  t=71.53 h  reached=1
+   t1= 0.1298333  t=71.728 h  reached=1
+   t1= 0.1304667  t=71.935 h  reached=1
+   t1= 0.1311000  t=72.15 h  reached=1
+   t1= 0.1317333  t=72.374 h  reached=1
+   t1= 0.1323667  t=72.608 h  reached=1
+   t1= 0.1330000  t=72.853 h  reached=1
+   -> t1: t范围 [67.383,72.853]h, 63点已存 sens3/sens_t1.csv
+
+### t2  N=1601  63点 120.9s
+   t2=-0.0013000  t=67.539 h  reached=1
+   t2=-0.0012880  t=67.562 h  reached=1
+   t2=-0.0012760  t=67.586 h  reached=1
+   t2=-0.0012640  t=67.611 h  reached=1
+   t2=-0.0012520  t=67.637 h  reached=1
+   t2=-0.0012400  t=67.665 h  reached=1
+   t2=-0.0012280  t=67.694 h  reached=1
+   t2=-0.0012160  t=67.725 h  reached=1
+   t2=-0.0012040  t=67.758 h  reached=1
+   t2=-0.0011920  t=67.791 h  reached=1
+   t2=-0.0011800  t=67.827 h  reached=1
+   t2=-0.0011680  t=67.864 h  reached=1
+   t2=-0.0011560  t=67.903 h  reached=1
+   t2=-0.0011440  t=67.944 h  reached=1
+   t2=-0.0011320  t=67.987 h  reached=1
+   t2=-0.0011200  t=68.032 h  reached=1
+   t2=-0.0011080  t=68.079 h  reached=1
+   t2=-0.0010960  t=68.128 h  reached=1
+   t2=-0.0010840  t=68.179 h  reached=1
+   t2=-0.0010720  t=68.232 h  reached=1
+   t2=-0.0010600  t=68.288 h  reached=1
+   t2=-0.0010480  t=68.345 h  reached=1
+   t2=-0.0010360  t=68.406 h  reached=1
+   t2=-0.0010240  t=68.469 h  reached=1
+   t2=-0.0010120  t=68.535 h  reached=1
+   t2=-0.0010000  t=68.603 h  reached=1
+   t2=-0.0009880  t=68.674 h  reached=1
+   t2=-0.0009760  t=68.748 h  reached=1
+   t2=-0.0009640  t=68.825 h  reached=1
+   t2=-0.0009520  t=68.906 h  reached=1
+   t2=-0.0009400  t=68.989 h  reached=1
+   t2=-0.0009280  t=69.076 h  reached=1
+   t2=-0.0009160  t=69.166 h  reached=1
+   t2=-0.0009040  t=69.26 h  reached=1
+   t2=-0.0008920  t=69.358 h  reached=1
+   t2=-0.0008800  t=69.459 h  reached=1
+   t2=-0.0008680  t=69.565 h  reached=1
+   t2=-0.0008560  t=69.674 h  reached=1
+   t2=-0.0008440  t=69.788 h  reached=1
+   t2=-0.0008439  t=69.789 h  reached=1
+   t2=-0.0008320  t=69.907 h  reached=1
+   t2=-0.0008200  t=70.03 h  reached=1
+   t2=-0.0008080  t=70.157 h  reached=1
+   t2=-0.0007960  t=70.29 h  reached=1
+   t2=-0.0007840  t=70.428 h  reached=1
+   t2=-0.0007720  t=70.571 h  reached=1
+   t2=-0.0007600  t=70.72 h  reached=1
+   t2=-0.0007480  t=70.875 h  reached=1
+   t2=-0.0007420  t=70.955 h  reached=1
+   t2=-0.0007360  t=71.036 h  reached=1
+   t2=-0.0007240  t=71.203 h  reached=1
+   t2=-0.0007120  t=71.377 h  reached=1
+   t2=-0.0007000  t=71.557 h  reached=1
+   t2=-0.0006880  t=71.745 h  reached=1
+   t2=-0.0006760  t=71.941 h  reached=1
+   t2=-0.0006640  t=72.144 h  reached=1
+   t2=-0.0006520  t=72.355 h  reached=1
+   t2=-0.0006400  t=72.575 h  reached=1
+   t2=-0.0006280  t=72.804 h  reached=1
+   t2=-0.0006160  t=73.043 h  reached=1
+   t2=-0.0006040  t=73.291 h  reached=1
+   t2=-0.0005920  t=73.55 h  reached=1
+   t2=-0.0005800  t=73.82 h  reached=1
+   -> t2: t范围 [67.539,73.820]h, 63点已存 sens3/sens_t2.csv
+
+### t3  N=1601  63点 127.9s
+   t3= 1.5000000  t=74.296 h  reached=1
+   t3= 1.5175000  t=74.112 h  reached=1
+   t3= 1.5350000  t=73.936 h  reached=1
+   t3= 1.5525000  t=73.768 h  reached=1
+   t3= 1.5700000  t=73.608 h  reached=1
+   t3= 1.5875000  t=73.455 h  reached=1
+   t3= 1.5946000  t=73.394 h  reached=1
+   t3= 1.6050000  t=73.308 h  reached=1
+   t3= 1.6225000  t=73.167 h  reached=1
+   t3= 1.6400000  t=73.033 h  reached=1
+   t3= 1.6575000  t=72.904 h  reached=1
+   t3= 1.6750000  t=72.78 h  reached=1
+   t3= 1.6925000  t=72.661 h  reached=1
+   t3= 1.7100000  t=72.547 h  reached=1
+   t3= 1.7275000  t=72.437 h  reached=1
+   t3= 1.7450000  t=72.332 h  reached=1
+   t3= 1.7625000  t=72.23 h  reached=1
+   t3= 1.7800000  t=72.133 h  reached=1
+   t3= 1.7975000  t=72.039 h  reached=1
+   t3= 1.8150000  t=71.948 h  reached=1
+   t3= 1.8325000  t=71.86 h  reached=1
+   t3= 1.8500000  t=71.776 h  reached=1
+   t3= 1.8675000  t=71.695 h  reached=1
+   t3= 1.8850000  t=71.616 h  reached=1
+   t3= 1.9025000  t=71.54 h  reached=1
+   t3= 1.9200000  t=71.467 h  reached=1
+   t3= 1.9375000  t=71.396 h  reached=1
+   t3= 1.9550000  t=71.328 h  reached=1
+   t3= 1.9725000  t=71.261 h  reached=1
+   t3= 1.9900000  t=71.197 h  reached=1
+   t3= 2.0075000  t=71.135 h  reached=1
+   t3= 2.0250000  t=71.075 h  reached=1
+   t3= 2.0425000  t=71.017 h  reached=1
+   t3= 2.0600000  t=70.96 h  reached=1
+   t3= 2.0617500  t=70.955 h  reached=1
+   t3= 2.0775000  t=70.906 h  reached=1
+   t3= 2.0950000  t=70.852 h  reached=1
+   t3= 2.1125000  t=70.801 h  reached=1
+   t3= 2.1300000  t=70.751 h  reached=1
+   t3= 2.1475000  t=70.702 h  reached=1
+   t3= 2.1650000  t=70.655 h  reached=1
+   t3= 2.1825000  t=70.61 h  reached=1
+   t3= 2.2000000  t=70.565 h  reached=1
+   t3= 2.2175000  t=70.522 h  reached=1
+   t3= 2.2350000  t=70.48 h  reached=1
+   t3= 2.2525000  t=70.439 h  reached=1
+   t3= 2.2700000  t=70.399 h  reached=1
+   t3= 2.2875000  t=70.361 h  reached=1
+   t3= 2.3050000  t=70.323 h  reached=1
+   t3= 2.3225000  t=70.287 h  reached=1
+   t3= 2.3400000  t=70.251 h  reached=1
+   t3= 2.3575000  t=70.216 h  reached=1
+   t3= 2.3750000  t=70.182 h  reached=1
+   t3= 2.3925000  t=70.149 h  reached=1
+   t3= 2.4100000  t=70.117 h  reached=1
+   t3= 2.4275000  t=70.086 h  reached=1
+   t3= 2.4450000  t=70.055 h  reached=1
+   t3= 2.4625000  t=70.025 h  reached=1
+   t3= 2.4800000  t=69.996 h  reached=1
+   t3= 2.4975000  t=69.968 h  reached=1
+   t3= 2.5150000  t=69.94 h  reached=1
+   t3= 2.5325000  t=69.913 h  reached=1
+   t3= 2.5500000  t=69.887 h  reached=1
+   -> t3: t范围 [69.887,74.296]h, 63点已存 sens3/sens_t3.csv

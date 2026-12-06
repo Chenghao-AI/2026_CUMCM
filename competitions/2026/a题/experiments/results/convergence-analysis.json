@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "grid_ratio": 2,
+  "method": "three-grid apparent order and Richardson extrapolation",
+  "q3": {
+    "apparent_order_last_three_grids": 2.494224905851461,
+    "richardson_extrapolated_h": 57.17140139106073,
+    "fine_to_extrapolated_difference_h": 0.006821221310715941
+  },
+  "q4": {
+    "apparent_order_last_three_grids": 2.0316770175780645,
+    "richardson_extrapolated_h": 50.82071647986156,
+    "fine_to_extrapolated_difference_h": 0.001197003414247888
+  },
+  "caution": "Diagnostic discretization estimate only; not a physical confidence interval."
+}

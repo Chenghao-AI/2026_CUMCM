@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "input_meta": {
+    "environment_path": "input/附件/附件1.xlsx",
+    "radius_path": "input/附件/附件2.xlsx",
+    "environment_last_time_s": 14400.0,
+    "radius_last_time_s": 259200.0,
+    "radius_range_m": [
+      0.01198,
+      0.02
+    ]
+  },
+  "backend": "CPU/SciPy sparse BDF",
+  "nodes": {
+    "q1": 201,
+    "q2_q3_q4": 1601
+  },
+  "primary_boundary": {
+    "moisture": "Robin, hm=8e-7 m/s",
+    "temperature": "convective without latent",
+    "environment_tail": "hold last observation"
+  },
+  "q3_finish_time_s": 205841.6014045372,
+  "q3_finish_time_h": 57.17822261237145,
+  "q4_finish_time_s": 182958.8885397929,
+  "q4_finish_time_h": 50.82191348327581,
+  "latent": {
+    "q3_finish_time_h": 62.62131681303165,
+    "q4_finish_time_h": 56.109458862729404
+  },
+  "checks": {
+    "constant_field_zero_flux_max_abs": 0.0,
+    "finite_volume_conservation_relative_residual": 4.103330872283623e-15
+  },
+  "grid_convergence": [
+    {
+      "nodes": 201,
+      "q1_max_abs_T_C": 0.0010880238949653176,
+      "q1_max_abs_C": 0.00029314799917612433,
+      "q3_finish_h": 58.69095361239808,
+      "q3_diff_from_1601_h": 1.5127310000266334,
+      "q4_finish_h": 50.90561679720677,
+      "q4_diff_from_1601_h": 0.08370331393096109
+    },
+    {
+      "nodes": 401,
+      "q1_max_abs_T_C": 0.0007884858533202532,
+      "q1_max_abs_C": 6.921365412138059e-05,
+      "q3_finish_h": 57.38793991168713,
+      "q3_diff_from_1601_h": 0.2097172993156775,
+      "q4_finish_h": 50.840728311328625,
+      "q4_diff_from_1601_h": 0.0188148280528182
+    },
+    {
+      "nodes": 801,
+      "q1_max_abs_T_C": 0.0005525229714749003,
+      "q1_max_abs_C": 1.5042850152635623e-05,
+      "q3_finish_h": 57.209833892559956,
+      "q3_diff_from_1601_h": 0.031611280188506896,
+      "q4_finish_h": 50.82561078579718,
+      "q4_diff_from_1601_h": 0.003697302521374013
+    },
+    {
+      "nodes": 1601,
+      "q1_max_abs_T_C": 0.0,
+      "q1_max_abs_C": 0.0,
+      "q3_finish_h": 57.17822261237145,
+      "q3_diff_from_1601_h": 0.0,
+      "q4_finish_h": 50.82191348327581,
+      "q4_diff_from_1601_h": 0.0
+    }
+  ],
+  "runtime_s": 44.23885178565979
+}

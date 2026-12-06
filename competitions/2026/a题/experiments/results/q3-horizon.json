@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "latent": false,
+      "finish_time_s": 1193865.3084180162,
+      "finish_time_h": 331.62925233833784,
+      "nfev": 5318
+    },
+    {
+      "latent": true,
+      "finish_time_s": 1263861.5786594518,
+      "finish_time_h": 351.0726607387366,
+      "nfev": 5571
+    }
+  ]
+}

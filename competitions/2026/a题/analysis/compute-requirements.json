@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "workload_class": "moderate",
+  "kernel_type": "sparse_linear_algebra",
+  "parameter_dimension": 3,
+  "estimated_evaluations": 9,
+  "estimated_memory_per_worker_mb": 500,
+  "estimated_runtime_minutes": 40,
+  "vectorizable": true,
+  "differentiable": false,
+  "branch_heavy": false,
+  "gpu_allowed": false,
+  "dominant_kernel": "Repeated solution of small banded or sparse nonlinear radial diffusion systems with event detection",
+  "spatial_unknowns": "Three Q2-Q3 fixed-domain heat-moisture boundary scenarios; production grid 3200 cell-centered radial finite volumes per field, with 1600-cell convergence checks",
+  "time_horizon": "Each scenario is first integrated to the global C<=0.15 event, then all three are continued to the slowest scenario drying time for a common plotting horizon",
+  "expected_runs": "Three 1600-cell convergence solves, three 3200-cell production solves, followed by common-horizon surface reconstruction and plotting",
+  "final_fidelity": "Conservative cylindrical finite-volume method, sparse implicit Radau integration, rtol 2e-10, componentwise atol 1e-11/1e-12, maximum step 30 s, continuous event localization",
+  "checkpoint_policy": "Write per-scenario summaries and restartable states before long sensitivity batches",
+  "notes": "The three scenarios share inputs, mesh, material laws and event semantics; only the surface heat/mass closure changes. Runs are sequential and only surface histories are retained, with 1 s sampling over the first 1800 s and 300 s thereafter, so the high-resolution state matrix is not duplicated in memory. The Modified Oswin scenario uses the user-confirmed A(T)=0.1272-0.000742T and B(T)=0.4164+0.001368T without refitting. GPU transfer and adaptive event-control overhead would dominate, so CPU sparse solvers remain the evidence-based default."
+}

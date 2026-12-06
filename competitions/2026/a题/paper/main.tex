@@ -1,0 +1,853 @@
+\documentclass[UTF8,10.5pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{graphicx,subcaption,float,placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{listings,xcolor,setspace,enumitem,fancyhdr,caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\setstretch{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\captionsetup{font=small,labelsep=quad}
+\pagestyle{fancy}\fancyhf{}\cfoot{\thepage}\renewcommand{\headrulewidth}{0pt}
+\ctexset{section={format=\centering\heiti\zihao{4},beforeskip=10pt,afterskip=6pt},subsection={format=\heiti\zihao{-4},beforeskip=8pt,afterskip=4pt},subsubsection={format=\heiti\zihao{5},beforeskip=6pt,afterskip=3pt}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\R}{\mathbb{R}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,frame=single,numbers=left,numberstyle=\tiny,showstringspaces=false,columns=fullflexible,keepspaces=true}
+\title{基于守恒热湿耦合与移动边界的圆柱药材烘干模型}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+针对圆柱形中药材在热风环境中的预热、恒温干燥及收缩问题，本文建立轴对称热湿耦合模型。附件1经审计得到241个等间隔边界点，附件2得到145个半径点且半径由$2.000\unit{cm}$单调减至$1.198\unit{cm}$。水分边界并非直接强制等于烘房含湿量，而是使用题给传质系数的Robin条件；温度边界按要求并行考察无潜热与含潜热两类。空间上采用守恒节点控制体积，面扩散系数取调和平均，时间上用稀疏BDF积分并连续定位$\max_r C-0.15=0$的首次过零点。
+
+\textbf{Q1（问题1）：}采用常物性圆柱热传导--变扩散率水分模型，得到$1800\unit{s}$时中心温度$\bm{33.5757\,^{\circ}C}$、表面温度$\bm{36.7859\,^{\circ}C}$，中心/表面含水率为$\bm{2.5500/1.5102}$。径向剖面呈“表面先升温、先脱水”的一致结构。若把干基含水率差直接折算为全部蒸发潜热，模型会将30分钟末温度压至约$3$--$4\,^{\circ}\mathrm C$，与预热机理冲突；故含潜热式保留为结构敏感性，正式填表采用题面可闭合的无潜热式。
+
+\textbf{Q2（问题2）：}代入附录3的$\rho(C),c_p(C),k(C),D(C,T)$，在前三小时保留附件1的实测瞬态。$3\unit{h}$时中心/表面温度为$\bm{49.8495/49.9656\,^{\circ}C}$，含水率为$\bm{1.7662/1.0081\,kg\,kg^{-1}}$；温度先趋于均匀，而水分仍保留明显径向梯度，表明过程由后期内部扩散控制。
+
+\textbf{Q3（问题3）：}以“所有位置严格低于$0.15$”为首次通过事件，1601节点主模型给出固定半径药材烘干时间$\bm{57.1782\,h}$。801到1601节点的终止时间仅差$0.0316\unit{h}$，控制体积守恒相对残差为$4.11\times10^{-15}$；含潜热情景为$62.6213\unit{h}$。尾温$\pm2\,^{\circ}\mathrm C$情景给出约$53.73$--$61.01\unit{h}$，该范围属于结构敏感性而非置信区间。
+
+\textbf{Q4（问题4）：}将附件2的$R(t)$嵌入材料坐标$x=r/R(t)$，并采用附录4物性。全域首次达标时间为$\bm{50.8219\,h}$，含潜热情景为$56.1095\unit{h}$；冻结半径而保持其余Q4物性时需$129.1970\unit{h}$，证明扩散尺度缩短是主要加速机制。最终四个结果工作簿按题定时间与空间分辨率输出，所有数值在导出时保留四位小数。
+
+\textbf{关键词：}热风干燥；热湿耦合；Robin边界；有限体积法；移动边界；首次通过时间
+\end{abstract}
+\newpage
+
+\section{问题重述与研究路线}
+\subsection{任务重述}
+长度$L=25\unit{cm}$、初始半径$R_0=2\unit{cm}$的药材可近似为圆柱体，初温为$28\,^{\circ}\mathrm C$，初始干基含水率为$2.55\unit{kg\,kg^{-1}}$。问题1要求描述前$1800\unit{s}$的预热平衡；问题2把物性改为温度--含水率相关形式并描述整个过程；问题3以全域阈值$0.15\unit{kg\,kg^{-1}}$确定停止时刻；问题4进一步把附件2观测到的半径收缩并入模型。四问不只是更换参数：它们依次增加变物性、事件检测和移动几何，故应由同一守恒框架逐层扩展。
+
+题面给出烘房温度$T_\infty(t)$与“水分浓度”$C_\infty(t)$。后者和药材干基含水率同标为$\unit{kg\,kg^{-1}}$，但两者的物理基准并未进一步说明。另一方面，附录2明确给出传质系数$h_m=8\times10^{-7}\unit{m\,s^{-1}}$。若令表面含水率直接等于$C_\infty$，便完全丢失该参数；因此本文以Robin条件为题面闭合主边界，同时将“强传质极限”和参数扰动用于检验。
+
+\subsection{四问之间的递进关系}
+问题1提供常物性与短时间窗口，可用于核对边界符号、初始条件和热湿响应方向。问题2的变物性扩散率含有$\exp(-a/C)\exp(-3850/T)$，使低含水率表层成为困难区域。问题3的停止规则是空间最大值的首次通过，不能用平均含水率替代。问题4中$R(t)$下降，扩散距离、表面积和控制体积同步变化，需在材料坐标中保持守恒。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm and 14mm,>=Latex,every node/.style={font=\small},box/.style={draw,rounded corners,align=center,minimum width=42mm,minimum height=8mm},decision/.style={draw,diamond,aspect=2.4,align=center,inner sep=1.5pt}]
+\node[box] (input) {题面、附件1、附件2\\数据审计与单位统一};
+\node[box,below=of input] (bc) {确定Robin水分边界\\并列无潜热/含潜热热边界};
+\node[decision,below=of bc] (q) {是否考虑收缩？};
+\node[box,below left=9mm and 16mm of q] (fixed) {Q1--Q3：固定域$r\in[0,R_0]$};
+\node[box,below right=9mm and 16mm of q] (moving) {Q4：材料坐标$x=r/R(t)$};
+\node[box,below=18mm of q] (fvm) {守恒控制体积离散\\调和面系数+稀疏BDF};
+\node[box,below=of fvm] (event) {连续事件定位与网格加密\\边界敏感性、潜热对照、收缩消融};
+\node[box,below=of event] (output) {论文表1--6与四个结果工作簿};
+\draw[->] (input)--(bc);\draw[->] (bc)--(q);\draw[->] (q)--node[above left]{否}(fixed);\draw[->] (q)--node[above right]{是}(moving);
+\draw[->] (fixed)|-(fvm);\draw[->] (moving)|-(fvm);\draw[->] (fvm)--(event);\draw[->] (event)--(output);
+\end{tikzpicture}
+\caption{统一求解流程：模型分支只改变物性与几何，不改变守恒和验证口径}
+\label{fig:flow}
+\end{figure}
+
+\subsection{研究路线的证据基础}
+中药材干燥综述指出水分迁移、收缩和品质控制之间存在耦合\cite{wang2024drying}；已有圆柱食品干燥研究使用全隐式有限体积处理变物性与收缩\cite{dasilva2014cylindrical,tzempelikos2015quince}，移动边界模型则强调必须把半径变化与热质传递同时考虑\cite{adrover2020moving,zhu2021bidirectional}。这些文献只用于确定守恒框架和验证重点，数值物性仍严格采用题面附录2--4，未把异种材料参数移植到本题。
+
+\subsection{候选路线的筛选与取舍}
+同一题目可以构造从集总常微分方程到多孔介质多相模型的多种路线。本文以“题面参数能否闭合、能否输出径向场、能否表达收缩、能否验证”为四个标准筛选，而不以算法名称的新颖程度排序。
+
+\begin{table}[H]\centering\small\caption{候选模型路线比较}\label{tab:candidates}
+\begin{tabularx}{\textwidth}{p{.14\textwidth}XXXX}\toprule
+路线&题面闭合性&径向场与阈值&收缩表达&裁决\\\midrule
+集总热湿ODE&参数少、透明&不能可靠表达“各处”阈值&只能经验改时间常数&仅作Q1热基线\\
+固定域圆柱PDE&Q1--Q3参数完整&直接输出$T(r,t),C(r,t)$&不适合Q4&作为Q1--Q3主模型\\
+材料坐标移动PDE&需附件2的$R(t)$&可在当前域上判定最大值&直接进入$R^{-2}$尺度&作为Q4主模型\\
+全多相多孔介质&需孔隙率、水活度、渗透率等&理论更细但参数不可辨识&可耦合应力与形变&题面数据不足，暂不采用\\
+全额潜热边界&量纲可闭合&可并列求解&与几何兼容&Q1温度反证后降为情景\\\bottomrule
+\end{tabularx}\end{table}
+
+集总模型不能回答不同半径处的表格，也会把平均含水率误作“所有位置”；全多相模型虽然更复杂，却需要题面未给的平衡含水率、蒸汽扩散、毛细压力和孔隙率函数，新增参数无法由两份附件辨识。固定域/移动域PDE恰好使用已给参数并输出题定场，因此在复杂度与可验证性之间最合适。
+
+文献证据也按“对模型产生何种改变”登记，而非只列相关标题。综述支持把收缩与品质看成重要机制\cite{wang2024drying}；圆柱有限体积研究支持保守离散和变物性\cite{dasilva2014cylindrical,tzempelikos2015quince}；移动边界研究支持材料坐标和几何消融\cite{adrover2020moving,zhu2021bidirectional}；IAPWS只用于潜热物性来源\cite{iapws1992saturation}。不同材料论文中的拟合参数没有进入本题公式，避免“有引用但数值不可迁移”的常见错误。
+
+\section{数据审计、模型假设与符号}
+\subsection{附件数据的全域形态}
+附件1共有241行有效观测，时间从0到$14400\unit{s}$且步长恒为$60\unit{s}$；温度范围为$28.000$--$50.246\,^{\circ}\mathrm C$，烘房水分浓度范围为$0.01963$--$0.05025\unit{kg\,kg^{-1}}$。附件2共有145行，有效步长恒为$1800\unit{s}$，半径差分中52个为负、92个为零、没有正跳变。因此平台应解释为测量分辨率而非回弹，采用保形三次插值可避免普通高阶样条产生非物理过冲。
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{environment-boundary.png}\caption{附件1的温湿边界}\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{radius-shrinkage.png}\caption{附件2的半径序列}\end{subfigure}
+\caption{原始数据的全域结构；建模保留瞬态、平台和端点}
+\label{fig:data}
+\end{figure}
+
+\subsection{插值选择及其可逆性}
+附件1、附件2都需要在自适应时间步的任意时刻取值。若在相邻观测点$(t_i,y_i)$之间使用分段线性函数，原始点可以精确通过，但导数在每个$t_i$不连续；若使用普通三次样条，半径平台附近可能出现$R'(t)>0$的过冲。本文采用分段三次Hermite保形插值（PCHIP）：其节点斜率由相邻割线斜率的加权调和平均确定，当割线异号或任一为零时令节点斜率为零。记
+\begin{equation}
+\delta_i=\frac{y_{i+1}-y_i}{t_{i+1}-t_i},\qquad
+m_i=\begin{cases}
+0,&\delta_{i-1}\delta_i\le0,\\
+\dfrac{w_1+w_2}{w_1/\delta_{i-1}+w_2/\delta_i},&\delta_{i-1}\delta_i>0,
+\end{cases}\label{eq:pchip}
+\end{equation}
+其中$w_1=2(t_{i+1}-t_i)+(t_i-t_{i-1})$、$w_2=(t_{i+1}-t_i)+2(t_i-t_{i-1})$。每段再由$y_i,y_{i+1},m_i,m_{i+1}$唯一确定三次Hermite多项式。对附件2，原差分从不为正，所以式\eqref{eq:pchip}保证插值半径仍非增；对附件1，它保留局部波动而不引入超出相邻点范围的振荡。
+
+具体地，令$h_i=t_{i+1}-t_i$、$s=(t-t_i)/h_i$，则区间内插值为
+\begin{align}
+P_i(t)={}&(2s^3-3s^2+1)y_i+(s^3-2s^2+s)h_im_i\nonumber\\
+&+(-2s^3+3s^2)y_{i+1}+(s^3-s^2)h_im_{i+1}.
+\end{align}
+代入$s=0,1$可直接得到$P_i(t_i)=y_i$、$P_i(t_{i+1})=y_{i+1}$，故插值不会改变任何原始观测；一阶导数在节点两侧都等于$m_i$，避免分段线性边界把导数跳变传入刚性积分器。附件2中52个负差分、92个零差分且无正差分，调和斜率与零斜率规则共同保持平台和收缩方向。该数学构造解释了为什么不需要额外的移动平均或高阶全局样条。
+
+数据处理保持可逆：原始XLSX未改写，数值读取结果登记为UTF-8 CSV和JSON；所有观测点、字段顺序和单位保持不变。半径仅加一道累积最小值保护
+\begin{equation}
+R_i^{\mathrm{guard}}=\min_{0\le j\le i}R_j,\label{eq:rguard}
+\end{equation}
+而原数据没有正跳变，故本题式\eqref{eq:rguard}实际上不改变任何值。这样的“保护但不改数”设计使同一程序能在出现测量微小回升时仍保持几何可行，同时在本题不偷偷平滑观测。
+
+\begin{table}[H]\centering\small\caption{附件覆盖、处理与下游用途}\label{tab:dataaudit}
+\begin{tabularx}{\textwidth}{lrrXX}\toprule 数据&有效行数&覆盖范围&处理&进入模型的位置\\\midrule
+烘房温度&241&0--14400s&PCHIP原点通过，尾段保持末值&式\eqref{eq:heatbc0}、\eqref{eq:heatbcL}\\
+烘房水分&241&0--14400s&PCHIP原点通过，尾段保持末值&式\eqref{eq:robin}\\
+药材半径&145&0--259200s&非增保护+PCHIP&式\eqref{eq:movingmass}、\eqref{eq:movingbc}\\
+结果模板&4个&题定输出网格&只继承表名和首行语义&结果1--4工作簿\\\bottomrule
+\end{tabularx}\end{table}
+
+半径数据的末端$259200\unit{s}=72\unit{h}$晚于Q4终止时刻，因此Q4不依赖半径外推。相比之下，环境边界只到4 h，尾段保持影响Q3--Q4，必须用情景而不是一句“视为恒定”带过。该区别决定了不确定性分析的优先顺序。
+
+附件1只覆盖前4小时，而Q3、Q4的终止时间超过该窗口。主情景令$t>14400\unit{s}$后$T_\infty,C_\infty$保持末次观测值$50.165\,^{\circ}\mathrm C$与$0.04986\unit{kg\,kg^{-1}}$。这不是隐含事实，而是可检验的尾段条件；第\ref{sec:sensitivity}节另对尾温$\pm2\,^{\circ}\mathrm C$和尾湿$\pm0.01$作情景扰动。
+
+\subsection{基本假设及可检验后果}
+\begin{enumerate}[leftmargin=2.5em,itemsep=2pt]
+\item 圆柱截面轴对称，忽略周向差异。圆柱侧面积为$2\pi RL$，两端面积和为$2\pi R^2$，端面仅占总换热面积的$R/(L+R)=7.41\%$；故主模型忽略轴向端效应，并把这$7.41\%$面积份额作为结构局限而非声称误差。
+\item 初始温度和含水率在径向均匀。其直接后果是轴心梯度为零，短时变化从表面向内传播；若数值结果在$t\to0^+$出现中心突变，则离散失败。
+\item 题给$D$视为干基含水率的有效扩散系数，包含孔隙曲折度等未分解效应；不再额外乘经验校正因子。
+\item Q1--Q3半径固定为$R_0$；Q4认为$x=r/R(t)$标记同一材料位置，即均匀径向收缩。若半径数据不再单调或出现开裂，该材料坐标假设失效。
+\item 题给$\rho,c_p,k$为局部等效物性；在一个控制体内按当前$C,T$计算，面系数用调和平均以正确处理低扩散率薄层。
+\item 传热、传质系数在各阶段沿用附录2数值。附录3--4没有另给界面系数，故改动物性而不擅自拟合新的边界参数。
+\end{enumerate}
+
+\subsection{干基含水率、湿基质量分数与密度口径}
+题目把$C$定义为干基含水率，即水质量$m_w$与绝干物质量$m_d$之比：
+\begin{equation}
+C=\frac{m_w}{m_d}.
+\end{equation}
+若要换算为总湿物料中的水质量分数$w$，则
+\begin{equation}
+w=\frac{m_w}{m_w+m_d}=\frac{C}{1+C},\qquad C=\frac{w}{1-w}.\label{eq:drywet}
+\end{equation}
+初始$C_0=2.55$对应$w_0=0.7183$，阈值$C=0.15$对应$w=0.1304$。因此“从2.55降到0.15”不是总质量水分从255\%降到15\%，而是干基口径的变化。正文、代码和工作簿始终保存题定干基值，不在中间混用$w$。
+
+潜热边界需要单位面积的水质量流率。若题给$\rho$表示当前湿物料体积密度，则单位体积绝干物质量近似为
+\begin{equation}
+\rho_d=\frac{m_d}{V}=\frac{m_w+m_d}{V(1+C)}=\frac{\rho}{1+C}.\label{eq:rhod}
+\end{equation}
+式\eqref{eq:rhod}只用于含潜热情景把“每单位干质量的含水率通量”换成$\unit{kg\,m^{-2}s^{-1}}$；无潜热主模型的水分扩散方程直接使用题给有效$D$，不需另乘$\rho_d$。把两种口径分开可避免在质量方程中重复计入密度。
+
+烘房$C_\infty$也以kg/kg给出，但题面没有说明分母是干空气质量还是其他基准；它与药材$C$数值同单位不等于物理含义相同。本文按照题面提供的$h_m$建立工程型Robin差值，同时通过潜热反证明确其可辨识性边界，不把$C_\infty$直接解释为表面平衡含水率。
+
+\subsection{主要符号}
+\begin{table}[H]\centering\small
+\caption{符号、含义与单位}\label{tab:symbol}
+\begin{tabularx}{\textwidth}{cXc@{\quad}cXc}\toprule
+符号&含义&单位&符号&含义&单位\\\midrule
+$r$&到圆柱轴线的物理距离&m&$x$&材料坐标$r/R(t)$&1\\
+$R(t)$&药材当前半径&m&$L$&圆柱长度&m\\
+$T,T_\infty$&药材/烘房温度&K&$C,C_\infty$&药材/烘房水分浓度&kg/kg\\
+$\rho$&等效密度&kg/m$^3$&$c_p$&比热容&J/(kg K)\\
+$k$&导热系数&W/(m K)&$D$&有效水分扩散系数&m$^2$/s\\
+$h_T$&对流换热系数&W/(m$^2$ K)&$h_m$&对流传质系数&m/s\\
+$L_v$&水的汽化潜热&J/kg&$t_d$&全域首次达标时刻&s\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{统一热湿耦合模型}
+\subsection{由控制体守恒到径向方程}
+取半径为$r$、厚度为$\dd r$的同轴薄环，其体积为$\dd V=2\pi rL\dd r$。在无内部热源时，进入薄环的净导热量等于显热变化。将$r$与$r+\dd r$两侧的傅里叶通量作差，并除以$\dd V$，得
+\begin{align}
+\rho(C)c_p(C)\frac{\partial T}{\partial t}
+&=\frac{1}{r}\frac{\partial}{\partial r}\left(rk(C)\frac{\partial T}{\partial r}\right).\label{eq:heat}
+\end{align}
+同理，把$C$理解为单位干物质质量所含水质量、把题给$D$理解为该变量的有效扩散率，则
+\begin{align}
+\frac{\partial C}{\partial t}
+&=\frac{1}{r}\frac{\partial}{\partial r}\left(rD(C,T)\frac{\partial C}{\partial r}\right).\label{eq:mass}
+\end{align}
+式\eqref{eq:heat}与\eqref{eq:mass}的耦合来自$\rho,c_p,k,D$对状态的依赖；在无潜热主情景中，两式在体内仍是单向/弱双向耦合，即温度决定$D$，水分改变热物性。相关研究表明非等温与含水率共同作用可显著改变有效扩散率\cite{wangchen1999lowintensity}，故不能在全程只用一个常数$D$。
+
+轴心处由对称性有
+\begin{equation}
+\left.\frac{\partial T}{\partial r}\right|_{r=0}=0,\qquad
+\left.\frac{\partial C}{\partial r}\right|_{r=0}=0.\label{eq:center}
+\end{equation}
+初始条件为$T(r,0)=301.15\unit{K}$、$C(r,0)=2.55$。
+
+\subsection{水分Robin边界的选择}
+令向外水分通量为$J_C=-D\partial C/\partial r$。题给$h_m$的单位为速度，与含水率差相乘后正好得到$C$通量尺度，因此表面条件取
+\begin{equation}
+-D_s\left.\frac{\partial C}{\partial r}\right|_{R}
+=h_m\bigl(C_s-C_\infty(t)\bigr),\qquad h_m=8\times10^{-7}\unit{m\,s^{-1}}.\label{eq:robin}
+\end{equation}
+该式满足三个必要极限：$h_m=0$时无水分穿过表面；$C_s=C_\infty$时净通量为零；$h_m\to\infty$时趋于$C_s=C_\infty$的Dirichlet极限。进一步定义传质Biot数
+\begin{equation}
+\mathrm{Bi}_m=\frac{h_mR}{D_s}.\label{eq:bim}
+\end{equation}
+由于$D$含$\exp(-a/C)$，接近终止时$D_s$快速下降，$\mathrm{Bi}_m$随之增大并形成陡峭表面层。这解释了为何粗网格会显著高估Q3时长，也说明直接强制Dirichlet会夸大界面传质能力。
+
+\subsection{固定域整体水分平衡与边界符号复核}
+将式\eqref{eq:mass}乘$2r/R^2$并在$[0,R]$积分，结合轴心零通量与式\eqref{eq:robin}，可得体积平均含水率的精确关系
+\begin{align}
+\frac{\dd\bar C}{\dd t}
+&=\frac{2}{R^2}\int_0^R\frac{\partial C}{\partial t}r\dd r
+=\frac{2}{R^2}\left[rD C_r\right]_{0}^{R}\nonumber\\
+&=-\frac{2h_m}{R}(C_s-C_\infty).\label{eq:globalmass}
+\end{align}
+只要$C_s>C_\infty$，式\eqref{eq:globalmass}就保证$\bar C$下降；当二者相等时总体水分保持。这个关系不含内部$D$，因为内部通量在积分后相消；$D$决定的是达到某个$C_s$所需的内部梯度，而边界决定总体流出率。数值守恒测试正是把离散体积权重后的$\dot C_i$与式\eqref{eq:globalmass}右端比较。
+
+边界条件的符号可用单调剖面再核对。干燥时中心湿、表面干，故$C_r(R)<0$；于是$-D C_r>0$表示向外流出。加热时表面通常热于中心，$T_r(R)>0$；式\eqref{eq:heatbc0}右端在$T_s<T_\infty$时为正，表示由环境输入的热量等于向内导热的幅值。两式的正方向不同，但都以外法向$r$为几何参考，避免在代码中把“向外质量通量”和“向内热通量”混成一个符号。
+
+\begin{table}[H]\centering\small\caption{表面边界的量纲、符号和极限检查}\label{tab:boundarycheck}
+\begin{tabularx}{\textwidth}{lXXX}\toprule 边界项&量纲&正常干燥时符号&极限检查\\\midrule
+$-D C_r$&m/s（以干基变量计）&正，向外脱水&$C_r=0$时为零\\
+$h_m(C_s-C_\infty)$&m/s&当$C_s>C_\infty$时为正&$h_m=0$绝热质\\
+$kT_r$&W/m$^2$&预热时正&$T_s=T_\infty$时对流项为零\\
+$h_T(T_\infty-T_s)$&W/m$^2$&环境向药材供热时正&$h_T=0$绝热\\
+$L_vj_w$&W/m$^2$&蒸发时为耗热正值&$j_w=0$时退化为无潜热式\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{初始通量的手算闭环}
+用$t=0$的均匀场可以构造一个不依赖数值求解器的可手算检查。Q1湿基密度为$820\unit{kg,m^{-3}}$，故初始干物质密度和圆柱干物质质量分别为
+\begin{equation}
+\rho_{d,0}=\frac{820}{1+2.55}=230.9859\unit{kg,m^{-3}},\qquad
+M_d=\rho_{d,0}\pi R^2L=0.0725664\unit{kg}.
+\end{equation}
+由附件首点$C_\infty=0.01963$和式\eqref{eq:robin}，初始单位面积失水质量通量为
+\begin{equation}
+j_{w,0}=\rho_{d,0}h_m(C_0-C_\infty)=4.67584\times10^{-4}\unit{kg,m^{-2}s^{-1}}.
+\end{equation}
+侧面积$A_s=2\pi RL=0.0314159\unit{m^2}$，因此总失水率为$A_sj_{w,0}=1.46896\times10^{-5}\unit{kg,s^{-1}}$。另一方面，把式\eqref{eq:globalmass}乘$M_d$，得到
+\begin{equation}
+M_d\left(-\frac{2h_m}{R}(C_0-C_\infty)\right)=-1.46896\times10^{-5}\unit{kg,s^{-1}},
+\end{equation}
+与“面积$\times$通量”的手算完全相同。这个闭环同时检查了干/湿基密度换算、圆柱面积体积比$A_s/V=2/R$和Robin边界符号；若程序初始总体含水率上升或两侧不相等，说明实现存在单位或外法向错误。
+
+\subsection{忽略端面传递的结构量级}
+主模型只解析径向场，因而端面设为绝热/不传质。圆柱侧面积为$A_s=2\pi RL$，两端总面积$A_e=2\pi R^2$，有
+\begin{equation}
+\frac{A_e}{A_s}=\frac{R}{L}=0.08,\qquad
+\frac{A_e}{A_s+A_e}=\frac{R}{L+R}=7.41\%.
+\end{equation}
+若端面与侧面恰有相同通量且内部过程完全受外表面积控制，加入端面会使集总时间尺度乘以
+\begin{equation}
+\frac{A_s}{A_s+A_e}=0.9259.
+\end{equation}
+但真实端面还引入轴向25 cm尺度与不同路径，不能把7.41\%直接宣称为Q3/Q4误差。
+
+本文把它作为结构量级上限提示：径向模型抓住占面积92.59\%的侧面传递。若需工程外推，应再建立二维$(r,z)$模型并用端部温湿度观测检验，而不是在当前答案上机械乘修正系数。
+
+\subsection{无潜热与含潜热温度边界}
+无潜热主情景只计显热对流。以$r$正方向为外法向，有
+\begin{equation}
+k_s\left.\frac{\partial T}{\partial r}\right|_{R}
+=h_T\bigl(T_\infty(t)-T_s\bigr),\qquad h_T=25\unit{W\,m^{-2}K^{-1}}.\label{eq:heatbc0}
+\end{equation}
+式\eqref{eq:heatbc0}与常见形式$-kT_r=h_T(T_s-T_\infty)$等价，且当烘房更热时右端为正，保证表面温度向外递增、热量向内传导。
+
+用户要求同时考察潜热。将干基体积密度近似为$\rho_d=\rho/(1+C_s)$，由式\eqref{eq:robin}得到单位面积水质量通量
+\begin{equation}
+j_w=\rho_dh_m(C_s-C_\infty).\label{eq:jw}
+\end{equation}
+于是含潜热边界写为
+\begin{equation}
+k_sT_r|_R=h_T(T_\infty-T_s)-L_v(T_s)j_w,\label{eq:heatbcL}
+\end{equation}
+其中依据IAPWS饱和水物性\cite{iapws1992saturation}，在本题温区使用
+\begin{equation}
+L_v(T_s)=2.5008\times10^6-2360(T_s-273.15)\quad\unit{J\,kg^{-1}}.\label{eq:lv}
+\end{equation}
+式\eqref{eq:heatbcL}量纲闭合，但仍需要$C_\infty\leftrightarrow$蒸汽分压、$C_s\leftrightarrow$水活度的映射才能成为可辨识的真实界面模型。本文不补造该关系，而是把它作为增强情景，并用预热温度合理性裁决。
+
+初始时刻可用数量级预判潜热冲突。由式\eqref{eq:rhod}，Q1初始干基密度为
+$\rho_d=820/(1+2.55)=230.99\unit{kg\,m^{-3}}$。附件首点$C_\infty=0.01963$，故式\eqref{eq:jw}给出
+\begin{equation}
+j_w(0)\approx230.99\times8\times10^{-7}\times(2.55-0.01963)
+=4.68\times10^{-4}\unit{kg\,m^{-2}s^{-1}}.
+\end{equation}
+$28\,^{\circ}\mathrm C$时式\eqref{eq:lv}约为$2.435\times10^6\unit{J\,kg^{-1}}$，对应潜热负荷约$1.14\times10^3\unit{W\,m^{-2}}$。而$t=0$时$T_\infty=T_s=28\,^{\circ}\mathrm C$，显热对流恰为零；于是式\eqref{eq:heatbcL}必然先把表面冷却。这个数量级分析在求解前便预示含潜热模型会失败，数值轨迹只是把失败程度定量化。
+
+若真实界面由空气湿度控制，通量应更接近$k_g[p_v^*(T_s,a_w)-p_{v,\infty}]$，其中$p_v^*$需要水活度$a_w(C,T)$。题面缺少该函数，所以不能通过任意缩小$L_v$或给潜热乘经验系数来“修漂亮”温度。本文选择保留物理潜热量级并如实判定结构不闭合。
+
+\subsection{题给物性函数}
+Q1取$\rho=820$、$c_p=2600$、$k=0.36$及
+\begin{equation}
+D_1(C)=7\times10^{-9}\exp\left(-\frac{0.89}{C}\right).\label{eq:d1}
+\end{equation}
+Q2--Q3取
+\begin{align}
+\rho_3&=650+128C,&c_{p,3}&=1450+2736\frac{C}{C+1},\nonumber\\
+k_3&=0.21+0.38\frac{C}{C+1},&D_3&=2.4\times10^{-3}\exp\left(-\frac{0.45}{C}-\frac{3850}{T}\right).\label{eq:prop3}
+\end{align}
+Q4则取
+\begin{align}
+\rho_4&=760+90C,&c_{p,4}&=1850+2150\frac{C}{C+1},\nonumber\\
+k_4&=0.12+0.20\frac{C}{C+1},&D_4&=4.2\times10^{-4}\exp\left(-\frac{0.30}{C}-\frac{3850}{T}\right).\label{eq:prop4}
+\end{align}
+所有温度代入$D$时均用K。图\ref{fig:diffusivity}表明当$C$趋近$0.15$时，两套$D$均急剧下降；温度提高则整体抬升扩散率。这一“双指数竞争”决定了尾温敏感性和表面低扩散层。
+
+\subsection{物性随干燥进程的定量变化}
+在$T=50.165\,^{\circ}\mathrm C$下，把高含水状态$C=2.55$与阈值状态$C=0.15$代入式\eqref{eq:prop3}--\eqref{eq:prop4}，得到表\ref{tab:propscale}。该表不是额外拟合，而是题给公式的直接计算。
+
+\begin{table}[H]\centering\small\caption{代表状态下的题给物性}\label{tab:propscale}
+\begin{tabular}{ccrrrr}\toprule 物性组&$C$&$\rho$/kg m$^{-3}$&$c_p$/J kg$^{-1}$K$^{-1}$&$k$/W m$^{-1}$K$^{-1}$&$D$/m$^2$s$^{-1}$\\\midrule
+物性组3&2.55&976.4&3415.30&0.48296&$1.3553\times10^{-8}$\\
+物性组3&0.15&669.2&1806.87&0.25957&$8.0500\times10^{-10}$\\
+物性组4&2.55&989.5&3394.37&0.26366&$2.5155\times10^{-9}$\\
+物性组4&0.15&773.5&2130.43&0.14609&$3.8294\times10^{-10}$\\\bottomrule
+\end{tabular}\end{table}
+
+物性组3的$D$从高含水到阈值下降约16.8倍，物性组4下降约6.6倍；这解释了Q3为何比Q4更容易形成数值上难解析的低$D$层。另一方面，物性组4高含水阶段$D$反而比物性组3低，但其收缩会持续缩短$R^2$尺度，故不能只比较某一个时刻的$D$大小来判断谁干得更快。
+
+热物性也随$C$下降：$\rho c_p$降低使温度响应更快，$k$降低又抑制内部导热。前三小时数值结果表明热场最终仍接近均匀，说明在本题参数下热容量下降和较长时间占主导。若把全部物性冻结在初值，便会漏掉这些相反效应，因此只把冻结物性用于Q1而非Q2--Q4。
+
+\begin{figure}[H]\centering\includegraphics[width=.86\textwidth]{diffusivity-mechanism.png}\caption{题给扩散率随含水率和温度的变化（虚线为终止阈值）}\label{fig:diffusivity}\end{figure}
+
+\subsection{无量纲尺度与主导机制预判}
+令$\theta=(T-T_0)/(T_\infty^*-T_0)$、$Y=(C-C_\infty^*)/(C_0-C_\infty^*)$、$\xi=r/R$、$\tau=t/t_* $。若暂把物性冻结在代表状态，式\eqref{eq:heat}--\eqref{eq:mass}化为
+\begin{align}
+\frac{\partial\theta}{\partial \mathrm{Fo}_T}&=\frac1\xi\frac{\partial}{\partial\xi}\left(\xi\frac{\partial\theta}{\partial\xi}\right),&
+\mathrm{Fo}_T&=\frac{\alpha t}{R^2},\quad \mathrm{Bi}_T=\frac{h_TR}{k},\label{eq:dimheat}\\
+\frac{\partial Y}{\partial \mathrm{Fo}_m}&=\frac1\xi\frac{\partial}{\partial\xi}\left(\xi\frac{\partial Y}{\partial\xi}\right),&
+\mathrm{Fo}_m&=\frac{Dt}{R^2},\quad \mathrm{Bi}_m=\frac{h_mR}{D}.\label{eq:dimmass}
+\end{align}
+Q1的$\alpha=1.69\times10^{-7}\unit{m^2s^{-1}}$，故$1800\unit{s}$时$\mathrm{Fo}_T\approx0.76$；而$\mathrm{Bi}_T=h_TR/k\approx1.39$，不满足通常的集总温度条件$\mathrm{Bi}_T\ll0.1$。因此温度虽然比水分均匀得快，仍不能在30 min内直接视作空间常数。
+
+对水分而言，$D$随状态变化几个数量级，单一$\mathrm{Fo}_m$不足以概括全程。更有意义的是跟踪表面$\mathrm{Bi}_m(t)$：Q3的801节点诊断由约1.49上升到$5.19\times10^3$，Q4由约6.82上升到$1.03\times10^3$。这表示前期界面与内部阻力同量级，后期内部低扩散层占主导。故提高$h_m$只能有限缩短时间，而提高尾段温度通过Arrhenius因子作用于全域$D$，影响更显著。
+
+\begin{table}[H]\centering\small\caption{特征尺度预判与后验验证}\label{tab:scale}
+\begin{tabularx}{\textwidth}{lXX}\toprule 指标&预判&数值结果中的对应证据\\\midrule
+$\mathrm{Bi}_T\approx1.39$&Q1不能使用集总温度作主模型&集总基线在1800s偏高1.1747$^{\circ}$C\\
+$\mathrm{Fo}_T(1800s)\approx0.76$&预热末端已明显升温但仍有径向差&中心/表面33.5757/36.7859$^{\circ}$C\\
+$\mathrm{Bi}_m$后期急增&外界传质不再是唯一瓶颈&$h_m$增加20\%只小幅缩短时长\\
+$t_D\propto R^2/D$&收缩会显著加速Q4&固定半径129.1970h，移动半径50.8219h\\\bottomrule
+\end{tabularx}\end{table}
+
+上述无量纲分析不用于替代数值求解，而用于在计算前预测“应看到什么”。如果最终结果显示$h_m$扰动极其敏感、收缩无效或Q1全域瞬时等温，就应回查边界与离散，而不是把反常结果直接解释为药材特性。
+
+\subsection{参数闭合性、可识别性与证据分层}
+为避免“方程写得越复杂就越可信”的误区，把计算映射写为
+\begin{equation}
+\bm y=\mathcal M\!\left(\bm\theta_{\rm given},\bm b_{\rm obs},\bm\eta_{\rm struct}\right),
+\end{equation}
+其中$\bm\theta_{\rm given}$是题面直接给定的物性与换热/传质参数，$\bm b_{\rm obs}$是附件观测边界，$\bm\eta_{\rm struct}$则包含轴向绝热、均匀收缩和观测尾段延拓等结构选择。三类量不能混为“待拟合参数”：本题没有内部温湿场或质量损失观测，若同时反演$D,h_m$和潜热通量，会出现多组参数给出相近终点的不可辨识性。因此本文不做无数据支撑的参数优化，只对结构量进行有边界的情景与消融。
+
+\begin{table}[H]\centering\small\caption{输入闭合性与可识别性账本}\label{tab:identifiability}
+\begin{tabularx}{\textwidth}{lXXX}\toprule 对象&证据来源&进入模型的位置&本文处理\\\midrule
+$h_T,h_m$&题面附录2&表面Robin通量&固定为题给值，另对$h_m$作$\pm20\%$局部扰动\\
+$\rho,c_p,k,D$&题面附录2--4&控制方程系数&逐状态直接计算，不回归改写\\
+$T_\infty,C_\infty$&附件1的0--4 h观测&时变外界边界&区间内PCHIP，区间外保持末值并作尾段情景\\
+$R(t)$&附件2的0--72 h观测&Q4的$R^{-1},R^{-2}$项&单调PCHIP；主事件在观测覆盖内\\
+$C_{eq}(a_w,T)$、蒸汽分压&题面未给&可辨识潜热界面通量&不补造；全额潜热仅作结构情景\\
+内部$T,C$观测&题面未给&外部物理精度验证&明确为证据缺口，不用网格误差替代\\
+\bottomrule\end{tabularx}\end{table}
+
+该账本决定了结论措辞：57.1782 h和50.8219 h是“给定题面物性与主边界下的模型条件答案”，不是现实批次的统计置信均值；尾段温度扰动、潜热情景和固定半径消融分别回答外界延拓、界面闭合与几何机制的不确定性，不能合并成一个没有概率含义的总误差条。这样既保留题目要求的确定答案，也不越过现有数据能够支持的证据边界。
+
+\section{守恒离散、时间推进与事件定位}
+\subsection{节点控制体积离散}
+把$[0,R]$等分为$N-1$段，节点$r_i=i\Delta r$，$i=0,\ldots,N-1$。节点$i$的控制体边界为$r_{i\pm1/2}$，去掉公共因子$\pi L$后的体积权为
+\begin{equation}
+V_i^*=\frac{1}{2}\left(r_{i+1/2}^2-r_{i-1/2}^2\right).\label{eq:vol}
+\end{equation}
+对任意$u\in\{T,C\}$及相应系数$a\in\{k,D\}$，面通量取
+\begin{equation}
+F_{i+1/2}=a_{i+1/2}\frac{u_{i+1}-u_i}{\Delta r},\qquad
+a_{i+1/2}=\frac{2a_ia_{i+1}}{a_i+a_{i+1}}.\label{eq:face}
+\end{equation}
+调和平均使低系数一侧控制串联传递，适合解析低$D$表层。内部节点的离散散度为
+\begin{equation}
+(\nabla_r\cdot a\nabla_ru)_i
+=\frac{r_{i+1/2}F_{i+1/2}-r_{i-1/2}F_{i-1/2}}{V_i^*}.\label{eq:fvm}
+\end{equation}
+轴心控制体由极限$\lim_{r\to0}r^{-1}(ru_r)_r=2u_{rr}$得到
+\begin{equation}
+(\nabla_r\cdot a\nabla_ru)_0=\frac{4a_{1/2}(u_1-u_0)}{\Delta r^2}.\label{eq:centerdisc}
+\end{equation}
+表面为半控制体，将式\eqref{eq:robin}或\eqref{eq:heatbc0}的物理通量直接代入$r=R$，避免用虚点反复变号。把式\eqref{eq:fvm}乘$V_i^*$并对$i$求和，内部面通量两两抵消，只剩$RF_R$；随机场测试的相对残差为$4.11\times10^{-15}$，证明离散层面严格守恒。
+
+\subsection{离散一致性、面平均与边界半单元}
+对光滑$u,a$在内部面做Taylor展开，有
+\begin{equation}
+\frac{u_{i+1}-u_i}{\Delta r}=u_r(r_{i+1/2})+O(\Delta r^2).
+\end{equation}
+当$a$连续时，调和平均与$a(r_{i+1/2})$之差也是$O(\Delta r^2)$，故内部通量二阶一致。若$a$在相邻单元差异很大，调和平均还满足串联阻力
+\begin{equation}
+\frac{\Delta r}{a_{i+1/2}}=\frac{\Delta r/2}{a_i}+\frac{\Delta r/2}{a_{i+1}},
+\end{equation}
+不会像算术平均那样让高$D$一侧掩盖低$D$薄层。Q3临界阶段正属于后一种情形，这也是网格加密和调和平均必须同时使用的原因。
+
+轴心若直接套用内部公式会出现$1/r_0$奇点。式\eqref{eq:centerdisc}由洛必达或中心控制体积分得到，既消除奇点又保持二阶对称。表面节点的控制体只有内部节点约一半宽，故其离散式为
+\begin{equation}
+(\nabla_r\cdot a\nabla_ru)_{N-1}
+=\frac{RF_R-r_{N-3/2}F_{N-3/2}}{\tfrac12(R^2-r_{N-3/2}^2)}.\label{eq:surfdisc}
+\end{equation}
+若误把表面也按完整控制体处理，会把边界响应约减半；短时Q1表面值会立刻暴露该错误。本文通过常值不变、边界总通量和Q1短时方向三项共同检查式\eqref{eq:surfdisc}。
+
+对变物性，本文采用“每次残差评估都更新节点物性”的全耦合方式，而不是在一个大时间步内冻结$D$。后者在$C\approx0.15$时会因式\eqref{eq:dderiv}的高灵敏度产生时间滞后。BDF内部的非线性迭代用当前候选状态重算$\rho,c_p,k,D$，因而时间离散误差由统一容差控制。
+
+\subsection{稀疏BDF时间推进}
+离散后得到$2N$维刚性常微分方程$\dot{\bm y}=\bm f(t,\bm y)$，其中$\bm y=(T_0,\ldots,T_{N-1},C_0,\ldots,C_{N-1})^\mathsf T$。采用$q$阶BDF时，$t_{n+1}$的状态满足
+\begin{equation}
+\sum_{j=0}^{q}\alpha_j\bm y_{n+1-j}=\Delta t\,\beta\bm f(t_{n+1},\bm y_{n+1}).\label{eq:bdf}
+\end{equation}
+每个残差只依赖同一节点及相邻节点的$T,C$，故雅可比为块带状稀疏矩阵。程序显式提供稀疏结构，避免把1601节点系统按稠密矩阵求解。相对容差设为$5\times10^{-7}$，温度/水分绝对容差分别为$10^{-7}$和$10^{-9}$，最大内部步长为$180\unit{s}$；输出时用求解器连续插值，并在最后一步才四舍五入。
+
+\subsection{严格阈值事件}
+问题3--4的事件函数定义为
+\begin{equation}
+g(t)=\max_{0\le r\le R(t)}C(r,t)-0.15.\label{eq:event}
+\end{equation}
+终止时刻为$g(t)$从正到负的首次过零点。合成向量$(0.14,0.15,0.10)$不达标，而$(0.14,0.149999,0.10)$达标，因而代码没有把“平均值低于”或“等于阈值”误写成题意。结果工作簿先按规定的1 s或60 s网格输出，再追加连续事件时刻，避免把数值采样间隔误当成物理精度。
+
+\subsection{从全称量词到径向最大值的轨迹审计}
+题目中的“各处均低于”是空间全称量词：
+\begin{equation}
+\bigl[\forall r\in[0,R(t)],\ C(r,t)<0.15\bigr]
+\Longleftrightarrow \max_{r\in[0,R(t)]}C(r,t)<0.15.
+\end{equation}
+不能预先假定最大值永远在中心后只监视一个节点，否则边界符号写反、插值越界或移动坐标错误都可能被终点数字掩盖。程序的事件函数每次都对全部计算节点取最大；求解完成后又对正式导出的全部时刻做独立径向序列审计。对Q3的3431行和Q4的3050行，均满足由中心向表面非增，四位小数输出下的正向跳增次数为0，最小中心--表面差均为0.0975。两问终止行的最大值都位于中心，故本题结果中可把式\eqref{eq:event}等价写成$C(0,t)-0.15$，但这是全轨迹检查后的结论，而不是未经验证的先验简化。
+
+这一检查与守恒测试关注不同错误：守恒残差检验有限体积通量是否成对抵消，径向排序检验原始场的空间结构是否符合“表面先失水、中心后响应”的机制。即使某个终止时间偶然接近，若轨迹出现内部反向湿峰或终止最大值不在已解释的位置，仍须返回边界、物性和插值步骤，而不能只接受最终标量。
+
+\subsection{连续事件定位的误差来源}
+设数值连续插值给出的事件函数为$\tilde g(t)=g(t)+e_g(t)$，真实首次根为$t_d$，且根邻域$|g'(t)|\ge \gamma>0$，则一阶扰动给出
+\begin{equation}
+|\tilde t_d-t_d|\lesssim \frac{\|e_g\|_\infty}{\gamma}.
+\end{equation}
+这里$e_g$又由空间离散、时间积分和状态插值组成。输出间隔不在该式中，因为1 s或60 s表格是在连续根定位完成后生成；只有工艺控制器按分钟巡检时，才另产生$0$--$60\unit s$的执行等待。本文用801--1601节点差刻画空间项，用BDF容差控制时间项，用前后符号与首次下降方向约束根选择，并把环境尾段与潜热闭合单列为结构情景。这样避免把“数值根误差”“输出采样误差”和“物理模型误差”相加成一个含义不清的精度数字。
+
+\subsection{连续模型的界与全量输出检查}
+主模型中$k,D,\rho,c_p$在计算状态范围内均为正，外界温度不低于初温，外界含水率低于初值；相应连续抛物方程预期保持温度与含水率的最大值原理。数值方法虽然采用高阶变步BDF，不能只凭理论名称断言无过冲，因此对最终导出的数百万个单元再做取值范围检查。
+
+\begin{table}[H]\centering\small\caption{正式导出文件的全量取值范围检查}\label{tab:rangeaudit}
+\begin{tabular}{lrrr}\toprule 文件字段&检查数值个数&最小值&最大值\\\midrule
+结果1温度&37800&28.0000&36.7859\\
+结果1含水率&37800&1.5102&2.5500\\
+结果2温度&4322682&28.0000&50.1650\\
+结果2含水率&4322682&0.0525&2.5500\\
+结果3含水率&72051&0.0525&2.5500\\
+结果4含水率（域外空格除外）&44061&0.0525&2.5500\\\bottomrule
+\end{tabular}\end{table}
+
+温度没有超过附件边界的最高值，也没有低于初温；含水率没有超过初值或降为负数。该检查覆盖完整输出而非只看论文选取时刻，能够发现局部过冲、列错位或大表截断后拼接异常。它仍不是实测验证，但与控制方程的符号预期一致，为后续结果解释提供最低限度的全域可信性门槛。
+
+\subsection{算法步骤、复杂度与可复现设置}
+计算过程可写成如下七步。
+\begin{enumerate}[leftmargin=2.5em,itemsep=2pt]
+\item 从只读附件读取$T_\infty,C_\infty,R$，校验时间严格递增、半径正且非增；
+\item 依据子问题选择物性组，Q1--Q3令$R=R_0$，Q4建立材料坐标$x$；
+\item 以$T_i=301.15\unit K,C_i=2.55$初始化全部节点，计算节点物性和调和面系数；
+\item 用式\eqref{eq:fvm}组装热、湿散度，在表面半控制体中直接代入Robin通量；
+\item 稀疏BDF做一次隐式推进，若局部误差不满足容差则缩小步长并重算；
+\item 每个接受步检查物性正性、半径可行性与事件函数$g(t)$；若$g$由正变负，用连续插值定位根；
+\item 在题定时间和物理半径上插值，先保留双精度，导出时统一保留四位小数。
+\end{enumerate}
+
+每个残差行只与相邻三组节点的$T,C$有关，雅可比非零元数为$O(N)$。BDF的稀疏线性求解近似随$N$线性增长；1601节点单次主情景在本机为秒级，而输出Q2的20余万时刻反而是主要存储成本。最终选择CPU而非GPU：系统只有百至千阶稀疏带状方程，GPU启动与传输开销难以摊薄；计算计划使用单进程，避免15.2GB内存上重复复制状态。
+
+配置文件固定了几何、初值、$h_T,h_m$、边界类型、容差、最大步长、阈值语义和输出步长。随机守恒测试的种子为20260910；中央PDE本身是确定性的。这样区分了“同一配置可重复”和“真实材料可外推”两件事：前者由代码和哈希保障，后者仍受题面数据范围限制。
+
+\subsection{输出插值与四位小数规则}
+求解器内部节点远密于题定$0.1\unit{cm}$网格。固定域中，对每个输出时刻先用BDF连续解得到节点状态，再在$r=0,0.001,\ldots,0.02\unit m$上线性插值。Q4先计算当时$R(t)$；若某个固定半径$r_j>R(t)$，该单元在工作簿中留空，最后一列单独写当前表面值$C(R(t),t)$。留空比把表面值复制到域外更能保持几何语义。
+
+四舍五入只作用于最终字符串/单元显示，事件定位、物性计算和下一步积分从不使用四位小数。设内部结果为$z$，输出为
+\begin{equation}
+z_{\mathrm{out}}=\operatorname{round}(10^4z)/10^4.\label{eq:round}
+\end{equation}
+因此表5、表6末行显示$0.1500$不等于程序把阈值等号判成合格；它只是连续事件根经过式\eqref{eq:round}后的显示。该细节对严格不等号题意尤其重要。
+
+\section{问题1：预热平衡阶段}
+\subsection{模型闭合与响应尺度}
+Q1把式\eqref{eq:heat}--\eqref{eq:mass}与常物性、式\eqref{eq:d1}、边界\eqref{eq:robin}和\eqref{eq:heatbc0}联立。热扩散率$\alpha=k/(\rho c_p)=1.69\times10^{-7}\unit{m^2s^{-1}}$，热扩散特征时间$R^2/\alpha\approx2367\unit{s}$，与30分钟同量级，因此预热末端仍存在温度梯度。水分扩散率还随$C$下降而减小，故水分梯度更陡。
+
+\subsection{数值结果}
+\begin{table}[H]\centering\small\caption{30分钟内药材温度（$^{\circ}$C）}\label{tab:q1t}
+\begin{tabular}{rccccc}\toprule 时间/s&0 cm&0.5 cm&1 cm&1.5 cm&2 cm\\\midrule
+100&28.0000&28.0003&28.0039&28.0319&28.1795\\300&28.0406&28.0634&28.1514&28.3672&28.8480\\600&28.4534&28.5361&28.8037&29.3154&30.1644\\900&29.3241&29.4581&29.8755&30.6161&31.7296\\1200&30.5426&30.7097&31.2224&32.1127&33.4283\\1500&31.9957&32.1868&32.7664&33.7473&35.1218\\1800&33.5757&33.7722&34.3640&35.3620&36.7859\\\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\caption{30分钟内药材水分浓度（kg/kg）}\label{tab:q1c}
+\begin{tabular}{rccccc}\toprule 时间/s&0 cm&0.5 cm&1 cm&1.5 cm&2 cm\\\midrule
+100&2.5500&2.5500&2.5500&2.5500&2.2473\\300&2.5500&2.5500&2.5500&2.5492&2.0510\\600&2.5500&2.5500&2.5500&2.5353&1.8770\\900&2.5500&2.5500&2.5497&2.5045&1.7548\\1200&2.5500&2.5500&2.5482&2.4646&1.6586\\1500&2.5500&2.5499&2.5445&2.4206&1.5787\\1800&2.5500&2.5497&2.5383&2.3755&1.5102\\\bottomrule\end{tabular}\end{table}
+
+表\ref{tab:q1t}显示外层先接近热风温度，表\ref{tab:q1c}则显示脱水前沿由表及里传播。$100\unit{s}$时轴心几乎不变而表面已有响应，符合扩散方程的短时边界层；$1800\unit{s}$时中心温度开始明显上升，但中心含水率仍近初值，说明热扩散快于水分扩散。这一结构也见图\ref{fig:q1profile}，未出现振荡、反向梯度或超出边界的数值过冲。
+
+\begin{figure}[H]\centering\includegraphics[width=.92\textwidth]{q1-radial-profiles.png}\caption{问题1不同时间的温度和水分径向剖面}\label{fig:q1profile}\end{figure}
+
+\subsection{潜热边界的反证性检验}
+把式\eqref{eq:heatbcL}直接用于Q1时，$h_m(C_s-C_\infty)$按干基密度折算出的初始潜热负荷可与甚至超过显热对流。计算结果使30分钟末温度降至约$3$--$4\,^{\circ}\mathrm C$，既低于初温也远离热风预热目标。该异常在网格加密后仍存在，故不是离散伪影，而是$C_\infty$与$C_s$物理基准不一致且缺少水活度关系造成的结构不可辨识。无潜热式完整使用了题给$h_T,h_m$并产生合理预热方向，故用于正式表1--2；含潜热式用于提示：若有蒸汽分压和吸附等温线，必须重新校准界面通量。
+
+\subsection{集总热模型作为透明基线}
+忽略径向梯度并只保留侧面对流时，能量平衡给出
+\begin{equation}
+\rho c_pV\frac{\dd\bar T}{\dd t}=h_TA_s(T_\infty-\bar T),\qquad
+\frac{A_s}{V}=\frac{2}{R},\label{eq:lumped}
+\end{equation}
+即时间常数$\tau_T=\rho c_pR/(2h_T)=852.8\unit{s}$。将附件1的$T_\infty(t)$代入式\eqref{eq:lumped}数值积分，与控制体积体积平均温度比较，结果见图\ref{fig:lumped}。
+
+\begin{figure}[H]\centering\includegraphics[width=.88\textwidth]{q1-lumped-baseline.png}\caption{问题1集总热基线与径向控制体积体积平均温度的比较}\label{fig:lumped}\end{figure}
+
+集总模型在1800s偏高$1.1747\,^{\circ}\mathrm C$，最大绝对差也出现在末端。其偏高原因是它把全部体积都置于同一温度，忽略中心升温滞后；这与$\mathrm{Bi}_T\approx1.39$的预判一致。该基线没有作为第二个“复杂模型”争夺主结论，而是提供一种误差偏向不同、公式透明的复核：若控制体积平均温度反而长期高于集总结果，便需要检查热边界符号或体积权重。
+
+还可由最大原理作定性检查。无内部热源且$T_\infty(t)$不低于初温时，式\eqref{eq:heat}与边界\eqref{eq:heatbc0}应使$T$保持在历史边界最小值与最大值之间；水分主情景中$C_s>C_\infty$时表面净通量向外，体积平均含水率应下降。Q1所有节点满足这些顺序性质，故表1--2不仅端点合理，完整轨迹也与抛物型方程的比较原理一致。
+
+\section{问题2：变物性完整烘干模型}
+\subsection{从常物性到状态依赖物性}
+Q2用式\eqref{eq:prop3}替换Q1常数。对热方程而言，含水率下降同时改变$\rho c_p$与$k$，从而改变局部热惯性；对水分方程而言，$D(C,T)$的温度指数使升温促进扩散，而$C$指数使干燥后期产生阻滞。二者竞争导致典型的两阶段行为：前期升温与快速表面脱水并行，后期温度接近均匀但内部水分继续缓慢迁移。这与多物理场研究对干燥区、蒸发区和湿区的分层描述一致\cite{hu2020multiphysics}，但本文没有借用其数值参数或精度结论。
+
+\subsection{前三小时结果}
+\begin{table}[H]\centering\small\caption{3小时内药材温度（$^{\circ}$C）}\label{tab:q2t}
+\begin{tabular}{rccccc}\toprule 时间/h&0 cm&0.5 cm&1 cm&1.5 cm&2 cm\\\midrule
+0.5&32.1891&32.3819&32.9655&33.9604&35.4135\\1.0&40.3821&40.5541&41.0610&41.8785&42.9993\\1.5&45.8470&45.9351&46.1931&46.6057&47.1398\\2.0&48.4502&48.4881&48.5985&48.7735&49.0035\\2.5&49.4674&49.4796&49.5140&49.5646&49.6610\\3.0&49.8495&49.8553&49.8748&49.9100&49.9656\\\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\caption{3小时内药材水分浓度（kg/kg）}\label{tab:q2c}
+\begin{tabular}{rccccc}\toprule 时间/h&0 cm&0.5 cm&1 cm&1.5 cm&2 cm\\\midrule
+0.5&2.5499&2.5489&2.5256&2.3257&1.6486\\1.0&2.5257&2.4948&2.3578&2.0230&1.4711\\1.5&2.3861&2.3256&2.1344&1.8020&1.3476\\2.0&2.1708&2.1084&1.9236&1.6259&1.2311\\2.5&1.9566&1.9006&1.7360&1.4720&1.1166\\3.0&1.7662&1.7165&1.5702&1.3333&1.0081\\\bottomrule\end{tabular}\end{table}
+
+$3\unit{h}$时最大径向温差仅$0.1161\,^{\circ}\mathrm C$，而中心与表面含水率仍相差$0.7581\unit{kg\,kg^{-1}}$。因此把温度场简化为均匀值在后期可能成立，但把含水率场替换为平均值会提前判停。Q2工作簿逐秒保存至Q3连续终止时刻，温度与水分两个工作表各205842行、21个径向位置，最后追加事件时刻以保持连续判定。
+
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{q3-moisture-heatmap.png}\caption{固定域模型的全时空含水率演化；后期控制位置由表面转向中心}\label{fig:q3heat}\end{figure}
+
+图\ref{fig:q3heat}展示了完整域而非只截取前三小时。早期表面迅速下降，随后低$D$表层与内部梯度共同控制尾部；中心直到后期才成为全域最大值。这正是问题3必须使用空间最大值事件的原因。
+
+\subsection{热湿时间尺度分离与阶段划分}
+为了避免只凭某几个端点描述过程，图\ref{fig:q3diag}同时给出中心、体积平均、表面含水率，中心/表面扩散率，动态$\mathrm{Bi}_m$和边界通量尺度。体积平均按圆柱权重计算：
+\begin{equation}
+\bar C(t)=\frac{\int_0^R C(r,t)2\pi rL\dd r}{\pi R^2L}
+=2\int_0^1 C(\xi,t)\xi\dd\xi.\label{eq:cavg}
+\end{equation}
+若误用算术平均，则会高估靠近轴线小体积区域的权重；控制体积权重天然与式\eqref{eq:cavg}一致。
+
+\begin{figure}[H]\centering\includegraphics[width=.93\textwidth]{q3-state-diagnostics.png}\caption{Q3状态诊断：含水率、扩散率、传质Biot数与边界通量}\label{fig:q3diag}\end{figure}
+
+根据图\ref{fig:q3diag}可把过程分为三段。第一段是约0--4 h的升温--表面脱水并行段，$T$上升使$D$增加，边界通量较大；第二段是内部扩散主导段，温度已经接近恒定，中心和平均含水率持续下降；第三段是临近阈值的低扩散尾段，表面$D$急降、$\mathrm{Bi}_m$升至千量级，继续增大$h_m$的收益有限。该分段由状态变量和无量纲数共同定义，不是人为按时间等分。
+
+在终止附近，801节点诊断的体积平均含水率约为0.1244，明显早于中心达到0.15。若错误地以$\bar C<0.15$判停，所得时间必然偏短；这也说明表面或平均含水率的实验测量不能直接代替题目要求的“各处”阈值。需要内部传感或经过验证的空间模型才能把外部测量转换为全域判断。
+
+\subsection{参数变化的方向性分析}
+由式\eqref{eq:prop3}可直接求导
+\begin{equation}
+\frac{\partial\ln D_3}{\partial T}=\frac{3850}{T^2}>0,\qquad
+\frac{\partial\ln D_3}{\partial C}=\frac{0.45}{C^2}>0.\label{eq:dderiv}
+\end{equation}
+所以升温和较高含水率都会增大$D$。但干燥过程要求$C$下降，这会产生内生减速：越接近目标，扩散越慢。把$T\approx323.3\unit K$代入，温度每改变$1\unit K$引起的局部相对变化约为$3850/T^2\approx3.69\%$；在$C=0.15$处，含水率的对数灵敏度为$0.45/C^2=20$，说明低$C$区域对小的绝对含水率变化极其敏感。数值上必须避免把负值截断后继续当作正常状态，程序只在物性求值时设极小正下限，并由全过程正性检查保证该保护不被实际触发。
+
+\section{问题3：全域含水率首次达标}
+\subsection{停止语义与终止位置}
+设$C_{\max}(t)=\max_{r\in[0,R_0]}C(r,t)$，所求时间为
+\begin{equation}
+t_d^{(3)}=\inf\{t>0:C_{\max}(t)<0.15\}.\label{eq:td3}
+\end{equation}
+由于干燥中后期中心含水率最大，事件最终由$r=0$控制；但程序每次仍在所有节点上取最大值，而非预先硬编码中心。这样即使边界情景改变最大值位置，停止语义也不变。
+
+\subsection{六小时间隔结果与直接答案}
+\begin{table}[H]\centering\small\caption{固定半径药材烘干过程的水分浓度（kg/kg）}\label{tab:q3}
+\begin{tabular}{rccccc}\toprule 时间/h&0 cm&0.5 cm&1 cm&1.5 cm&2 cm\\\midrule
+6&1.0155&0.9868&0.9006&0.7546&0.5335\\12&0.4548&0.4418&0.4019&0.3289&0.1639\\18&0.2979&0.2906&0.2679&0.2247&0.0842\\24&0.2371&0.2321&0.2161&0.1851&0.0663\\30&0.2053&0.2013&0.1887&0.1637&0.0597\\36&0.1854&0.1821&0.1714&0.1501&0.0565\\42&0.1717&0.1687&0.1594&0.1404&0.0547\\48&0.1615&0.1588&0.1504&0.1332&0.0536\\54&0.1535&0.1511&0.1434&0.1275&0.0528\\57.1782&0.1500&0.1477&0.1402&0.1249&0.0525\\\bottomrule\end{tabular}\end{table}
+
+表\ref{tab:q3}最后一行显示事件根处中心值按四位小数显示为0.1500。连续内部值恰为阈值，严格“小于”在其后任意正时间成立；该行代表分界时刻而非把等号当作合格。故问题3的模型条件答案为
+\begin{equation}
+\boxed{t_d^{(3)}=57.1782\unit{h}=205841.6014\unit{s}}.\label{eq:answer3}
+\end{equation}
+这处小数来自连续事件定位，实际工艺若只能按分钟停机，应向上取整到$57\unit{h}\,11\unit{min}$，而不能向下截断。
+
+\subsection{困难区域与网格选择}
+初次101节点计算曾给出$71.8637\unit{h}$，与细网格差异很大。检查全域剖面发现低$C$表层的$D$急降，粗网格把该层等效为过厚的数值阻力。节点数从201、401、801增加到1601时，终止时间依次为58.6910、57.3879、57.2098、57.1782 h，差异单调收敛。因此101节点试算被明确废弃，所有正式表格从1601节点重算，而不是只在论文中补一句“网格无关”。
+
+\begin{figure}[H]\centering\includegraphics[width=.88\textwidth]{grid-convergence.png}\caption{问题3与问题4终止时间的径向网格收敛}\label{fig:grid}\end{figure}
+
+\subsection{首次通过时间的数值误差分解}
+终止时间误差可分为空间离散、时间积分、输出采样和结构边界四类。空间离散由表\ref{tab:grid}直接估计；时间积分由BDF容差与最大步长控制，并利用连续插值定位事件，因此不等于60 s输出间隔；输出采样只影响工作簿行位置，不影响式\eqref{eq:answer3}；结构边界则来自4 h后的$T_\infty,C_\infty$和潜热闭合，必须用情景表示。
+
+用801与1601节点之差估计空间误差，Q3为$0.0316\unit h=113.8\unit s$。这大于一个60 s输出间隔，却只占终止时间的$0.055\%$。采用1601节点的理由不是把答案写出更多小数，而是保证表5各径向值和事件位置来自已解析的表面层。论文仍保留四位小数以满足题目格式，但解释时不把$0.0001\unit h$视为实验精度。
+
+潜热情景使Q3时长由57.1782 h增至62.6213 h，差5.4431 h，远大于网格误差；尾温$-2\,^{\circ}\mathrm C$使时长增加约3.83 h。这一数量级排序表明，在给定模型内继续把网格从1601加到更密的收益小于补测环境尾段和界面平衡关系。数值分析的任务不是无限细化，而是把计算误差压到结构不确定性之下。
+
+\subsection{从连续模型到工艺停机规则}
+模型给出的$t_d^{(3)}$是连续时间。若控制系统只能每分钟检查一次，安全停机时刻为
+\begin{equation}
+t_{\mathrm{op}}^{(3)}=60\left\lceil\frac{t_d^{(3)}}{60}\right\rceil=205860\unit s,
+\end{equation}
+即57 h 11 min。若只能按整小时，则需取58 h。向上取整来自严格阈值和离散操作频率，而非人为安全系数；反向向下取整会在最湿位置仍高于阈值时停机。这个操作层结论与工作簿追加连续事件末行并不冲突：前者服务执行，后者保存模型解。
+
+\section{问题4：收缩材料的移动边界模型}
+\subsection{材料坐标变换}
+附件2给出$R(t)$而未给内部位移场。假定均匀径向收缩，则固相速度为$v_s(r,t)=\dot Rr/R$，材料导数满足
+\begin{equation}
+\frac{\mathrm D_s C}{\mathrm Dt}=\frac{\partial C}{\partial t}\bigg|_r+v_s\frac{\partial C}{\partial r}.
+\end{equation}
+取材料坐标$x=r/R(t)$，固定$x$意味着跟随同一材料点，链式法则给出
+\begin{equation}
+\frac{\partial C}{\partial t}\bigg|_x=\frac{\partial C}{\partial t}\bigg|_r+\frac{\dot R}{R}r\frac{\partial C}{\partial r}=\frac{\mathrm D_s C}{\mathrm Dt}.\label{eq:material}
+\end{equation}
+同时$\partial/\partial r=R^{-1}\partial/\partial x$，故移动域水分方程化为固定区间$x\in[0,1]$上的
+\begin{equation}
+\frac{\partial C}{\partial t}\bigg|_x
+=\frac{1}{R(t)^2x}\frac{\partial}{\partial x}\left(xD(C,T)\frac{\partial C}{\partial x}\right).\label{eq:movingmass}
+\end{equation}
+热方程同理，只需把右端空间算子乘$R(t)^{-2}$。因为$C$按单位干物质质量定义，材料坐标中没有凭空增加的“压缩源项”；若在式\eqref{eq:movingmass}再添加$-2\dot R C/R$，反而会改变无通量材料点的干基含水率。
+
+表面条件变为
+\begin{equation}
+-\frac{D_s}{R(t)}C_x(1,t)=h_m(C_s-C_\infty),\quad
+\frac{k_s}{R(t)}T_x(1,t)=h_T(T_\infty-T_s),\label{eq:movingbc}
+\end{equation}
+物性改用式\eqref{eq:prop4}。这一固定参考域方法与移动边界干燥研究的核心思想一致\cite{adrover2020moving}，并能直接把附件2的观测半径写入扩散尺度。
+
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\textwidth}\includegraphics[width=\linewidth]{radius-shrinkage.png}\caption{附件2的半径轨迹}\end{subfigure}\hfill
+\begin{subfigure}{.49\textwidth}\includegraphics[width=\linewidth]{q4-moving-profiles.png}\caption{不同时刻的物理径向剖面}\end{subfigure}
+\caption{问题4中几何收缩与水分场同步演化}\label{fig:q4profiles}
+\end{figure}
+
+\subsection{结果与直接答案}
+\begin{table}[H]\centering\small\caption{收缩药材烘干过程的水分浓度（kg/kg）}\label{tab:q4}
+\begin{tabular}{rccccc}\toprule 时间/h&0 cm&0.5 cm&1 cm&1.5 cm&药材表面\\\midrule
+6&1.7164&1.5350&1.0212&--&0.4215\\12&0.7340&0.6516&0.4068&--&0.1666\\18&0.4065&0.3667&0.2387&--&0.0888\\24&0.2837&0.2598&0.1783&--&0.0671\\30&0.2253&0.2085&0.1488&--&0.0593\\36&0.1920&0.1790&0.1312&--&0.0558\\42&0.1706&0.1598&0.1196&--&0.0539\\48&0.1556&0.1463&0.1113&--&0.0529\\50.8219&0.1500&0.1413&0.1081&--&0.0525\\\bottomrule\end{tabular}\end{table}
+
+表中“--”表示对应固定物理半径已位于当前药材表面之外，并非缺失计算。结果文件对0--1.9 cm的固定距离逐列输出，超过当前$R(t)$的位置留空，最后一列始终记录当前表面。问题4的连续事件答案为
+\begin{equation}
+\boxed{t_d^{(4)}=50.8219\unit{h}=182958.8885\unit{s}}.\label{eq:answer4}
+\end{equation}
+附件2覆盖至72 h，而事件发生在50.82 h，故主答案不需要对半径数据作超范围外推。
+
+\begin{figure}[H]\centering\includegraphics[width=.86\textwidth]{q4-moisture-heatmap.png}\caption{问题4材料坐标中的全域含水率演化}\label{fig:q4heat}\end{figure}
+
+\subsection{移动域积分守恒与几何解释}
+材料坐标中当前体积元为$\dd V=2\pi LR(t)^2x\dd x$。若研究的是单位干物质含水率，随材料点移动的$C(x,t)$由式\eqref{eq:movingmass}演化；对$x\in[0,1]$积分得到
+\begin{equation}
+\frac{\dd}{\dd t}\int_0^1 Cx\dd x
+=\frac{1}{R(t)^2}\left[xD C_x\right]_{0}^{1}
+=-\frac{h_m}{R(t)}(C_s-C_\infty).\label{eq:movingbalance}
+\end{equation}
+式\eqref{eq:movingbalance}说明半径减小时，同样的界面传质会对应更大的材料坐标平均变化率；同时内部扩散项整体乘$R^{-2}$。这两个几何效应共同加速，而不是简单把固定域结果的时间乘一个终末半径平方比。
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.82\textwidth]{q4-state-diagnostics.png}\caption{Q4状态诊断：收缩条件下的含水率、扩散率、Biot数和边界通量}\label{fig:q4diag}\end{figure}
+
+Q4终止时附件插值得到$R\approx1.200\unit{cm}$，半径比为0.60，若只按最终$R^2$估算，特征时间比例约0.36。实际$50.8219/129.1970=0.3934$，略大于0.36，因为半径并非从$t=0$就保持1.2 cm，而是在过程中逐步下降；同时$D(C,T)$和边界通量也随状态改变。该比较显示简单尺度律给出正确方向和量级，完整移动边界模型负责恢复时间历程。
+
+801节点诊断在终止时的体积平均含水率约0.1184，中心--表面差约0.0975；这与Q3终止时的0.1244和0.0975接近，表明两问都由中心首次达到阈值控制。不同之处在于Q4的物性和几何使该状态更早到达。表6中的1.5 cm列始终为空，是因为附件2表明早期半径已低于该固定位置；模型没有把域外值外推回药材内部。
+
+\subsection{移动边界的适用边界}
+材料坐标模型假设各截面均匀缩径，适合附件2只提供总体半径而无局部形变场的情形。如果实际出现表面硬壳、裂纹或轴向不均匀收缩，$x=r/R(t)$不再严格标记同一材料点；此时需要固体力学位移场和孔隙率演化。本文通过固定半径消融证明“必须考虑收缩”，但并不据此声称均匀收缩是唯一真实形变模式。
+
+此外，Q4的$\rho(C)$与实测$R(t)$同时进入模型：前者只用于热容量（以及潜热情景的干基密度），后者决定几何尺度。本文没有再用$\rho$反推体积，以免对同一收缩重复计数。若未来获得质量与长度的同步观测，可检查$\rho(C)\pi R(t)^2L(t)$的一致性，并决定是否还需轴向收缩$L(t)$。
+
+\subsection{收缩机制的受控消融}
+为区分“物性公式不同”和“几何收缩”的贡献，保持Q4全部物性及边界不变，仅把$R(t)$冻结为$2\unit{cm}$，所得时长为$129.1970\unit{h}$；恢复附件2半径后降至$50.8219\unit{h}$。扩散特征时间近似满足$t_D\propto R^2/D$，半径下降会平方级缩短迁移尺度。该消融只改变一个机制，因而比直接拿Q3的57.1782 h与Q4比较更能说明收缩效应。
+
+\section{验证、敏感性与可靠性分析}\label{sec:sensitivity}
+\subsection{数值一致性与守恒}
+验证由四层组成：第一层是语义测试，核对阈值严格不等号、单位和输出计数；第二层是离散恒等式，常值场零通量导数严格为零，随机场的体积分与表面通量相对残差为$4.11\times10^{-15}$；第三层是201--1601节点加密；第四层是边界、尾段和收缩机制扰动。数值求解器收敛只说明离散方程被解出，故仍需潜热温度合理性和收缩消融来判断模型结构。
+
+\begin{table}[H]\centering\small\caption{径向网格收敛（1601节点为正式结果）}\label{tab:grid}
+\begin{tabular}{rrrrr}\toprule 节点数&Q3时长/h&相对1601差/h&Q4时长/h&相对1601差/h\\\midrule
+201&58.6910&1.5127&50.9056&0.0837\\401&57.3879&0.2097&50.8407&0.0188\\801&57.2098&0.0316&50.8256&0.0037\\1601&57.1782&0&50.8219&0\\\bottomrule\end{tabular}\end{table}
+
+Q3对网格更敏感，因为附录3的$\exp(-0.45/C)$在表面形成比Q4更强的低扩散层；Q4的收缩同时缩小网格物理尺寸，使相同节点数具有更高空间分辨率。表\ref{tab:grid}的差异是数值离散误差指示，不是模型置信区间。
+
+\subsection{表观收敛阶与Richardson诊断}
+只比较801与1601节点可给出差值，却不能判断是否进入稳定收敛区。对等比加密的三组网格$h,h/2,h/4$，以首次通过时间$t_h$为目标量，定义
+\begin{equation}
+p_{\rm app}=\log_2\left|\frac{t_h-t_{h/2}}{t_{h/2}-t_{h/4}}\right|,qquad
+t_{\rm ext}=t_{h/4}+\frac{t_{h/4}-t_{h/2}}{2^{p_{\rm app}}-1}.
+\end{equation}
+把401、801、1601节点结果代入，Q3得到$p_{\rm app}=2.4942$、$t_{\rm ext}=57.1714\unit h$，细网格与外推值差$0.00682\unit h$；Q4得到$p_{\rm app}=2.0317$、$t_{\rm ext}=50.8207\unit h$，差$0.00120\unit h$。两问连续三次加密的终止时间均单调下降，且最后一级改变量明显缩小，支持1601节点进入稳定收敛区。
+
+$p_{\rm app}>2$不应被解释为算法普遍具有高于二阶的理论精度：事件时间是空间误差、连续插值和非线性扩散共同作用的派生量，有限组网格可能出现暂时的误差抵消。因此本文仍以相邻细网格差作为保守的空间误差指示，并把Richardson结果作为方向一致的辅助诊断。即便采用外推值，Q3/Q4的改变量也远小于潜热结构差和尾温情景差，故不改变主要结论与工艺取整规则。
+
+\subsection{传质系数与环境尾段}
+将$h_m$乘以0.8、1.0、1.2，401节点Q3时长依次为58.9999、57.3879、56.4552 h，Q4为51.5220、50.8407、50.4535 h。增大外部传质总体缩短时长，但收益递减，说明内部扩散逐渐成为瓶颈。
+
+附件1尾段温度相对末值变化$-2/+2\,^{\circ}\mathrm C$时，Q3为61.0113/53.7343 h，Q4为54.1507/47.7813 h；尾湿变化$-0.01/+0.01$时，Q3为60.1158/57.4229 h，Q4为50.6691/51.1094 h。Q3在更干燥边界下反而可能形成更低$D$的表层，使尾段略延长；该非单调性来自题给$D(C,T)$，不能简单删作“异常点”。
+
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{tail-sensitivity.png}\caption{附件1观测终点之后的边界情景对终止时间的影响}\label{fig:tail}\end{figure}
+
+图\ref{fig:tail}显示尾温不确定性明显大于尾湿扰动，故若追加实验，应优先连续记录4 h后的烘房温度，而不是只提高早期采样频率。上述上下界均是一因素局部情景，不能称作统计置信区间。
+
+\subsection{归一化灵敏度与参数优先级}
+不同参数量纲不同，直接比较“变化几小时”不够公平。对参数$p$和终止时间$t_d$定义中心差分弹性
+\begin{equation}
+E_p=\frac{p_0}{t_d(p_0)}\frac{t_d(p_+)-t_d(p_-)}{p_+-p_-}.\label{eq:elasticity}
+\end{equation}
+用已完成情景估计，Q3的$h_m$弹性约为$-0.111$，Q4约为$-0.053$：传质系数提高1\%，时长只缩短约0.11\%或0.05\%。以尾温末值$50.165\,^{\circ}\mathrm C$为尺度，Q3/Q4尾温弹性约为$-1.59/-1.57$，绝对值远大于$h_m$。这与后期$\mathrm{Bi}_m\gg1$一致：外部传质已经较快，温度通过全域扩散率控制内部阻力。
+
+弹性只在所测扰动附近有效，特别是Q3尾湿响应具有低$D$表层带来的非线性，不能用一个导数外推到任意湿度。为便于决策，本文采用三级优先级：一级是延长尾温记录并校准温控波动；二级是获取表面/中心含水率以检验$D(C,T)$；三级才是细调$h_m$。这种排序来自敏感性和可辨识性，而不是设备成本猜测。
+
+\begin{table}[H]\centering\small\caption{追加观测对关键不确定性的削减作用}\label{tab:measure}
+\begin{tabularx}{\textwidth}{lXXl}\toprule 追加观测&可检验对象&可替代的当前假设&优先级\\\midrule
+4--72h烘房温度&Arrhenius扩散率与尾段时长&4h后温度保持末值&高\\
+药材中心/表面含水率&空间最大值位置、$D(C,T)$、低D层&仅靠题给经验式预测内部场&高\\
+空气相对湿度或蒸汽分压&界面驱动力和潜热通量&把两个kg/kg变量直接作差&高\\
+质量与半径同步记录&干物质守恒、轴向/径向收缩&只给$R(t)$且长度固定&中\\
+更多早期温度点&预热插值&现有60s等间隔记录&低\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{潜热/无潜热的结构比较}
+\begin{figure}[H]\centering
+\begin{subfigure}{.52\textwidth}\includegraphics[width=\linewidth]{latent-boundary-comparison.png}\caption{前4小时中心与表面温度}\end{subfigure}\hfill
+\begin{subfigure}{.44\textwidth}\includegraphics[width=\linewidth]{drying-time-comparison.png}\caption{两类热边界的终止时间}\end{subfigure}
+\caption{潜热边界对温度轨迹和干燥时长的影响}\label{fig:latent}
+\end{figure}
+
+无潜热Q3/Q4为57.1782/50.8219 h，含潜热为62.6213/56.1095 h，方向上均因温度降低、$D$减小而延长。问题在于含潜热式把两个物理基准不同的“kg/kg”直接相减后折算质量流，Q1会产生明显低于初温的轨迹。故本文把它作为上层结构情景而不作为正式填表值。若后续测得平衡含水率$C_{eq}(a_w,T)$和烘房蒸汽分压，应以水活度差构造界面通量，再重新判断潜热项。
+
+\subsection{全域形态一致性}
+所有主结果经过全域检查：$T$无振荡地趋近$T_\infty$；$C$在各材料点随时间总体下降；固定域中后期最大值位于中心；移动域半径始终为正且非增；表面外的固定物理位置在Q4表格中为空而非外推值。尤其不能用“末端接近0.15”掩盖粗网格的错误尾部，故101节点结果已完全从正式产物中替换。
+
+\subsection{误差来源分层与证据边界}
+\begin{table}[H]\centering\small\caption{误差/不确定性来源、量化方式与解释边界}\label{tab:errorbudget}
+\begin{tabularx}{\textwidth}{p{.16\textwidth}p{.22\textwidth}p{.23\textwidth}X}\toprule
+来源&控制或对照&本题量级&允许的解释\\\midrule
+空间离散&201--1601节点加密&Q3的801--1601差0.0316h&数值误差指示，不是置信区间\\
+时间积分&BDF误差控制、连续根定位&绝对容差$10^{-7}/10^{-9}$&证明求解稳定，不证明物理真实\\
+传质参数&$h_m\times(0.8,1,1.2)$&Q3约56.46--59.00h&局部参数敏感性\\
+环境尾段&尾温$\pm2^{\circ}$C、尾湿$\pm0.01$&Q3约53.73--61.01h&观测外情景范围\\
+潜热闭合&含/无潜热并列&Q3差5.4431h&结构模型差异\\
+几何机制&固定/移动半径消融&Q4 129.1970/50.8219h&收缩的因果方向和模型内贡献\\
+实验外推&无内部场实测&不可量化&不得宣称统计预测精度\\\bottomrule
+\end{tabularx}\end{table}
+
+表\ref{tab:errorbudget}把“可以算出的误差”与“缺数据无法辨识的误差”分开。网格加密和守恒残差属于数值层，不能拿来宣称真实药材误差只有0.05\%；反之，潜热模型的结构冲突也不能用更细网格修好。论文给出准确的模型条件答案，同时明确真实应用还需要内部温湿场或终点含水率实验校准。
+
+\subsection{边界极端情形与失败诊断}
+除参数扰动外，还检查以下极端情形：当$h_m=0$且初值均匀时，体积平均$C$保持不变；当$C_s=C_\infty$时，表面水分通量为零；当$h_T=0$且温度均匀时，显热模型保持初温；常值场配零通量时离散散度严格为零；半径若非正则在进入求解前失败。这些测试针对方程符号和实现逻辑，能发现“看似平滑但方向错误”的结果。
+
+潜热情景展示了另一类失败：它在代数、量纲、守恒和数值收敛上都可以通过，却在Q1全域温度形态上失败。这说明验证必须包含机理边界，不能只检查程序是否运行。本文的裁决顺序为：先核对数据语义和单位，再核对边界与守恒，再核对全域形态，最后才讨论参数灵敏度。
+
+\subsection{结果文件的独立核验}
+四个工作簿均从最终细网格连续解重新生成。结果1两张工作表各1800行、22列；结果3为3431行、22列；结果4为3050行、22列，并保留动态表面列。它们由工作簿引擎重新打开，核对首末行、表名、列数并渲染前20行。
+
+结果2包含两张各205842行、22列的表，共约906万个数值单元，因此采用常量内存流式OOXML写入。随后用与写入器独立的XML流解析逐行复核：两表首时刻均为1s，末时刻均为205841.601405s，实际XML行数均为205843（含标题），最大列号均为22，ZIP CRC无错误。这个核验既检查文件容器，也检查题定网格没有在大表导出中被截断。
+
+\subsection{可复现实验链}
+复现顺序为：先从附件提取边界JSON/CSV，再运行数据审计；随后运行语义测试和主实验，生成表1--6、网格与敏感性；最后生成细网格输出CSV并构建四个XLSX。所有主张通过实验编号链接到配置、输入、代码和输出。若任一代码或配置晚于实验产物，发布检查会要求重跑，而不能继续使用旧图旧表。
+
+主计算固定使用CPU稀疏BDF和确定性种子。结果文件较大时按时间块求值，分块只改变内存占用，不改变求解器轨迹；每块从同一个连续解对象读取。这样避免为了适配内存而降低题目要求的1s或0.1cm分辨率。
+
+\section{模型评价、应用建议与结论}
+\subsection{模型优点}
+第一，四问共享同一守恒框架，改变参数和几何时无需更换停止语义。第二，水分Robin边界完整使用题给$h_m$，并通过零通量、平衡和强传质三个极限核对。第三，移动材料坐标把附件2半径直接写入扩散算子，消融能够单独量化收缩贡献。第四，最终结果经过高分辨率重算、连续事件定位和独立OOXML行列核验，表格、图和工作簿具有同一数值来源。
+
+\subsection{局限与改进}
+主模型忽略端面换热，因而不能描述靠近圆柱两端的二维梯度；若需要质量平均的高精度校准，可建立$r$--$z$轴对称模型并用本模型作径向基线。附件1在4 h后缺测，当前末值保持对Q3/Q4形成约数小时的情景差；最有效的改进是延长环境传感器记录。含潜热模型还缺少药材吸附等温线和水活度，现阶段只能说明方向和结构风险。最后，题面没有药材内部实测温湿场，因此本文给出的范围是数值或情景敏感性，不能宣称外部预测置信区间。
+
+\subsection{工艺执行建议}
+在本题给定约$50.165\,^{\circ}\mathrm C$尾温和题面传质系数下，固定半径模型在57.1782 h连续达标，收缩模型在50.8219 h达标。实际药材会收缩，故若附件2代表同批材料，Q4时长更接近应采用的模型条件答案；但在没有内部含水率传感器时，不建议把50.8219 h直接当作无条件停机指令。更稳妥的方法是以51 h附近为重点检测窗口，连续监测质量或中心代理指标，达标后停机。
+
+若控制系统只能整分钟动作，Q4应向上取整到50 h 50 min，Q3取57 h 11 min。尾温每下降$2\,^{\circ}\mathrm C$，两模型分别可能延长至约54.15 h与61.01 h，所以温控偏低时应动态后移检测窗口，而不是仍使用名义时长。尾湿扰动影响较小，但其物理基准不清，不应据此取消湿度记录。
+
+潜热模型的价值在于暴露需要补测的界面物理，而不是给出第二套随意平均的答案。若取得空气相对湿度、表面温度和等温吸附曲线，可先由相对湿度求$p_{v,\infty}$，再由$C_s,T_s$求水活度和表面蒸汽压，最后用气膜传质式计算$j_w$并代回式\eqref{eq:heatbcL}。在这条证据链闭合前，正式结果坚持无潜热边界更可审计。
+
+\subsection{结果使用的安全边界}
+本模型适用于与题面几何、物性经验式和附件环境相近的圆柱药材。改变材料种类、半径、切段长度或温控程序时，应重新求解而不能按时长线性缩放；尤其$D$对$T,C$为指数关系，尺度变化与状态变化会耦合。若出现表面结壳、裂纹或半径非单调，应首先判定模型失效，而不是继续调参使终点吻合。
+
+结果表中的中心值是模型预测的最湿位置，不是直接测量。工程验收应把其视作模型条件下的内部估计，并用抽检或传感数据校准。论文给出的高精度时间用于保证各文件一致和可复现；实际报告还应说明传感器分辨率、操作周期和批次差异。
+
+从能耗角度看，尾温是影响时长的高弹性因素，但本文没有烘房功率、排湿负荷和品质损伤函数，不能仅凭“升温缩时”推出最优温度。若扩展为优化问题，应至少定义总能耗
+\begin{equation}
+E=\int_0^{t_d}\left[P_{\mathrm{heater}}(t)+P_{\mathrm{fan}}(t)\right]\dd t
+\end{equation}
+并加入最高药材温度、活性成分损失和终点均匀性约束。本文的PDE可作为优化器的状态方程，但没有用缺失的能耗参数虚构“最优工艺”。
+
+\subsection{最终答案汇总}
+\begin{table}[H]\centering\small\caption{四问核心答案与证据}\label{tab:answers}
+\begin{tabularx}{\textwidth}{cXl}\toprule 问题&模型条件答案&主要可靠性证据\\\midrule
+Q1&1800s中心/表面温度33.5757/36.7859$^{\circ}$C；含水率2.5500/1.5102&表1--2、径向剖面、边界极限\\
+Q2&3h中心/表面温度49.8495/49.9656$^{\circ}$C；含水率1.7662/1.0081&表3--4、全域热图\\
+Q3&无潜热Robin主模型$t_d=57.1782$h；潜热情景62.6213h&1601节点、守恒残差、尾段敏感性\\
+Q4&移动边界主模型$t_d=50.8219$h；潜热情景56.1095h&半径覆盖事件、固定半径消融129.1970h\\\bottomrule
+\end{tabularx}\end{table}
+
+若按只能整分钟停机的工艺执行，Q3和Q4均应对连续事件时间向上取整；若以模型比较为目的，则保留式\eqref{eq:answer3}、\eqref{eq:answer4}的连续时刻。工作簿中的四位小数是输出格式，不代表真实实验精度。
+
+\section*{人工智能工具使用声明}
+本研究在题意结构化、公开文献检索辅助、Python/LaTeX代码草拟、数值实验编排及文字校对中使用了人工智能工具。核心题意、公式、边界符号、程序运行结果、网格收敛、表格数值与引用均通过独立脚本和原始附件逐项交叉核验；未把未经验证的生成数值或虚构文献写入论文。详细的工具名称、版本、用途、关键交互、核验过程及提交前人工复核清单随支撑材料提交。
+
+\begin{thebibliography}{99}\small
+\bibitem{wang2024drying} 王乐意, 李长河, 刘明政, 等. 中药材干燥技术与装备研究现状[J]. 农业工程学报, 2024, 40(2):1--28. DOI:10.11975/j.issn.1002-6819.202306104.
+\bibitem{hu2020multiphysics} 胡众欣, 杨明金, 杨卓焜, 杨玲. 基于多物理场耦合的热风干燥模型及其验证[J]. 西南大学学报(自然科学版), 2020, 42(2):118--128. DOI:10.13718/j.cnki.xdzk.2020.02.015.
+\bibitem{dasilva2014cylindrical} da Silva W P, e Silva C M D P S, Gama F J A. Estimation of thermo-physical properties of products with cylindrical shape during drying: The coupling between mass and heat[J]. Journal of Food Engineering, 2014. DOI:10.1016/j.jfoodeng.2014.05.010.
+\bibitem{adrover2020moving} Adrover A, Venditti C, Brasiello A. A non-isothermal moving-boundary model for continuous and intermittent drying of pears[J]. Foods, 2020, 9(11):1577. DOI:10.3390/foods9111577.
+\bibitem{tzempelikos2015quince} Tzempelikos D A, Mitrakos D, Vouros A P, et al. Numerical modeling of heat and mass transfer during convective drying of cylindrical quince slices[J]. Journal of Food Engineering, 2015. DOI:10.1016/j.jfoodeng.2015.01.017.
+\bibitem{ruizlopez2012analytical} Ruiz-L\'opez I I, Ruiz-Espinosa H, Arellanes-Lozada P, et al. Analytical model for variable moisture diffusivity estimation and drying simulation of shrinkable food products[J]. Journal of Food Engineering, 2012. DOI:10.1016/j.jfoodeng.2011.08.025.
+\bibitem{zhu2021bidirectional} Zhu Y, Wang P, Sun D, et al. Multiphase porous media model with thermo-hydro and mechanical bidirectional coupling for food convective drying[J]. International Journal of Heat and Mass Transfer, 2021, 175:121356. DOI:10.1016/j.ijheatmasstransfer.2021.121356.
+\bibitem{wangchen1999lowintensity} Wang Z H, Chen G. Heat and mass transfer during low intensity convection drying[J]. Chemical Engineering Science, 1999. DOI:10.1016/S0009-2509(98)00408-4.
+\bibitem{iapws1992saturation} IAPWS. Revised Supplementary Release on Saturation Properties of Ordinary Water Substance[R]. 1992. \url{https://www.iapws.org/relguide/Supp-sat.html}.
+\end{thebibliography}
+\label{bodyend}
+
+\clearpage
+\appendix
+\section{支撑材料说明}
+\begin{longtable}{p{.26\textwidth}p{.66\textwidth}}\toprule 文件/目录&说明\\\midrule\endhead
+\texttt{result1.xlsx}&Q1每1s、每0.1cm的温度与水分浓度\\
+\texttt{result2.xlsx}&Q2至全域达标时刻每1s、每0.1cm的温度与水分浓度\\
+\texttt{result3.xlsx}&Q3每60s、每0.1cm的水分浓度及连续事件末行\\
+\texttt{result4.xlsx}&Q4每60s、固定物理距离与动态表面水分浓度\\
+\texttt{models/src/}&主求解、实验、语义测试和结果生成程序\\
+\nolinkurl{models/configs/base.json}&几何、边界、容差、输出和阈值配置\\
+\texttt{experiments/results/}&表1--6、网格收敛、敏感性和模型摘要\\
+\texttt{figures/}&论文全部证据图\\
+\texttt{sources/}&文献登记与检索记录\\\bottomrule
+\end{longtable}
+
+支撑材料包含完整、可运行的源程序代码。为避免附录正文重复打印辅助脚本，下面先列出全部程序；随后嵌入三份决定控制方程、生产实验和题定输出网格的核心程序全文。
+
+\begin{longtable}{p{.47\textwidth}p{.45\textwidth}}\toprule 程序文件&作用\\\midrule\endhead
+\nolinkurl{models/src/drying_solver.py}&守恒有限体积、BDF、事件与插值\\
+\nolinkurl{models/src/run_experiments.py}&主实验、网格、潜热、灵敏度与消融\\
+\nolinkurl{models/src/generate_submission_csv.py}&四个题定结果网格生成\\
+\nolinkurl{models/src/semantics_tests.py}&阈值、单位、边界和守恒语义测试\\
+\nolinkurl{models/src/run_tail_sensitivity.py}&4 h后环境尾段情景\\
+\nolinkurl{models/src/audit_profile_monotonicity.py}&全输出径向排序与范围审计\\
+\nolinkurl{models/src/analyze_convergence.py}&三网格表观阶与Richardson诊断\\
+\nolinkurl{models/src/make_paper_figures.py}&论文主图生成\\
+\nolinkurl{models/src/make_diagnostics.py}&Q1--Q4状态诊断图\\
+\nolinkurl{models/src/run_pilot.py}&试算与模型路线筛选\\
+\nolinkurl{models/src/run_q3_horizon.py}&Q3时间范围预估\\
+\nolinkurl{models/src/run_refinement.py}&加密网格补充实验\\
+\nolinkurl{data/scripts/analyze_inputs.py}&附件清洗、审计和边界图\\
+\nolinkurl{data/scripts/build_result_workbooks.mjs}&中小工作簿格式化生成\\
+\nolinkurl{data/scripts/build_large_result2.py}&结果2常量内存OOXML写入\\
+\nolinkurl{data/scripts/validate_large_xlsx.py}&结果2独立XML流复核\\
+\nolinkurl{data/scripts/recompress_xlsx.py}&工作簿无损重压测试\\\bottomrule
+\end{longtable}
+
+\section{核心程序一：守恒求解器}
+\lstinputlisting[language=Python]{../models/src/drying_solver.py}
+\section{核心程序二：生产实验与验证}
+\lstinputlisting[language=Python]{../models/src/run_experiments.py}
+\section{核心程序三：结果网格生成}
+\lstinputlisting[language=Python]{../models/src/generate_submission_csv.py}
+\end{document}

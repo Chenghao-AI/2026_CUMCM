@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "q1-grid-convergence-highres",
+  "command": [
+    "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe",
+    "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\代码\\Q1_grid_convergence.py"
+  ],
+  "started_at": "2026-09-12T12:28:25.302804+00:00",
+  "finished_at": "2026-09-12T12:28:46.334869+00:00",
+  "duration_seconds": 21.032,
+  "return_code": 0,
+  "status": "completed",
+  "backend": "cpu",
+  "compute_python": "C:\\Users\\24307\\miniconda3\\envs\\mmw-compute\\python.exe",
+  "cpu_workers": 1,
+  "threads_per_worker": 16,
+  "preflight_memory": {
+    "total_gb": 15.218,
+    "available_gb": 4.582,
+    "percent_used": 69.0
+  },
+  "minimum_available_memory_gb": 4.491,
+  "peak_gpu_utilization_percent": 0,
+  "minimum_gpu_free_mb": 7891,
+  "timed_out": false,
+  "memory_guard_triggered": false,
+  "stdout_path": "logs/compute/q1-grid-convergence-highres.stdout.log",
+  "stderr_path": "logs/compute/q1-grid-convergence-highres.stderr.log",
+  "sample_count": 7
+}

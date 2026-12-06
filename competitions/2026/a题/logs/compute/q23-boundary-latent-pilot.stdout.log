@@ -1,0 +1,10 @@
+[check 51] robin_no_latent
+[check 51] robin_latent_mismatch
+[check 51] modified_oswin_latent
+[production 101] robin_no_latent
+  dry=57.360442981 h
+[production 101] robin_latent_mismatch
+  dry=65.610728117 h
+[production 101] modified_oswin_latent
+  dry=70.972311819 h
+{"status": "completed", "plot": "..\\代码\\更贴近实际的边界条件和收缩方程修正\\2、3问Robin+潜热\\pilot\\q23_boundary_temperature_comparison.png", "rows": [{"scenario": "robin_no_latent", "scenario_cn": "原 Robin（不计潜热）", "minimum_surface_temperature_c": 28.0, "minimum_time_s": 0.0, "maximum_drop_vs_no_latent_k": 0.0, "surface_temperature_1800s_c": 35.41304733343619, "drying_time_s": 206497.5947313909, "drying_time_h": 57.36044298094192, "drying_time_800_cells_h": 57.53741055249855, "grid_change_800_to_1600_s": -637.0832576038665, "nfev": 98260, "wall_time_s": 10.054952300037257}, {"scenario": "robin_latent_mismatch", "scenario_cn": "原 Robin + 潜热（失配诊断）", "minimum_surface_temperature_c": -16.128059938860265, "minimum_time_s": 824.0, "maximum_drop_vs_no_latent_k": 48.49238717427002, "surface_temperature_1800s_c": -13.068197779377758, "drying_time_s": 236198.62122267272, "drying_time_h": 65.6107281174091, "drying_time_800_cells_h": 65.7966967414524, "grid_change_800_to_1600_s": -669.4870465558779, "nfev": 134758, "wall_time_s": 14.130612800014205}, {"scenario": "modified_oswin_latent", "scenario_cn": "Modified Oswin 气相边界 + 潜热", "minimum_surface_temperature_c": 26.83178330594692, "minimum_time_s": 107.0, "maximum_drop_vs_no_latent_k": 8.917441848332594, "surface_temperature_1800s_c": 33.458347538232815, "drying_time_s": 255500.32254908953, "drying_time_h": 70.97231181919153, "drying_time_800_cells_h": 71.07834321908811, "grid_change_800_to_1600_s": -381.71303962767706, "nfev": 112985, "wall_time_s": 17.952882099954877}]}

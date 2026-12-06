@@ -1,0 +1,134 @@
+{
+  "status": "completed",
+  "formula": "Ceq=(a0+a1*T)*(aw/(1-aw))^(b0+b1*T); T in degC",
+  "parameters": {
+    "a0": 0.1272,
+    "a1": -0.000742,
+    "b0": 0.4164,
+    "b1": 0.001368
+  },
+  "backend": "CPU / SciPy sparse BDF / sequential low-memory mode",
+  "production": {
+    "nodes": 1601,
+    "t_dry_h": 70.91991347458355,
+    "nfev": 17520,
+    "runtime_s": 17.90008220000891,
+    "finish_max_C": 0.15,
+    "finish_surface_C": 0.11074224091446003,
+    "controlling_location": "center",
+    "mass_balance_relative_defect": 0.00013137738215505436
+  },
+  "tail": {
+    "T_C": 50.165,
+    "humidity_ratio": 0.04986,
+    "RH": 0.6039395178099729,
+    "equilibrium_C": 0.11040950474659438
+  },
+  "formula_checks": [
+    {
+      "T_C": 28.0,
+      "A": 0.106424,
+      "B": 0.454704,
+      "aw_min": 2.2020889202063038e-07,
+      "aw_max": 0.9990758226328152,
+      "monotone": true,
+      "roundtrip_max_relative_error": 6.607097455783557e-14
+    },
+    {
+      "T_C": 40.0,
+      "A": 0.09752000000000001,
+      "B": 0.47112,
+      "aw_min": 4.5221521108995284e-07,
+      "aw_max": 0.9990207343589099,
+      "monotone": true,
+      "roundtrip_max_relative_error": 6.790915030478401e-14
+    },
+    {
+      "T_C": 50.165,
+      "A": 0.08997757,
+      "B": 0.48502572,
+      "aw_min": 8.11566603548896e-07,
+      "aw_max": 0.9989882626005774,
+      "monotone": true,
+      "roundtrip_max_relative_error": 4.7671850237661584e-14
+    },
+    {
+      "T_C": 60.0,
+      "A": 0.08268,
+      "B": 0.49848,
+      "aw_min": 1.4041275872247702e-06,
+      "aw_max": 0.9989715288624259,
+      "monotone": true,
+      "roundtrip_max_relative_error": 5.776107986628926e-14
+    }
+  ],
+  "grid_convergence": [
+    {
+      "nodes": 201,
+      "t_dry_h": 70.98365597345885,
+      "nfev": 12210,
+      "runtime_s": 3.146450400003232
+    },
+    {
+      "nodes": 401,
+      "t_dry_h": 70.93494751419215,
+      "nfev": 12005,
+      "runtime_s": 4.240763200010406
+    },
+    {
+      "nodes": 801,
+      "t_dry_h": 70.92291211795998,
+      "nfev": 17478,
+      "runtime_s": 8.885134299984202
+    },
+    {
+      "nodes": 1601,
+      "t_dry_h": 70.91991347458355,
+      "nfev": 17520,
+      "runtime_s": 17.90008220000891
+    }
+  ],
+  "local_sensitivity": [
+    {
+      "parameter": "a0",
+      "label": "$a_0=0.1272$",
+      "normalized_local_sensitivity": 0.4880031926112409,
+      "oat_min_h": 68.75598852739174,
+      "oat_max_h": 76.3475888393821,
+      "oat_range_h": 7.591600311990362
+    },
+    {
+      "parameter": "a1",
+      "label": "$a_1=-0.000742$",
+      "normalized_local_sensitivity": -0.1378349755905551,
+      "oat_min_h": 70.11980129746908,
+      "oat_max_h": 72.09134868556829,
+      "oat_range_h": 1.9715473880992107
+    },
+    {
+      "parameter": "b0",
+      "label": "$b_0=0.4164$",
+      "normalized_local_sensitivity": 0.07664463500396328,
+      "oat_min_h": 70.47914974180559,
+      "oat_max_h": 71.5693882212667,
+      "oat_range_h": 1.0902384794611208
+    },
+    {
+      "parameter": "b1",
+      "label": "$b_1=0.001368$",
+      "normalized_local_sensitivity": 0.012153234420479352,
+      "oat_min_h": 70.89838349286205,
+      "oat_max_h": 71.07092854070528,
+      "oat_range_h": 0.17254504784322933
+    }
+  ],
+  "joint_corner_screening_envelope_h": [
+    68.3039302566558,
+    81.5574332870327
+  ],
+  "joint_corner_refined_envelope_h": [
+    67.99988318404166,
+    81.5374144775263
+  ],
+  "range_type": "parameter-sensitivity scenario envelope, not a confidence interval"
+}

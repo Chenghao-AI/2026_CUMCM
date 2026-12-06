@@ -1,0 +1,144 @@
+{
+  "output": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\release\\supporting-materials.zip",
+  "size_bytes": 196183,
+  "sha256": "42988ca74cd204305423f11ffc31d5be8a899904b489aef55585c0077e8e3439",
+  "manifest_updated": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2026\\a题\\supporting\\supporting-materials-manifest.csv",
+  "files": [
+    {
+      "path": "models/src/drying_solver.py",
+      "sha256": "28c7a3a290b81a64a7ed8791b3ffb6e3b7b8b9f48a62c9594a2b947527fb0829"
+    },
+    {
+      "path": "models/src/run_experiments.py",
+      "sha256": "ee5c72962f842afabc72d00dc6766db292695abc27d973bf52d1f729d60fcca1"
+    },
+    {
+      "path": "models/src/generate_submission_csv.py",
+      "sha256": "7b43eae9aaaf63c5472690fa341352988b6452add03eb6e3520b40aecd4c692b"
+    },
+    {
+      "path": "models/src/semantics_tests.py",
+      "sha256": "890842efa9ecd454955ae42ac465a7558bcc891417a185b2b8f33b67d9c5e0e0"
+    },
+    {
+      "path": "models/src/run_tail_sensitivity.py",
+      "sha256": "e5754d8cbbb92ad1433e4a44a98474288d023709cd204179d2f4e996dd07a96b"
+    },
+    {
+      "path": "models/src/audit_profile_monotonicity.py",
+      "sha256": "70d27d8a86f73bff26978bcda98a877dd9951fe283b1228025f34eee4c08bc20"
+    },
+    {
+      "path": "models/src/analyze_convergence.py",
+      "sha256": "b4731500f4ccd516b489f0cdda31f177a105d56ab93125a79dc2cc87604d2411"
+    },
+    {
+      "path": "models/src/make_paper_figures.py",
+      "sha256": "be11d93f744f7a2d5ee681c22d4b6f6ea26e88b5b75b92daecca8b704ebf9c84"
+    },
+    {
+      "path": "models/src/make_diagnostics.py",
+      "sha256": "8b2eb52be4b6c19dcf0dd14f6e5c146226c23a009fbc426baa79a3c6cbba2142"
+    },
+    {
+      "path": "models/src/run_pilot.py",
+      "sha256": "8ac0246481fb1df77db2bdda3e389d29db464f3321be73ae46eac0a206fa1f84"
+    },
+    {
+      "path": "models/src/run_q3_horizon.py",
+      "sha256": "ae6aa402f989e9d6a41ba3f6ccdf6086cd3216d8d26476994e0ec9a850f7a36b"
+    },
+    {
+      "path": "models/src/run_refinement.py",
+      "sha256": "1cc29bb2d6c6c2570c8d3fd90d18d5693caef5892d84d8d187ac4612c2d7df9e"
+    },
+    {
+      "path": "data/scripts/analyze_inputs.py",
+      "sha256": "0381fe66cdca8e99d0b28d9377383ad8915a847eae55ea7fe8cb410eaf2276be"
+    },
+    {
+      "path": "data/scripts/build_result_workbooks.mjs",
+      "sha256": "3b5bfedf0d64544836375d228b5f2b32aafffa2c887044d3deeb319252d88274"
+    },
+    {
+      "path": "data/scripts/build_large_result2.py",
+      "sha256": "620a77771258496cf39e6dbdf92cbaea77ac22eca4ba05a873266afa731a5181"
+    },
+    {
+      "path": "data/scripts/validate_large_xlsx.py",
+      "sha256": "49a10d3424b4e1e9df70247236d6830dbd9b448d5690523564929621dbf5b7c1"
+    },
+    {
+      "path": "data/scripts/recompress_xlsx.py",
+      "sha256": "e3d00778dc8b7466be21501e4add2c38df52d236b62ccb81af7e016c1ac55de8"
+    },
+    {
+      "path": "models/configs/base.json",
+      "sha256": "312dc0050dd492a80f00108a7e4d264e37e124372806f70ad767ea2b87b6216b"
+    },
+    {
+      "path": "models/cards/radial-drying-model.md",
+      "sha256": "8fb53612532d7edccb60e9f572b2693b68a39c07afe97626b6faba2e29963a82"
+    },
+    {
+      "path": "experiments/experiment-registry.csv",
+      "sha256": "4f7310c6f07698ba3d3788c6dbe2b0b4868cdaf633b73a3e679b1698232c309e"
+    },
+    {
+      "path": "experiments/results/model-summary.json",
+      "sha256": "23c5683f0222797586afe9bc9574efbb95b84a1c5ffa5946a0cddc332ec4e1a0"
+    },
+    {
+      "path": "experiments/results/grid-convergence.csv",
+      "sha256": "2ed5b40700c3b972af55a85c290722e1c29606e950ee5f64e922b95cb940d092"
+    },
+    {
+      "path": "experiments/results/convergence-analysis.json",
+      "sha256": "783a462501a80e91d94ce8a7d4dec0fc7a8be81f93bd41c8fd0ad16f8af6c4dc"
+    },
+    {
+      "path": "experiments/results/sensitivity.csv",
+      "sha256": "612165117917f11ac0b99901983f5e4a2181fcbb0c75c12fb1bea6e1a79a6de4"
+    },
+    {
+      "path": "experiments/results/tail-sensitivity.csv",
+      "sha256": "26e1d93f2ac8922aeba5b4f62ad06f53b7326c8b5f57f60c3380894c721b920b"
+    },
+    {
+      "path": "experiments/results/semantics-tests.json",
+      "sha256": "d4bc8825c350db3794dbafdbdf20bb3602df621b755a4658e3264343490358db"
+    },
+    {
+      "path": "experiments/results/profile-monotonicity.json",
+      "sha256": "8b3f6f526a62e9854b3a7ad3b093ab2cac0a366e779233bcfc26db2ade746ab8"
+    },
+    {
+      "path": "data/processed/environment.csv",
+      "sha256": "dcc474e3ff798870feeb5daf5ab5a098367f59cfec1bacef293b9bad71d5d69b"
+    },
+    {
+      "path": "data/processed/radius.csv",
+      "sha256": "7b76c09fcb56aa3ddc424c69059345715195baf775f95e39f04bd8426cbb5861"
+    },
+    {
+      "path": "data/processed/data-summary.json",
+      "sha256": "cbe20753d84ad50c22917f536a3ac2fd7cde80a20a1da2a664d2cfab3a180d53"
+    },
+    {
+      "path": "sources/source-registry.csv",
+      "sha256": "c636ce5f6866deb8c84bb31d0d7abedcd43030a7e954b444321c642cf45e9701"
+    },
+    {
+      "path": "analysis/literature-review.md",
+      "sha256": "ab38b52521133488f5de429c7081265d8e93f19f73d0fb880c4de42a06261e80"
+    },
+    {
+      "path": "paper/claim-evidence-matrix.csv",
+      "sha256": "45c7c5c386875c13f8dc692193d185c08e1881e811b05611ac0c4381881b7789"
+    },
+    {
+      "path": "supporting/人工智能工具使用情况详细说明.pdf",
+      "sha256": "b560786c0e42718121da2607e705f8a4c98418511cdce9c496df0d8e76599a7f"
+    }
+  ]
+}

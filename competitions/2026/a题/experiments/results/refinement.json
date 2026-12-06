@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "problem": 3,
+      "nodes": 201,
+      "finish_h": 58.69095361239808,
+      "runtime_s": 1.198115348815918,
+      "nfev": 4374
+    },
+    {
+      "problem": 3,
+      "nodes": 401,
+      "finish_h": 57.38793991168713,
+      "runtime_s": 1.578566551208496,
+      "nfev": 4321
+    },
+    {
+      "problem": 3,
+      "nodes": 801,
+      "finish_h": 57.209833892559956,
+      "runtime_s": 2.446021556854248,
+      "nfev": 4289
+    },
+    {
+      "problem": 4,
+      "nodes": 201,
+      "finish_h": 50.90561679720677,
+      "runtime_s": 1.0477006435394287,
+      "nfev": 4247
+    },
+    {
+      "problem": 4,
+      "nodes": 401,
+      "finish_h": 50.840728311328625,
+      "runtime_s": 1.4710829257965088,
+      "nfev": 4260
+    },
+    {
+      "problem": 4,
+      "nodes": 801,
+      "finish_h": 50.82561078579718,
+      "runtime_s": 2.2359936237335205,
+      "nfev": 4305
+    }
+  ]
+}

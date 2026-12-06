@@ -1,0 +1,13 @@
+{
+  "task": "Modified Oswin water-activity drying-time and parameter-sensitivity analysis",
+  "kernel": "SciPy solve_ivp sparse BDF for a 1-D radial coupled heat-moisture PDE",
+  "classification": "moderate",
+  "backend": "CPU",
+  "backend_reason": "Implicit adaptive sparse BDF is control-heavy and is not a batchable GPU kernel.",
+  "production_nodes": 1601,
+  "screening_nodes": 201,
+  "sensitivity_design": "OAT at multipliers 0.90, 0.95, 1.00, 1.05, 1.10 plus all 16 joint +/-10% corners",
+  "memory_policy": "Sequential execution because live free RAM was only about 1.52 GB at preflight.",
+  "environment": "conda:mmw-compute",
+  "deterministic": true
+}

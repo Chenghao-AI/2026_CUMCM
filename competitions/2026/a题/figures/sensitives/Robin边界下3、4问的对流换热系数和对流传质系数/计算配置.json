@@ -1,0 +1,33 @@
+{
+  "experiment": "Robin coefficient sensitivity for Q3/Q4",
+  "moisture_boundary": "Robin without water activity",
+  "temperature_boundary": "convective without latent heat",
+  "radius_mode": {
+    "3": "fixed",
+    "4": "measured shrinking radius"
+  },
+  "variations_percent": [
+    -50,
+    -40,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "base_heat_transfer_w_m2_k": 25.0,
+  "base_mass_transfer_m_s": 8e-07,
+  "nodes": 1601,
+  "rtol": 2e-08,
+  "atol_temperature": 1e-08,
+  "atol_moisture": 1e-10,
+  "max_step_s": 60.0,
+  "end_time_h": 480.0,
+  "backend": "CPU sparse BDF",
+  "cpu_workers": 1,
+  "config_sha256": "e9a0e3cce505c0a393323af4631941dfdc866431b4a714185f25d7d66010c643"
+}

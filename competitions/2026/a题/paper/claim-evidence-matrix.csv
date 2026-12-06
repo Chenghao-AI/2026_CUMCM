@@ -1,0 +1,11 @@
+claim_id,subproblem,claim_text,claim_type,model_or_method,experiment_ids,figure_or_table,source_ids,support_level,uncertainty_type,comparison_status,limitations,paper_location,status
+CLM-DATA-01,all,附件1无缺失且附件2半径正且非增,data,input audit,EXP-DATA-001,environment-boundary.png;radius-shrinkage.png,,direct,measurement and interpolation,consistent,4h后环境无观测,数据预处理,supported
+CLM-SEM-01,all,离散算子满足常值不变与边界守恒,method,finite volume,EXP-SEMANTICS-001,semantics-tests.json,S006;S008,direct,numerical tolerance,passed,仅验证离散恒等式不替代实验验证,数值方法,supported
+CLM-MAIN-01,Q1,30分钟温度和水分径向场由题面闭合Robin模型给出,central,radial PDE,EXP-MODEL-001;EXP-GRID-001;EXP-BOUNDARY-001,表1表2;图q1-radial-profiles,S005;S006;S008,direct,grid plus boundary structural,triangulated,忽略轴向端效应,问题1,supported
+CLM-MAIN-02,Q2,3小时温度趋近烘房边界且水分由表及里下降,central,variable-property radial PDE,EXP-MODEL-001;EXP-GRID-001;EXP-TAIL-001,表3表4,S005;S008;S011,direct,grid plus tail scenario,triangulated,4h后尾段假设不影响3h表,问题2,supported
+CLM-MAIN-03,Q3,固定半径主模型首次全域低于0.15的时间为57.1782h,central,first-passage radial PDE,EXP-MODEL-001;EXP-GRID-001;EXP-SENS-001;EXP-TAIL-001,表5;drying-time-comparison.png,S006;S008;S009,direct,grid boundary and tail scenario,triangulated,潜热增强情景为62.6213h,问题3,supported
+CLM-MAIN-04,Q4,移动边界主模型首次全域低于0.15的时间为50.8219h,central,moving material-coordinate PDE,EXP-MODEL-001;EXP-GRID-001;EXP-SENS-001;EXP-TAIL-001,表6;q4-moving-profiles.png,S007;S010,direct,grid boundary tail and ablation,triangulated,半径数据只覆盖72h但主事件在覆盖内,问题4,supported
+CLM-BC-01,Q1-Q4,全额潜热边界在预热阶段产生非物理降温因此不作为正式填表模型,central,boundary structural comparison,EXP-BOUNDARY-001;EXP-SEMANTICS-001,latent-boundary-comparison.png,S012;S005,direct,structural model uncertainty,adjudicated,缺少水活度和蒸汽分压映射,模型讨论,supported
+CLM-PROFILE-01,Q3-Q4,全部导出时刻的含水率由中心向表面非增且终止时全域最大值在中心,validation,full-output radial ordering,EXP-PROFILE-001,profile-monotonicity.json,,direct,rounded-output tolerance,passed,该数值形态检查不等同于实验观测验证,问题3与验证,supported
+CLM-NUM-02,Q3-Q4,最后三级网格呈约二阶或更高表观收敛且细网格到Richardson外推差小于0.007h,validation,three-grid Richardson diagnostic,EXP-GRID-001;EXP-CONV-001,grid-convergence.csv;convergence-analysis.json,,direct,spatial discretization only,passed,表观阶不代表物理模型精度,验证分析,supported
+CLM-ROB-01,Q4,收缩机制使Q4时长由固定半径消融的129.1970h降至50.8219h,central,moving-boundary ablation,EXP-SENS-001;EXP-MODEL-001,sensitivity.csv,S007;S010,direct,structural scenario,triangulated,固定半径消融使用同一Q4物性,问题4,supported

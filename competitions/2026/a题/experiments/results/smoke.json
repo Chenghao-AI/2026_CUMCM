@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "cases": {
+    "q1_sensible": {
+      "temperature_c_range": [
+        33.57621382276153,
+        36.78536921456629
+      ],
+      "moisture_range": [
+        1.5108357258630958,
+        2.549988354775898
+      ],
+      "function_evaluations": 232
+    },
+    "q1_latent": {
+      "temperature_c_range": [
+        2.9889272528685638,
+        3.7613026030451238
+      ],
+      "moisture_range": [
+        1.5108354751806636,
+        2.549988348576906
+      ],
+      "function_evaluations": 282
+    },
+    "q2_sensible": {
+      "temperature_c_range": [
+        49.84922936457821,
+        49.96700602643995
+      ],
+      "moisture_range": [
+        1.007959926748837,
+        1.766195698741876
+      ],
+      "function_evaluations": 1237
+    },
+    "q2_latent": {
+      "temperature_c_range": [
+        23.71268234497751,
+        24.338535258660897
+      ],
+      "moisture_range": [
+        0.8135149687549433,
+        2.4076156492215843
+      ],
+      "function_evaluations": 1387
+    },
+    "q4_sensible": {
+      "temperature_c_range": [
+        49.82187573667704,
+        49.97785174341283
+      ],
+      "moisture_range": [
+        0.6832074098602053,
+        2.4534106370931292
+      ],
+      "function_evaluations": 1359
+    },
+    "q4_latent": {
+      "temperature_c_range": [
+        28.927042442287416,
+        29.5905860477323
+      ],
+      "moisture_range": [
+        0.5328600752413256,
+        2.549106173344151
+      ],
+      "function_evaluations": 1411
+    }
+  }
+}

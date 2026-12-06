@@ -1,0 +1,15 @@
+{
+  "task": "Three one-at-a-time Modified Oswin parameter sensitivity curves",
+  "parameters": ["theta1", "theta2", "theta3_at_50.165C"],
+  "range": "90% to 110% of the center value",
+  "points_per_curve": 101,
+  "total_pde_evaluations": 303,
+  "screening_nodes": 161,
+  "production_center_reference_nodes": 1601,
+  "backend": "CPU / SciPy sparse BDF",
+  "parallelism": "three independent curve workers, one BLAS thread each",
+  "worker_limit_reason": "Only about 1.40 GB physical RAM was free at preflight.",
+  "gpu_reason": "Adaptive implicit sparse BDF is control-heavy and not a suitable batch GPU kernel.",
+  "environment": "conda:mmw-compute",
+  "deterministic": true
+}

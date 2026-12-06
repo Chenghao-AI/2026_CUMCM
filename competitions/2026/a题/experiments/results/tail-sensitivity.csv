@@ -1,0 +1,11 @@
+﻿problem,scenario,tail_temperature_offset_c,tail_moisture_offset,finish_time_h
+3,baseline,0,0,57.20984334331142
+3,tail_T_minus_2C,-2,0,61.01133873519562
+3,tail_T_plus_2C,2,0,53.7343062150028
+3,tail_C_minus_0.01,0,-0.01,60.11582902032714
+3,tail_C_plus_0.01,0,0.01,57.4229074774517
+4,baseline,0,0,50.825610697245324
+4,tail_T_minus_2C,-2,0,54.15073362455597
+4,tail_T_plus_2C,2,0,47.781266455749595
+4,tail_C_minus_0.01,0,-0.01,50.66912524577796
+4,tail_C_plus_0.01,0,0.01,51.109448290691944
