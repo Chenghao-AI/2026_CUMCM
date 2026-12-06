@@ -1,0 +1,691 @@
+﻿This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./abstract_check.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-02-20>
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/ctexa
+rt.cls
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/confi
+g/ctexbackend.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/l3kernel/e
+xpl3.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/l3backend/
+l3backend-xetex.def))
+Document Class: ctexart 2022/07/14 v2.5.10 Chinese adapter for class article (C
+TEX)
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/ctexh
+ook.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/ctexp
+atch.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/fix-c
+m.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/ts1en
+c.def))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/confi
+g/ctexopts.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/artic
+le.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/size1
+2.clo))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/engin
+e/ctex-engine-xetex.def
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/xelatex/xecjk/xe
+CJK.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/l3packages
+/xtemplate/xtemplate.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/l3packages
+/xtemplate/xtemplate-2023-10-10.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/fontspec/f
+ontspec.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/l3packages
+/xparse/xparse.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/fontspec/f
+ontspec-xetex.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/fonte
+nc.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/fontspec/f
+ontspec.cfg)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/xelatex/xecjk/xe
+CJK.cfg)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/zhnumber/z
+hnumber.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/zhnumber/z
+hnumber-utf8.cfg))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/schem
+e/ctex-scheme-chinese-article.def
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/confi
+g/ctex-name-utf8.cfg))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/ctex-
+cs4size.clo)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/fonts
+et/ctex-fontset-windows.def))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/ctex/confi
+g/ctex.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/geometry/g
+eometry.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics/k
+eyval.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/iftex/if
+vtex.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/iftex/if
+tex.sty)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsmath/am
+smath.sty
+For additional information on amsmath, use the `?' option.
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsmath/am
+stext.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsmath/am
+sgen.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsmath/am
+sbsy.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsmath/am
+sopn.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsfonts/a
+mssymb.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsfonts/a
+msfonts.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/bm.s
+ty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/mathtools/
+mathtools.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/calc
+.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/mathtools/
+mhsetup.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics/g
+raphicx.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics/g
+raphics.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics/t
+rig.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics-c
+fg/graphics.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics-d
+ef/xetex.def)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/booktabs/b
+ooktabs.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/long
+table.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/tabu
+larx.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/arra
+y.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/multirow/m
+ultirow.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/enumitem/e
+numitem.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/float/floa
+t.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/placeins/p
+laceins.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/fronte
+ndlayer/tikz.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/basicl
+ayer/pgf.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/utilit
+ies/pgfrcs.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfutil-common.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfutil-latex.def)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfrcs.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/pgf.
+revision.tex)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/basicl
+ayer/pgfcore.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/system
+layer/pgfsys.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsys.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfkeys.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfkeyslibraryfiltered.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgf.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsys-xetex.def
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsys-dvipdfmx.def
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsys-common-pdf.def))))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsyssoftpath.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/syst
+emlayer/pgfsysprotocol.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/xcolor/xco
+lor.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics-c
+fg/color.cfg)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/graphics/m
+athcolor.ltx))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcore.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmath.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathutil.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathparser.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.basic.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.trigonometric.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.random.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.comparison.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.base.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.round.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.misc.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfunctions.integerarithmetics.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathcalc.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmathfloat.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfint.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorepoints.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorepathconstruct.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorepathusage.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorescopes.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoregraphicstate.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoretransformations.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorequick.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoreobjects.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorepathprocessing.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorearrows.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoreshade.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoreimage.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoreexternal.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorelayers.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcoretransparency.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorepatterns.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/basi
+clayer/pgfcorerdf.code.tex)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/modu
+les/pgfmoduleshapes.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/modu
+les/pgfmoduleplot.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/compat
+ibility/pgfcomp-version-0-65.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/compat
+ibility/pgfcomp-version-1-18.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/utilit
+ies/pgffor.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/utilit
+ies/pgfkeys.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgfkeys.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pgf/math/p
+gfmath.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/math
+/pgfmath.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/util
+ities/pgffor.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/fron
+tendlayer/tikz/tikz.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/libr
+aries/pgflibraryplothandlers.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/modu
+les/pgfmodulematrix.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/fron
+tendlayer/tikz/libraries/tikzlibrarytopaths.code.tex)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/libr
+aries/pgflibraryarrows.meta.code.tex)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/fron
+tendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/libr
+aries/shapes/pgflibraryshapes.geometric.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/caption/su
+bcaption.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/caption/ca
+ption.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/caption/ca
+ption3.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/caption/lt
+caption.sty)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcolorbox.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tools/verb
+atim.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/environ/en
+viron.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/trimspaces
+/trimspaces.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/etoolbox/e
+toolbox.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tikzfill/t
+ikzfill.image.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tikzfill/t
+ikzfill-common.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tikzfill/t
+ikzlibraryfill.image.code.tex))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
+))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/pdfcol/pdf
+col.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/ltxcmds/
+ltxcmds.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/infwarer
+r/infwarerr.sty)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/listings/l
+istings.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/listings/l
+stpatch.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/listings/l
+stmisc.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/listings/l
+istings.cfg))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/xelatex/xecjk/xe
+CJK-listings.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
+))))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.2.0'
+)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.2.0'
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/fron
+tendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pgf/libr
+aries/pgflibraryfadings.code.tex)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/tcolorbox/
+tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.2.0'
+))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/fancyhdr/f
+ancyhdr.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/setspace/s
+etspace.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hyperref/h
+yperref.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/kvsetkeys/
+kvsetkeys.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/kvdefine
+keys/kvdefinekeys.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pdfescap
+e/pdfescape.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/pdftexcm
+ds/pdftexcmds.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hycolor/hy
+color.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/auxhook/au
+xhook.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hyperref/n
+ameref.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/refcount/r
+efcount.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/gettitle
+string/gettitlestring.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/kvoptions/
+kvoptions.sty)))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hyperref/p
+d1enc.def)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/intcalc/
+intcalc.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hyperref/p
+uenc.def)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/url/url.st
+y)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/bitset/b
+itset.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/bigintca
+lc/bigintcalc.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/atbeg
+shi-ltx.sty))
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/hyperref/h
+xetex.def
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/stringen
+c/stringenc.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/rerunfilec
+heck/rerunfilecheck.sty
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/base/atver
+yend-ltx.sty)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/generic/uniqueco
+unter/uniquecounter.sty)))
+No file abstract_check.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+
+LaTeX Font Warning: Font shape `TU/SimHei(0)/b/n' undefined
+(Font)              using `TU/SimHei(0)/m/n' instead on input line 132.
+
+
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsfonts/u
+msa.fd)
+(d:/university_learning/CUPT/Latex/texlive/2024/texmf-dist/tex/latex/amsfonts/u
+msb.fd) [1] [2] [3] [4] [5]
+
+LaTeX Warning: Reference `eq:water-pde' on page 6 undefined on input line 310.
+
+
+LaTeX Warning: Reference `eq:dry-pde' on page 6 undefined on input line 310.
+
+
+LaTeX Warning: Reference `eq:water-pde' on page 6 undefined on input line 310.
+
+
+LaTeX Warning: Reference `eq:dry-pde' on page 6 undefined on input line 319.
+
+
+LaTeX Warning: Reference `eq:water-product-expansion' on page 6 undefined on in
+put line 319.
+
+
+LaTeX Warning: Reference `eq:water-pde' on page 6 undefined on input line 319.
+
+[6]
+
+LaTeX Warning: Reference `eq:heat-integral' on page 7 undefined on input line 3
+41.
+
+
+LaTeX Warning: Reference `eq:fourier-main' on page 7 undefined on input line 36
+0.
+
+
+LaTeX Warning: Reference `eq:heat-balance' on page 7 undefined on input line 36
+0.
+
+[7] [8] [9]
+
+LaTeX Warning: Reference `fig:algorithm-q1' on page 10 undefined on input line 
+496.
+
+
+LaTeX Warning: Reference `eq:forcing-interpolation' on page 10 undefined on inp
+ut line 512.
+
+
+LaTeX Warning: Reference `eq:q1-inner-flux' on page 10 undefined on input line 
+514.
+
+
+LaTeX Warning: Reference `eq:q1-fvm-c' on page 10 undefined on input line 514.
+
+
+LaTeX Warning: Reference `tab:q1-crosscheck' on page 10 undefined on input line
+ 521.
+
+
+LaTeX Warning: Reference `tab:q1-crosscheck' on page 10 undefined on input line
+ 539.
+
+[10] [11]
+
+LaTeX Warning: Reference `eq:q2-robin-resistance' on page 12 undefined on input
+ line 616.
+
+[12]
+
+LaTeX Warning: Reference `eq:q1-fvm-t' on page 13 undefined on input line 624.
+
+
+LaTeX Warning: Reference `eq:q1-fvm-c' on page 13 undefined on input line 624.
+
+
+LaTeX Warning: Reference `eq:q2-surface-reconstruction' on page 13 undefined on
+ input line 631.
+
+
+LaTeX Warning: Reference `fig:algorithm-q23' on page 13 undefined on input line
+ 631.
+
+
+LaTeX Warning: Reference `eq:q2-local-properties' on page 13 undefined on input
+ line 664.
+
+
+LaTeX Warning: Reference `eq:q2-robin-resistance' on page 13 undefined on input
+ line 664.
+
+
+LaTeX Warning: Reference `eq:q2-axis-reconstruction' on page 13 undefined on in
+put line 666.
+
+
+LaTeX Warning: Reference `eq:q2-surface-reconstruction' on page 13 undefined on
+ input line 666.
+
+
+LaTeX Warning: Reference `fig:algorithm-q23' on page 13 undefined on input line
+ 669.
+
+
+LaTeX Warning: Reference `tab:q2-crosscheck' on page 13 undefined on input line
+ 673.
+
+[13]
+
+LaTeX Warning: Reference `tab:q2-crosscheck' on page 14 undefined on input line
+ 691.
+
+
+LaTeX Warning: Reference `tab:q2-temperature' on page 14 undefined on input lin
+e 696.
+
+
+LaTeX Warning: Reference `tab:q2-moisture' on page 14 undefined on input line 6
+96.
+
+[14] [15]
+
+LaTeX Warning: Reference `tab:q3-crosscheck' on page 16 undefined on input line
+ 770.
+
+[16]
+
+LaTeX Warning: Reference `eq:forcing-interpolation' on page 17 undefined on inp
+ut line 822.
+
+[17]
+
+LaTeX Warning: Reference `eq:q4-bdf-moisture' on page 18 undefined on input lin
+e 899.
+
+
+LaTeX Warning: Reference `eq:q4-bdf-heat' on page 18 undefined on input line 89
+9.
+
+
+LaTeX Warning: Reference `fig:algorithm-q4' on page 18 undefined on input line 
+909.
+
+[18]
+
+LaTeX Warning: Reference `eq:q4-picard' on page 19 undefined on input line 942.
+
+
+
+LaTeX Warning: Reference `fig:algorithm-q4' on page 19 undefined on input line 
+946.
+
+
+LaTeX Warning: Reference `tab:q4-convergence' on page 19 undefined on input lin
+e 950.
+
+
+LaTeX Warning: Reference `tab:q4-convergence' on page 19 undefined on input lin
+e 972.
+
+
+LaTeX Warning: Reference `tab:q4-crosscheck' on page 19 undefined on input line
+ 974.
+
+
+LaTeX Warning: Reference `tab:q4-moisture' on page 19 undefined on input line 9
+93.
+
+[19]
+
+LaTeX Warning: Reference `tab:q4-moisture' on page 20 undefined on input line 1
+012.
+
+[20]
+
+LaTeX Warning: Reference `eq:latent-heat-boundary' on page 21 undefined on inpu
+t line 1045.
+
+
+LaTeX Warning: Citation `hu2026multiphase' on page 21 undefined on input line 1
+045.
+
+
+LaTeX Warning: Reference `eq:latent-heat-boundary' on page 21 undefined on inpu
+t line 1047.
+
+
+Overfull \hbox (15.16347pt too wide) in paragraph at lines 1054--1063
+ [][] 
+
+LaTeX Warning: Reference `lij' on page 21 undefined on input line 1084.
+
+
+LaTeX Warning: Reference `eq:unified-gas-boundary' on page 21 undefined on inpu
+t line 1084.
+
+[21] [22]
+
+LaTeX Warning: Citation `choi1992ginseng' on page 23 undefined on input line 11
+28.
+
+[23]
+
+LaTeX Warning: Reference `eq:unified-gas-boundary' on page 24 undefined on inpu
+t line 1154.
+
+
+LaTeX Warning: Citation `chilton1934analogy' on page 24 undefined on input line
+ 1154.
+
+
+LaTeX Warning: Reference `eq:modified-oswin-inverse' on page 24 undefined on in
+put line 1162.
+
+
+LaTeX Warning: Citation `??' on page 24 undefined on input line 1168.
+
+
+LaTeX Warning: Citation `curcio2014shrinkage' on page 24 undefined on input lin
+e 1182.
+
+[24]
+
+LaTeX Warning: Reference `eq:local-shrinkage-strain' on page 25 undefined on in
+put line 1202.
+
+
+LaTeX Warning: Reference `eq:nonuniform-map' on page 25 undefined on input line
+ 1202.
+
+[25]
+
+LaTeX Warning: Reference `eq:local-shrinkage-strain' on page 26 undefined on in
+put line 1223.
+
+
+LaTeX Warning: Reference `eq:beta-normalization' on page 26 undefined on input 
+line 1223.
+
+[26]
+Underfull \hbox (badness 10000) in paragraph at lines 1276--1276
+[]|[] |\TU/SimSun(0)/m/n/12.045 【待 填 写：| \TU/lmr/m/n/12.045 data/external-
+[27] [28] (./abstract_check.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `abstract_check.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+Output written on abstract_check.pdf (28 pages).
+Transcript written on abstract_check.log.

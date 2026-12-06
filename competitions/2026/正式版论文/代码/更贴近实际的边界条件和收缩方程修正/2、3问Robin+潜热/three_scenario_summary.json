@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "solver_configuration": {
+    "method": "Radau",
+    "production_n_cells": 1600,
+    "check_n_cells": 800,
+    "rtol": 2e-10,
+    "atol_temperature": 1e-11,
+    "atol_moisture": 1e-12,
+    "production_max_step_s": 60.0,
+    "check_max_step_s": 120.0,
+    "max_days": 20.0,
+    "drying_event": "max_r C(r,t) <= 0.15 kg/kg"
+  },
+  "common_plot_end_s": 255309.08968304584,
+  "common_plot_end_h": 70.91919157862384,
+  "modified_oswin_parameters": {
+    "A_T": "0.1272 - 0.000742*T_C",
+    "B_T": "0.4164 + 0.001368*T_C",
+    "aw": "1/[1+(A/Cs)^(1/B)]"
+  },
+  "rows": [
+    {
+      "scenario": "robin_no_latent",
+      "scenario_cn": "原 Robin（不计潜热）",
+      "minimum_surface_temperature_c": 28.0,
+      "minimum_time_s": 0.0,
+      "maximum_drop_vs_no_latent_0_1800s_k": 0.0,
+      "maximum_drop_vs_no_latent_full_horizon_k": 0.0,
+      "surface_temperature_1800s_c": 35.41302021251586,
+      "drying_time_s": 205836.63603201055,
+      "drying_time_h": 57.176843342225155,
+      "check_n_cells": 800,
+      "drying_time_check_grid_h": 57.18866137907657,
+      "grid_change_check_to_production_s": -42.54493266509962,
+      "nfev": 258135,
+      "wall_time_s": 158.5999456999707
+    },
+    {
+      "scenario": "robin_latent_mismatch",
+      "scenario_cn": "原 Robin + 潜热（失配诊断）",
+      "minimum_surface_temperature_c": -16.217313182216486,
+      "minimum_time_s": 805.0,
+      "maximum_drop_vs_no_latent_0_1800s_k": 48.51111030631891,
+      "maximum_drop_vs_no_latent_full_horizon_k": 48.52034579745221,
+      "surface_temperature_1800s_c": -13.098090093803048,
+      "drying_time_s": 235514.4657811947,
+      "drying_time_h": 65.42068493922075,
+      "check_n_cells": 800,
+      "drying_time_check_grid_h": 65.43275957460327,
+      "grid_change_check_to_production_s": -43.46868737702607,
+      "nfev": 413268,
+      "wall_time_s": 432.5756140999729
+    },
+    {
+      "scenario": "modified_oswin_latent",
+      "scenario_cn": "Modified Oswin 气相边界 + 潜热",
+      "minimum_surface_temperature_c": 26.831705301928665,
+      "minimum_time_s": 107.0,
+      "maximum_drop_vs_no_latent_0_1800s_k": 1.9546800343693604,
+      "maximum_drop_vs_no_latent_full_horizon_k": 8.917442901272253,
+      "surface_temperature_1800s_c": 33.4583401781465,
+      "drying_time_s": 255309.08968304584,
+      "drying_time_h": 70.91919157862384,
+      "check_n_cells": 800,
+      "drying_time_check_grid_h": 70.92007838859796,
+      "grid_change_check_to_production_s": -3.192515906819608,
+      "nfev": 459129,
+      "wall_time_s": 493.230017599999
+    }
+  ]
+}
