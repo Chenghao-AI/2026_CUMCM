@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "question": "Q1",
+  "method": "BDF",
+  "rtol": 2e-10,
+  "atol_temperature": 1e-11,
+  "atol_moisture": 1e-12,
+  "max_step_s": 1.0,
+  "n_nodes": 4001,
+  "dr_m": 5e-06,
+  "nfev": 5836,
+  "njev": 79,
+  "nlu": 598,
+  "wall_time_s": 4.872300599992741,
+  "terminal_center_temperature_C": 33.57534482714305,
+  "terminal_surface_temperature_C": 36.78556034426283,
+  "terminal_center_moisture": 2.549992403936021,
+  "terminal_surface_moisture": 1.5102346362442922
+}

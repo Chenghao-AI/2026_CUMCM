@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "source_translation": "最新版.jl",
+  "algorithm": "moving-coordinate FVM + BE/BDF2 + Picard + Thomas",
+  "n_cells": 1600,
+  "dt_s": 0.5,
+  "drying_time_s": 182974.8679318159,
+  "drying_time_h": 50.8263522032822,
+  "radius_at_end_cm": 1.2,
+  "event_residual": 0.0,
+  "peak_temperature_overshoot_k": -0.08099999984227679,
+  "nonconverged_steps": 0,
+  "max_picard_iterations": 5,
+  "main_wall_time_s": 111.53639060002752,
+  "convergence_cases": [
+    {
+      "N": 400,
+      "dt_s": 10.0,
+      "drying_h": 50.853980452262554,
+      "delta_to_main_s": 99.46169632929377,
+      "wall_time_s": 2.0253159000421874,
+      "nonconverged_steps": 0,
+      "max_picard_iterations": 8
+    },
+    {
+      "N": 800,
+      "dt_s": 5.0,
+      "drying_h": 50.8323204536637,
+      "delta_to_main_s": 21.485701373399934,
+      "wall_time_s": 7.411079999990761,
+      "nonconverged_steps": 0,
+      "max_picard_iterations": 7
+    },
+    {
+      "N": 1600,
+      "dt_s": 2.0,
+      "drying_h": 50.826352109531136,
+      "delta_to_main_s": -0.00033750382135622203,
+      "wall_time_s": 33.0227109999978,
+      "nonconverged_steps": 0,
+      "max_picard_iterations": 6
+    },
+    {
+      "N": 1600,
+      "dt_s": 1.0,
+      "drying_h": 50.826352184178184,
+      "delta_to_main_s": -6.877444684505463e-05,
+      "wall_time_s": 59.18650239997078,
+      "nonconverged_steps": 0,
+      "max_picard_iterations": 6
+    },
+    {
+      "N": 1600,
+      "dt_s": 0.5,
+      "drying_h": 50.8263522032822,
+      "delta_to_main_s": 0.0,
+      "wall_time_s": 111.53639060002752,
+      "nonconverged_steps": 0,
+      "max_picard_iterations": 5
+    }
+  ],
+  "animation": null
+}

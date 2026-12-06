@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "question": "Q4",
+  "primary_method": "BE/BDF2-Picard-Thomas",
+  "validation_method": "Radau method of lines",
+  "shared_model_and_parameters": true,
+  "n_cells": 1600,
+  "rtol": 5e-10,
+  "atol_moisture": 1e-12,
+  "atol_temperature": 1e-10,
+  "max_step_s": 60.0,
+  "drying_time_s": 182974.8679655706,
+  "drying_time_h": 50.8263522126585,
+  "event_residual": 0.0,
+  "nfev": 59197,
+  "njev": 168,
+  "nlu": 13338,
+  "wall_time_s": 45.07954200002132,
+  "radius_at_end_cm": 1.2
+}

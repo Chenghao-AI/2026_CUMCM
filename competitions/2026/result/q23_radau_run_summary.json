@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "questions": "Q2-Q3",
+  "method": "Radau",
+  "n_cells": 1600,
+  "rtol": 5e-10,
+  "atol_temperature": 1e-11,
+  "atol_moisture": 1e-12,
+  "q2_max_step_s": 2.0,
+  "q3_max_step_s": 60.0,
+  "q3_drying_time_s": 205836.6360301704,
+  "q3_drying_time_h": 57.176843341714,
+  "q2_terminal_center_temperature_C": 49.84949554300547,
+  "q2_terminal_surface_temperature_C": 49.96641293489105,
+  "q2_terminal_center_moisture": 1.7661771833069246,
+  "q2_terminal_surface_moisture": 1.008123114617129,
+  "q3_terminal_center_moisture": 0.15000000000000002,
+  "q3_terminal_surface_moisture": 0.05253592864904568
+}

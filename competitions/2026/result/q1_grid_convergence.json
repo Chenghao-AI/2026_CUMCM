@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "method": "BDF",
+  "rows": [
+    {
+      "n_nodes": 1001,
+      "dr_m": 2e-05,
+      "terminal_center_temperature_C": 33.57534476685948,
+      "terminal_surface_temperature_C": 36.78556023755685,
+      "terminal_center_moisture": 2.549992400831166,
+      "terminal_surface_moisture": 1.5102351306362103,
+      "nfev": 5843,
+      "nlu": 600,
+      "wall_time_s": 1.4964781000162475
+    },
+    {
+      "n_nodes": 2001,
+      "dr_m": 1e-05,
+      "terminal_center_temperature_C": 33.57534481265479,
+      "terminal_surface_temperature_C": 36.785560322935325,
+      "terminal_center_moisture": 2.5499924033150836,
+      "terminal_surface_moisture": 1.5102347351176997,
+      "nfev": 5828,
+      "nlu": 598,
+      "wall_time_s": 2.505822299979627,
+      "change_from_previous": {
+        "terminal_center_temperature_C": 4.5795310654739296e-08,
+        "terminal_surface_temperature_C": 8.537847406842047e-08,
+        "terminal_center_moisture": 2.4839175161162075e-09,
+        "terminal_surface_moisture": 3.955185106097048e-07
+      }
+    },
+    {
+      "n_nodes": 4001,
+      "dr_m": 5e-06,
+      "terminal_center_temperature_C": 33.57534482714305,
+      "terminal_surface_temperature_C": 36.78556034426283,
+      "terminal_center_moisture": 2.549992403936021,
+      "terminal_surface_moisture": 1.5102346362442922,
+      "nfev": 5836,
+      "nlu": 598,
+      "wall_time_s": 4.614097799989395,
+      "change_from_previous": {
+        "terminal_center_temperature_C": 1.4488257704670104e-08,
+        "terminal_surface_temperature_C": 2.1327501542600658e-08,
+        "terminal_center_moisture": 6.209375236210235e-10,
+        "terminal_surface_moisture": 9.887340746139728e-08
+      }
+    },
+    {
+      "n_nodes": 8001,
+      "dr_m": 2.5e-06,
+      "terminal_center_temperature_C": 33.57534482375904,
+      "terminal_surface_temperature_C": 36.78556034574317,
+      "terminal_center_moisture": 2.5499924040912503,
+      "terminal_surface_moisture": 1.510234611514952,
+      "nfev": 5854,
+      "nlu": 597,
+      "wall_time_s": 10.37065509997774,
+      "change_from_previous": {
+        "terminal_center_temperature_C": 3.3840095170489803e-09,
+        "terminal_surface_temperature_C": 1.4803447356825927e-09,
+        "terminal_center_moisture": 1.5522916285704014e-10,
+        "terminal_surface_moisture": 2.4729340131202093e-08
+      }
+    }
+  ]
+}

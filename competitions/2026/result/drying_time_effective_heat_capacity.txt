@@ -1,0 +1,12 @@
+model = Cveff(Y) * DT/Dt = div(k grad T), no compression-heating term
+D_formula = 4.2e-4 * exp(-0.30/Y) * exp(-3850/T)
+drying_time_s = 182974.867932
+drying_time_h = 50.826352203
+radius_at_end_cm = 1.200000000
+center_Y_at_end = 0.150000000
+surface_Y_at_end = 0.052496509
+center_T_at_end_C = 50.165000000
+surface_T_at_end_C = 50.165000000
+peak_internal_temperature_C = 50.165000000
+peak_environment_temperature_C = 50.246000000
+internal_minus_environment_peak_K = -8.099999984228e-02
