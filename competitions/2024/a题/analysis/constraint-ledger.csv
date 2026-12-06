@@ -1,0 +1,17 @@
+constraint_id,subproblem,source_location,verbatim_requirement,formal_constraint,scope,boundary_case,implementation_path,test_experiment_ids,status,notes
+C01,all,题面第1页,“223节板凳”,N=223且把手数=224,all,首尾索引0与223,models/src/bench_dragon.py,EXP-SYNTH-CHAIN,completed,不误建为223把手
+C02,all,题面第1页,“龙头341cm；其余220cm；宽30cm”,Lh=3.41;Lb=2.20;w=0.30,all,cm转m,models/src/bench_dragon.py,EXP-SYNTH-CHAIN,completed,碰撞用全板外形
+C03,all,题面第1页,“孔径5.5cm；孔心距板头27.5cm”,e=0.275;d1=2.86;di=1.65,all,孔心非孔边缘,models/src/bench_dragon.py,EXP-SYNTH-CHAIN,completed,孔径仅扩展敏感性
+C04,Q1,题面问题1,“螺距55cm；各把手中心均位于螺线上”,p=0.55;r=p theta/(2pi);all Pi on spiral,Q1,跨2pi分支连续,models/src/bench_dragon.py,EXP-Q1-MAIN,completed,q<0也是外延螺线
+C05,Q1,题面问题1,“龙头前把手1m/s；初始第16圈A点”,dq0/dt=1;theta0=32pi,Q1,t=0精确在A,models/src/run_pipeline.py,EXP-Q1-MAIN,completed,向内坐标递增
+C06,Q1,题面问题1,“0到300s每秒位置和速度”,t=0..300;224 points,Q1,含两端,models/src/run_pipeline.py,EXP-Q1-MAIN,completed,301列
+C07,Q2,题面问题2,“确定盘入终止时刻使板凳不碰撞”,T*=inf{t:g(t)<=0},Q2,外边界接触即终止,models/src/run_pipeline.py,EXP-Q2-MAIN,completed,相邻板排除
+C08,Q2,题面问题2,“结果存入result2.xlsx”,224 rows x y speed,Q2,含龙尾后把手,models/src/export_workbooks.mjs,EXP-Q2-EXPORT,completed,六位小数
+C09,Q3,题面问题3,“直径9m调头空间”,Rturn=4.5,Q3,边界允许接触,models/src/run_pipeline.py,EXP-Q3-BISECT,completed,龙头需到达边界
+C10,Q3,题面问题3,“最小螺距使龙头能到边界”,p*=inf{p:min_q g>=0},Q3,p两侧证书,models/src/run_pipeline.py,"EXP-Q3-GRID;EXP-Q3-BISECT",completed,不只检查边界瞬时
+C11,Q4,题面问题4,“螺距1.7m；盘出与盘入中心对称”,p=1.7;gamma_out=-gamma_in,Q4-Q5,参数方向一致,models/src/bench_dragon.py,EXP-Q4-BASE,completed,已检查切向
+C12,Q4,题面问题4,“两圆弧相切；前半径是后的2倍；与两螺线相切”,R1=2R2;G1 at three joins,Q4,正式输出保持2:1,models/src/bench_dragon.py,EXP-Q4-BASE,completed,1:1仅扩展
+C13,Q4,题面问题4,“在9m调头空间内完成”,max norm gamma<=4.5,Q4,路径可接触边界,models/src/run_pipeline.py,EXP-Q4-OPT,completed,曲线全段检查
+C14,Q4,题面问题4,“-100到100s每秒位置和速度”,v0=1;t=-100..100;224 points,Q4,含0和两端,models/src/run_pipeline.py,EXP-Q4-MAIN,completed,result4共201列
+C15,Q5,题面问题5,“最大龙头恒定速度使各把手<=2m/s”,max v0 s.t. forall q forall i vi<=2,Q5,等号允许；完整通过区间,models/src/run_pipeline.py,"EXP-Q5-ENVELOPE;EXP-Q5-SCALING",completed,不用平均速度
+C16,outputs,题面问题1/2/4,“结果保留6位小数”,round only at export,outputs,负零归一,models/src/export_workbooks.mjs,EXP-OUTPUT-ROUNDING,completed,内部不提前舍入

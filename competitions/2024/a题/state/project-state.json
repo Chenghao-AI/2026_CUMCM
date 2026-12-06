@@ -1,0 +1,112 @@
+{
+  "schema_version": 3,
+  "project": "a题",
+  "year": "2024",
+  "quality_profile": "contest-specific",
+  "current_stage": "release",
+  "created_at": "2026-09-05T15:34:24.083497+00:00",
+  "updated_at": "2026-09-06T01:35:00+00:00",
+  "stages": {
+    "intake": {
+      "status": "completed",
+      "artifacts": [
+        "input/input-manifest.csv",
+        "input/2024年A题.pdf",
+        "input/附件/result1.xlsx",
+        "input/附件/result2.xlsx",
+        "input/附件/result4.xlsx"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-05T16:00:00+00:00"
+    },
+    "framing": {
+      "status": "completed",
+      "artifacts": [
+        "analysis/problem-brief.md",
+        "analysis/assumptions.md",
+        "analysis/model-candidates.md",
+        "analysis/solution-architecture.md",
+        "analysis/objective-semantics.csv",
+        "analysis/constraint-ledger.csv",
+        "analysis/benchmark-comparison.csv"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-05T16:10:00+00:00"
+    },
+    "literature": {
+      "status": "completed",
+      "artifacts": [
+        "sources/literature-search-matrix.csv",
+        "sources/source-registry.csv",
+        "sources/search-log.md",
+        "analysis/literature-review.md"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-05T16:20:00+00:00"
+    },
+    "data": {
+      "status": "completed",
+      "artifacts": [
+        "data/data-audit.md",
+        "logs/result1-template-audit.json",
+        "logs/result2-template-audit.json",
+        "logs/result4-template-audit.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-05T16:25:00+00:00"
+    },
+    "modeling": {
+      "status": "completed",
+      "artifacts": [
+        "models/src/bench_dragon.py",
+        "models/src/run_pipeline.py",
+        "models/derivation.md",
+        "experiments/experiment-registry.csv",
+        "deliverables/results/result1.xlsx",
+        "deliverables/results/result2.xlsx",
+        "deliverables/results/result4.xlsx"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-06T01:15:00+00:00"
+    },
+    "validation": {
+      "status": "completed",
+      "artifacts": [
+        "experiments/validation-metrics.json",
+        "experiments/synthetic-tests.json",
+        "experiments/validation-report.md",
+        "analysis/structural-diagnostics.md"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-06T01:20:00+00:00"
+    },
+    "writing": {
+      "status": "completed",
+      "artifacts": [
+        "paper/main.tex",
+        "paper/main.pdf",
+        "paper/visual-qa.md",
+        "paper/claim-evidence-matrix.csv"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-06T01:30:00+00:00"
+    },
+    "review": {
+      "status": "completed",
+      "artifacts": [
+        "reviews/review-20260906-0930.md",
+        "paper/audit-report.json",
+        "paper/audit-visual-qa.json",
+        "paper/audit-submission.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-06T01:35:00+00:00"
+    },
+    "release": {
+      "status": "pending",
+      "artifacts": [],
+      "blockers": ["等待用户最终定稿确认"],
+      "verified_at": null
+    }
+  }
+}

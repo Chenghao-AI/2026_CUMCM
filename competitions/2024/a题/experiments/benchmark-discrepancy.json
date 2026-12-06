@@ -1,0 +1,25 @@
+{
+  "S003_Q2": {
+    "published_s": 412.4739,
+    "ours_s": 412.4738376821143,
+    "difference_s": -6.231788569266428e-05
+  },
+  "S006_Q3": {
+    "published_m": 0.448,
+    "ours_m": 0.45033739302719483,
+    "difference_m": 0.002337393027194823
+  },
+  "S003_Q4": {
+    "published_m": 11.7915,
+    "reconstructed_length_m": 11.791228196934581,
+    "reconstructed_radius2_m": 1.43099999999996,
+    "production_head_min_signed_ratio": -1.4089620733504133,
+    "failure_q_m": 11.805000000000012,
+    "selected_strict_length_m": 12.053307842834515
+  },
+  "S003_Q5": {
+    "published_mps": 0.967044,
+    "ours_mps": 1.0911800677546608,
+    "difference_mps": 0.1241360677546608
+  }
+}

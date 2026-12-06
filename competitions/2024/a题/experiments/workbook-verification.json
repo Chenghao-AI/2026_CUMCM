@@ -1,0 +1,35 @@
+{
+  "result1_position": {
+    "rows": 448,
+    "cols": 301,
+    "blanks": 0,
+    "maxAbs": 0
+  },
+  "result1_speed": {
+    "rows": 224,
+    "cols": 301,
+    "blanks": 0,
+    "maxAbs": 0
+  },
+  "result2": {
+    "rows": 224,
+    "cols": 3,
+    "blanks": 0,
+    "maxAbs": 0
+  },
+  "result4_position": {
+    "rows": 448,
+    "cols": 201,
+    "blanks": 0,
+    "maxAbs": 0
+  },
+  "result4_speed": {
+    "rows": 224,
+    "cols": 201,
+    "blanks": 0,
+    "maxAbs": 0
+  },
+  "result1_formula_errors": 0,
+  "result2_formula_errors": 0,
+  "result4_formula_errors": 0
+}

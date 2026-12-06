@@ -1,0 +1,13 @@
+{
+  "path_ratio": 2.0,
+  "scan_q_range_m": [
+    -200.0,
+    381.71940899486015
+  ],
+  "unit_speed_amplification": 1.8328780547792016,
+  "peak_head_q_m": 12.617460100378464,
+  "peak_handle_index": 1,
+  "max_head_speed_mps": 1.0911800677546608,
+  "scaled_max_handle_speed_mps": 2.0000000000000004,
+  "coarse_step_m": 0.25
+}

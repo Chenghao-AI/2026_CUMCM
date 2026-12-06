@@ -1,0 +1,535 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=windows]{ctexart}
+\usepackage[left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{fancyhdr,enumitem,listings,url,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\linespread{1.28}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\ctexset{
+ section={name={},number=\arabic{section},format=\centering\heiti\zihao{4},beforeskip=1.1ex,afterskip=.8ex},
+ subsection={name={},number=\thesection.\arabic{subsection},format=\heiti\zihao{-4},beforeskip=.9ex,afterskip=.5ex},
+ subsubsection={name={},number=\thesubsection.\arabic{subsubsection},format=\heiti\zihao{5},beforeskip=.7ex,afterskip=.3ex}}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 全国大学生数学建模竞赛}\fancyhead[R]{\small A题}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\lstset{basicstyle=\ttfamily\scriptsize,numbers=left,numberstyle=\tiny,frame=single,
+ breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+
+\begin{document}
+\begin{center}{\heiti\zihao{2}\bfseries 板凳龙的连续运动、碰撞判定与调头路径优化\par}\end{center}
+\vspace{0.45em}
+\begin{center}{\heiti\zihao{4}\bfseries 摘\quad 要}\end{center}
+
+本文针对由223节板凳连接而成的板凳龙，建立“单位弧长路径—定长铰链链—有限宽刚体碰撞”的统一模型。以龙头前把手的弧长坐标驱动全链，逐点求取相邻把手定弦长约束的最近连续根；对约束微分得到各把手的有符号速度。板凳外形按闭矩形处理，以分离轴定理计算非相邻板凳的净距，并用连续时间事件根避免逐秒采样漏过首次接触。全部内部计算使用双精度，最后才按题面要求保留六位小数。
+
+\noindent{\heiti\bfseries 问题一：}在螺距0.55 m、龙头速度1 m/s下，将阿基米德螺线按弧长参数化并递推224个把手，得到0--300 s每秒的位置和速度，已写入结果表。\textbf{最大定长残差为 $\bm{3.58\times10^{-12}}$ m}；以步长 $10^{-4}$ s 的中心差分复核解析速度，最大相对误差为 $2.63\times10^{-8}$。题面要求所有把手均在螺线上，因此尾部超出初始A点后仍沿同一螺线向外延拓。
+
+\noindent{\heiti\bfseries 问题二：}以闭矩形外边界首次接触为“不能继续盘入”，先粗扫定位首个净距符号变化区间，再用Brent法求事件根。得到\textbf{终止时刻 $\bm{T_*=412.473837682}$ s}，首次接触为索引0与8的两块板凳。事件前后 $10^{-4}$ s 的净距分别为 $2.6322\times10^{-6}$ m和 $-2.6320\times10^{-6}$ m；全板对枚举与独立Shapely多边形判断均确认该事件。
+
+\noindent{\heiti\bfseries 问题三：}对每个候选螺距，先在龙头到达半径4.5 m以前的\emph{整个}盘入区间求最小净距，再对螺距作外层二分。由此得到\textbf{最小螺距 $\bm{p_*=0.450337393}$ m}。在 $p_*\pm0.1$ mm 处，最小净距分别为 $-9.9808\times10^{-5}$ m和 $9.9808\times10^{-5}$ m；只检查到达边界瞬时会产生约0.4202 m的伪可行解，故予以否决。
+
+\noindent{\heiti\bfseries 问题四：}保持题面规定的两圆弧半径比2:1，枚举端点法向分支，将相切几何解析降维，再同时施加圆内、整链无碰撞和全部把手不倒退约束。基准路径长13.621244907 m；优化后两半径为2.889650 m和1.444825 m，两弧长为7.374363 m和4.678945 m，故\textbf{选定路径总长 $\bm{12.053307843}$ m}。完整通过粗扫的最小板间净距为0.273721 m，最小有符号速度比为0.450272。
+
+\noindent{\heiti\bfseries 问题五：}利用速度递推关于龙头速度的齐次线性，在整龙完全通过调头路径的全区间计算单位龙头速度下的全把手最大放大系数。得到 $A_{\max}=1.832878055$，峰值由索引1把手在龙头弧长坐标12.617460 m处产生。因此\textbf{龙头最大恒定速度为 $\bm{1.091180068}$ m/s}；代回全域重算后最大把手速度为2.0000000000000004 m/s。模型同时给出5 mm与10 mm安全间隙的敏感性情景，并明确其不是概率置信区间。
+
+为检验整套模型，我们还设置直线链解析真值、镜像不变性和最大算子玩具反例；碰撞结果由全部非相邻板对与独立多边形引擎交叉复核。问题四三处切向角误差均小于 $10^{-7}$ rad，完整通过域最小板间净距为0.273721 m；三个官方结果工作簿逐格读回后无空白、无公式错误且与六位小数载荷完全一致。上述误差量分别属于数值求根、跨方法一致性和确定性敏感性，不混称为统计置信度。模型将板凳视为平面刚体，所得为题设条件下的运动学极限；实际表演仍应依据板凳变形、孔隙和人员同步误差另加安全裕量。
+
+\noindent\textbf{关键词：}板凳龙；阿基米德螺线；连续碰撞检测；分离轴定理；双圆弧；速度包络
+
+\clearpage
+\section{问题背景与重述}
+\subsection{问题重述}
+板凳龙由一节龙头、221节龙身和一节龙尾首尾铰接，共223块板凳、224个把手中心。龙头板长3.41 m，其余板长2.20 m，板宽均为0.30 m；把手孔中心距板端0.275 m，故相邻把手中心距为
+\begin{equation}d_1=3.41-2(0.275)=2.86\ \mathrm m,\qquad d_i=2.20-2(0.275)=1.65\ \mathrm m\quad(i\ge2).\end{equation}
+题面给出的长度、速度、调头空间和表格要求均以官方赛题为准\cite{cumcm2024a}。板凳具有有限宽度，因此把手中心不重合并不等价于板凳不碰撞；这一区分贯穿问题二至问题四。
+
+设龙头前把手为 $P_0$，依物理顺序至龙尾后把手 $P_{223}$。问题一要求在螺距0.55 m、龙头以1 m/s盘入时，计算 $t=0,1,\ldots,300$ s 的全部把手位置与速度。问题二要求寻找首次不能继续盘入的时刻，并输出该时刻全链状态。问题三把螺距作为决策量，要求龙头在无碰撞前提下到达直径9 m调头区域的边界。
+
+问题四将盘入、盘出螺线的螺距改为1.7 m，两条螺线中心对称，并规定调头路径由相切的两段圆弧组成，前一圆弧半径是后一圆弧的2倍；要求调节圆弧以缩短路径，同时给出 $-100$ 至100 s的状态。问题五则要求在问题四路径上选择恒定龙头速度，使所有把手速度均不超过2 m/s。
+
+\subsection{输出与精度}
+题面结果表采用横向时间列和纵向把手行。模型内部不提前舍入：位置、根和速度均保留双精度，只有写入官方模板时保留六位小数。这样可避免舍入后的构型被再次用于碰撞或速度递推。三个工作簿分别覆盖问题一的301个时刻、问题二的单时刻和问题四的201个时刻，均包含龙尾后把手。
+
+\clearpage
+\section{问题分析与总体路线}
+\subsection{五问之间的递进关系}
+五问并非相互独立。问题一给出路径参数化、定长链递推和速度传播；问题二在同一状态生成器外叠加有限宽碰撞事件；问题三再把螺距放到外层优化；问题四把单一螺线替换为“盘入螺线—双圆弧—盘出螺线”的分段路径，并增加分支连续与无倒退判据；问题五利用速度齐次性计算完整通过区间的极值包络。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm and 12mm,>=Latex,every node/.style={font=\small},box/.style={draw,rounded corners,align=center,minimum width=37mm,minimum height=9mm}]
+\node[box] (input) {题面参数与路径定义};
+\node[box,below=of input] (arc) {单位弧长坐标 $q$\\及切向量 $T(q)$};
+\node[box,below=of arc] (chain) {最近连续根递推\\生成224个把手};
+\node[box,below left=of chain] (speed) {约束微分\\速度递推};
+\node[box,below right=of chain] (sat) {矩形SAT\\全板对净距};
+\node[box,below=18mm of chain] (gate) {事件根 / 螺距二分 /\\双圆弧分支筛选};
+\node[box,below=of gate] (out) {五问结果、验证与表格};
+\draw[->] (input)--(arc);\draw[->] (arc)--(chain);
+\draw[->] (chain)-|(speed);\draw[->] (chain)-|(sat);
+\draw[->] (speed)|-(gate);\draw[->] (sat)|-(gate);\draw[->] (gate)--(out);
+\end{tikzpicture}
+\caption{统一求解流程。各箭头表示真实数据依赖，分支筛选同时读取速度与碰撞证书。}\label{fig:flow}
+\end{figure}
+
+\subsection{关键难点}
+第一，螺线上的相邻把手距离是弦长而不是弧长，必须逐点求非线性根；紧圆弧上的距离函数还可能非单调。第二，“首次不能继续”是连续时间事件，逐秒采样不能给出可靠事件时刻。第三，问题三含有“对全部时刻、全部非相邻板对”的内层最小值，量词顺序不能交换。第四，问题四虽有解析相切条件，但仍存在法向、转向和弦根分支，路径更短不代表运动可实现。第五，问题五的限制作用于每个把手，故应最大化速度放大系数而不是取平均。
+
+\clearpage
+\section{模型假设与符号}
+\subsection{模型假设及可检验后果}
+\begin{enumerate}[leftmargin=2.3em]
+\item 将每块板凳视为平面刚性闭矩形，把手中心为理想铰点。该假设忽略木板挠曲、孔径游隙和人工动作滞后，倾向于给出几何极限而非现场安全限值；后文用附加5 mm、10 mm净距情景量化其影响。
+\item 全部把手中心严格位于指定中心路径上，相邻把手距离保持式（1）。这是题面明确约束；其可检验后果是每个时空点的弦长残差均应接近数值求根容差。
+\item 龙头前把手沿路径作恒定弧长速度运动。问题一、二、四取1 m/s，问题五把该速度作为决策量。定长约束瞬时传速，不考虑质量、摩擦和惯性，因此所得为运动学速度上限。
+\item 非相邻板凳的闭矩形外边界首次接触即视为不能继续盘入；相邻板凳因铰接关系排除。若实际规则允许轻微弹性接触，则终止时刻会稍后，故本文准则偏保守。
+\item 双圆弧只要求位置与切向连续，即 $G^1$ 连续，不额外要求曲率连续。路径必须位于半径4.5 m圆内，且完整通过期间全链无碰撞、所有有符号速度为正。
+\end{enumerate}
+这些假设均可被数值结果直接反驳：若刚性定长假设实现错误，弦长残差会系统偏离零；若路径分支错误，$q_i$ 的物理次序或速度符号会改变；若闭矩形碰撞实现错误，镜像变换或通用多边形库会给出不同事件；若完整通过域不足，速度包络会在扫描尾端仍保持上升。后文把这些可检验后果逐一作为接受条件，而不是在得到结果后再选择性解释。
+
+\subsection{主要符号}
+\begin{table}[H]\centering\caption{主要符号及单位}\label{tab:symbol}
+\begin{tabularx}{0.94\textwidth}{cXc@{\qquad}cXc}\toprule
+符号&含义&单位&符号&含义&单位\\\midrule
+$p,a$&螺距及 $p/(2\pi)$&m&$q$&龙头沿路径向内的弧长坐标&m\\
+$P_i$&第 $i$ 个把手中心&m&$d_i$&相邻把手中心距&m\\
+$T_i$&路径单位切向&1&$u_i,v_i$&有符号速度及速率&m/s\\
+$g_{ij}$&板凳 $i,j$ 分离净距&m&$G(p)$&全盘入区间最小净距&m\\
+$R_1,R_2$&两段调头圆弧半径&m&$\phi_1,\phi_2$&两段圆心角&rad\\
+$A_{\max}$&单位龙头速度最大放大系数&1&$v_{0,\max}$&允许的最大龙头速度&m/s\\\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\section{统一运动学与碰撞模型}
+\subsection{阿基米德螺线的弧长参数化}
+极坐标螺线写成 $r=a\theta$，$a=p/(2\pi)$。其直角坐标及对角参数的导数为
+\begin{equation}\Gamma(\theta)=a\theta(\cos\theta,\sin\theta),\quad
+\Gamma'(\theta)=a(\cos\theta-\theta\sin\theta,\sin\theta+\theta\cos\theta).\end{equation}
+故弧长微分 $\dd s=a\sqrt{1+\theta^2}\dd\theta$，从0积分得
+\begin{equation}S(\theta)=\frac a2\left[\theta\sqrt{1+\theta^2}+\operatorname{arsinh}\theta\right].\end{equation}
+以初始A点 $\theta_A=32\pi$ 为零点，并规定向内为 $q$ 增大方向，则
+\begin{equation}q=S(32\pi)-S(\theta),\qquad \gamma_p(q)=\Gamma\!\left(S^{-1}(S(32\pi)-q)\right).\end{equation}
+由于 $S'(\theta)>0$，反函数唯一。题面规定“各把手中心均位于螺线”，所以当某个尾部把手满足 $q_i<0$ 时，仍按式（4）在A点外侧延拓同一螺线，而不是改接直线。
+
+单位切向由链式法则得
+\begin{equation}T(q)=\gamma_p'(q)=-\frac{\Gamma'(\theta)}{a\sqrt{1+\theta^2}},\qquad \|T(q)\|=1.\end{equation}
+这使时间、路径弧长和速度之间关系直接：当龙头恒速为 $v_0$ 时，$q_0(t)=v_0t$（问题四另取调头中点为时间零点）。
+
+\subsection{定长链的最近连续根}
+已知 $q_{i-1}$ 后，第 $i$ 个把手满足
+\begin{equation}F_i(q_i)=\|\gamma(q_i)-\gamma(q_{i-1})\|^2-d_i^2=0,\qquad q_i<q_{i-1}.\end{equation}
+我们选择沿路径向后遇到的第一个连续根，保证物理次序且不跨越弯道。螺线距离在目标邻域单调，可从弧长差 $d_i$ 附近括区；对双圆弧紧弯区则同时搜索首个局部距离极大值，并在它之前截获窄根，避免简单倍增括区跳到下一分支。
+
+\clearpage
+\subsection{速度递推的推导}
+记 $D_i=P_i-P_{i-1}$，且 $\dot P_i=u_iT_i$。对 $D_i\cdot D_i=d_i^2$ 求时间导数，得到
+\begin{equation}2D_i\cdot(\dot P_i-\dot P_{i-1})=0.\end{equation}
+代入切向速度并整理：
+\begin{equation}u_i=u_{i-1}\frac{D_i\cdot T_{i-1}}{D_i\cdot T_i},\qquad v_i=|u_i|.\label{eq:speed}\end{equation}
+式（8）同时揭示两个重要性质：其一，全部速度关于 $u_0$ 齐次线性，为问题五的速度上限计算提供依据；其二，若分母趋近0则会发生运动学奇异，若 $u_i<0$ 则该把手沿路径倒退。因而问题四不仅检查几何相切，还必须检查完整通过域内 $D_i\cdot T_i$ 不退化且 $u_i>0$。
+
+从量纲看，式（8）右端是速度乘两个长度投影之比，仍为速度；在直线路径上 $T_i=T_{i-1}$，立即退化为 $u_i=u_{i-1}$。该极限被用作合成真值测试，224个把手的速度误差为0，路径坐标误差为 $1.14\times10^{-13}$ m。
+
+\subsection{有限宽矩形与分离轴净距}
+第 $i$ 块板凳连接 $P_i,P_{i+1}$。令单位纵轴 $e_i=(P_{i+1}-P_i)/d_{i+1}$，横轴 $n_i=(-e_{iy},e_{ix})$，板中心 $C_i=(P_i+P_{i+1})/2$。龙头半长1.705 m，其余半长1.10 m，半宽均为0.15 m。对任意候选分离轴 $e\in\{e_i,n_i,e_j,n_j\}$，矩形 $i$ 在该轴上的投影半径为
+\begin{equation}\rho_i(e)=h_i|e_i\cdot e|+0.15|n_i\cdot e|.\end{equation}
+定义一对矩形的有符号分离量
+\begin{equation}g_{ij}=\max_e\left\{|(C_j-C_i)\cdot e|-\rho_i(e)-\rho_j(e)\right\}.\label{eq:sat}\end{equation}
+于是 $g_{ij}>0$ 表示至少存在一个分离轴，$g_{ij}=0$ 表示外边界接触，$g_{ij}<0$ 表示投影在四轴上均重叠。二维有向包围盒可用分离轴高效筛选\cite{gottschalk1996}；本文最终事件仍对全部 $|i-j|\ge2$ 板对复核。
+
+对223块板凳，非相邻无序板对共有 $\binom{223}{2}-222=24531$ 对。实现中另按当前构型的径向和索引邻域生成窄候选集，只有在粗扫时用于减少投影计算。每个中央事件、阈值和调头方案都重新运行无筛选全板对审计，因此候选生成器只影响速度而不改变最终可行性语义。对于 $g$ 接近零的候选，不以顶点到中心的欧氏距离替代式（10），以免遗漏长边交叉或角—边接触。
+
+\clearpage
+\section{问题一：盘入状态计算}
+\subsection{模型与算法}
+取 $p=0.55$ m、$a=p/(2\pi)$，初始龙头位于第16圈A点。对每个整数时刻 $t$ 令 $q_0=t$ m，依式（6）递推 $q_1,\ldots,q_{223}$，再由式（8）递推速度。求根采用有保证括区的一维方法；Brent类方法兼具二分的稳健性和插值的速度\cite{brent1973}。每次求根以相邻时刻解作暖启动，并核验三项不变量：$q_i<q_{i-1}$、弦长残差小于容差、分支随时间连续。
+
+若直接令 $q_i=q_{i-1}-d_i$，实际上把弦长误当弧长，曲率越大偏差越显著。本文只把这一关系用作括区中心，不作为解。速度也不通过逐秒位置差分产生，因为输出采样间隔1 s不足以保证局部导数精度；正式速度由解析约束微分给出，中心差分仅作独立复核。
+
+\begin{table}[H]\centering\caption{问题一代表时刻的龙头前把手状态}\label{tab:q1head}
+\begin{tabular}{rrrr}\toprule
+$t$/s&$x$/m&$y$/m&$v$/(m/s)\\\midrule
+0&8.800000&0.000000&1.000000\\
+60&5.799209&-5.771092&1.000000\\
+120&-4.084887&-6.304479&1.000000\\
+180&-2.963609&6.094780&1.000000\\
+240&2.594494&-5.356743&1.000000\\
+300&4.420274&2.320429&1.000000\\\bottomrule
+\end{tabular}\end{table}
+表\ref{tab:q1head}只展示便于核查的代表行；完整224把手、301时刻结果已写入结果工作簿，且表格全块回读无空白、数值差为0。
+
+\clearpage
+\subsection{全域构型与结果解释}
+\begin{figure}[H]\centering\includegraphics[width=0.94\textwidth]{figures/q1-configurations.png}
+\caption{问题一在0--300 s的代表构型。所有把手始终位于同一阿基米德螺线上，尾部可越过初始A点向外延拓。}\label{fig:q1}
+\end{figure}
+图\ref{fig:q1}显示龙头逐渐进入小半径区域，而尾部仍占据外圈。全链没有出现空间跳支、反向或异常平台。龙头速度恒为1 m/s；由于曲率造成相邻切向投影略有差异，越靠后的把手速度略低，但在300 s时龙尾后把手仍为0.996478 m/s，未出现分母趋零造成的速度爆炸。
+
+在全部 $301\times223$ 条定长约束上，最大绝对残差为 $3.5778\times10^{-12}$ m。选取内点并以 $h=10^{-4}$ s作中心差分，解析速度向量的最大绝对误差为 $2.6189\times10^{-8}$ m/s、最大相对误差为 $2.6254\times10^{-8}$。两条路线共享位置路径，但差分路线不使用式（8），因此能检查速度公式的符号、索引与切向方向。
+
+综上，问题一的全部输出由连续螺线上的定长链递推获得，结果文件中的位置单位为m、速度单位为m/s，并在最终写表时统一保留六位小数。
+
+\clearpage
+\section{问题二：首次碰撞事件}
+\subsection{连续时间事件定义}
+令
+\begin{equation}g(t)=\min_{\substack{0\le i<j\le222\\j-i\ge2}}g_{ij}(t).\end{equation}
+相邻板凳共享铰点，故从候选集合排除；所有其他板对均属于限制范围。首次不能继续盘入时刻定义为
+\begin{equation}T_*=\inf\{t\ge0:g(t)\le0\}.\label{eq:event}\end{equation}
+连续碰撞检测的核心风险是离散步长跨过短暂相交区间\cite{redon2002ccd}。我们先以1 s网格寻找最早符号变化，得到 $[412,413]$ s；随后在该区间逐次重建整条龙，以Brent法求 $g(t)=0$。局部候选板对用于提速，但事件点必须再由24753个非相邻板对全枚举确认。
+
+数值求解得到
+\begin{equation}\boxed{T_*=412.473837682\ \mathrm s},\qquad (i,j)=(0,8).\end{equation}
+索引0对应龙头板，索引8对应从龙头起的第9块板凳。该编号仅用于代码与复核；工作簿仍按题面“龙头、各节龙身、龙尾”的物理名称排列。
+
+\subsection{事件左右侧证书}
+取 $\varepsilon=10^{-4}$ s，有
+\begin{equation}g(T_*-\varepsilon)=2.6321535\times10^{-6}\ \mathrm m,\quad
+g(T_*+\varepsilon)=-2.6319629\times10^{-6}\ \mathrm m.\end{equation}
+因此事件左侧严格分离、右侧已经重叠；这比只报告根值更能说明确实找到一次横穿零点，而非切触噪声或局部极小值。
+
+事件求解的函数值不是预先插值的净距序列，而是在每个试探时刻重新求解224个把手、构造223个矩形并计算净距。这样，Brent迭代面对的是完整模型的 $g(t)$。粗网格只负责寻找最早括区，不参与最终根的插值；若一个网格区间内存在多个局部低谷，程序继续细分并比较最早的符号变化。最终根处局部候选与全板对的净距均为 $2.60\times10^{-14}$ m量级。
+
+\clearpage
+\subsection{首次接触构型与独立复核}
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth]{figures/q2-first-contact.png}
+\caption{问题二首次接触构型与活动板对。局部放大用于显示外边界相切，判定仍基于双精度顶点。}\label{fig:q2}
+\end{figure}
+图\ref{fig:q2}给出首次接触时的全链构型。使用同一组矩形顶点，独立调用通用多边形库判断：$T_*-10^{-4}$ s时不相交，$T_*+10^{-4}$ s时相交，活动板对仍为 $(0,8)$。这一复核与主模型共享几何顶点，但不共享分离轴代码，主要排查投影符号、轴遗漏和边界包含规则。
+
+此外，将邻域候选筛选完全关闭并枚举全部非相邻板对，事件点所得净距与主算法之差仅 $2.60\times10^{-14}$ m，没有发现更早活动板对。构型定长残差最大 $1.88\times10^{-13}$ m，切向单位模误差不超过 $2.22\times10^{-16}$，所有有符号速度均为正，最小值0.972938 m/s。
+
+\clearpage
+\subsection{安全间隙情景与结果表}
+实际表演通常需要正安全余量，但题面未给出木板变形、孔隙与人员误差的统计分布，故不构造置信区间，只计算确定性的附加净距情景：
+\begin{table}[H]\centering\caption{问题二终止时刻对额外净距的敏感性}\label{tab:q2clear}
+\begin{tabular}{ccc}\toprule
+额外净距/mm&最晚盘入时刻/s&相对零净距提前/s\\\midrule
+0&412.473838&0\\
+5&409.097690&3.376148\\
+10&408.735696&3.738142\\\bottomrule
+\end{tabular}\end{table}
+5 mm与10 mm情景都使终止时刻提前，方向符合安全裕量增加的物理直觉。两者差值并非线性，因为活动板对和局部间隙随时间的斜率会变化。
+
+首次接触时代表把手结果如下。
+\begin{table}[H]\centering\caption{问题二代表把手的位置与速度}\label{tab:q2rep}
+\begin{tabular}{crrr}\toprule
+把手索引&$x$/m&$y$/m&$v$/(m/s)\\\midrule
+0&1.209931&1.942784&1.000000\\1&-1.643792&1.753399&0.991551\\
+51&1.281201&4.326588&0.976858\\101&-0.536246&-5.880138&0.974550\\
+151&0.968840&-6.957479&0.973608\\201&-7.893161&-1.230764&0.973096\\
+223&0.956217&8.322736&0.972938\\\bottomrule\end{tabular}\end{table}
+
+\clearpage
+\section{问题三：最小螺距}
+\subsection{嵌套可行性模型}
+对候选螺距 $p$，龙头到达调头边界 $r=4.5$ m时的极角为 $\theta_b=4.5/a$，相应盘入弧长为
+\begin{equation}q_b(p)=S_p(32\pi)-S_p(4.5/a).\end{equation}
+不能只检查 $q=q_b$ 的单个构型，因为更早时刻可能已经发生碰撞。正确的内层目标是
+\begin{equation}G(p)=\min_{0\le q\le q_b(p)}\ \min_{j-i\ge2} g_{ij}(q;p),\label{eq:Gp}\end{equation}
+外层决策为
+\begin{equation}p_*=\inf\{p>0:G(p)\ge0\}.\label{eq:pstar}\end{equation}
+式（15）先对时间与板对取最小，再对 $p$ 寻找可行阈值。交换量词、只取终点或只检查预设板对都会放宽原问题。
+
+算法先在 $p\in[0.44,0.47]$ m上以0.002 m步长计算完整盘入域最小净距，确认 $G(p)$ 单调跨零；再以 $[0.450,0.452]$ m为括区作二分/Brent精化。每次内层先粗扫定位净距低谷，再对时间局部最小化，最后作全板对检查。停止条件同时要求螺距区间和净距证书满足容差。
+
+网格端点及零点附近的代表值为：$G(0.440)=-0.010318$ m，$G(0.448)=-0.002333$ m，$G(0.450)=-0.000337$ m，$G(0.452)=0.001659$ m，$G(0.460)=0.009644$ m，$G(0.470)=0.019624$ m。相邻差分均为正，且零点附近斜率没有突变，支持在该括区使用单根方法。对应的最危险龙头坐标从204.184 m连续移动到238.989 m，也未出现活动极小值突然跳到不相关区段。
+
+\subsection{错误目标的反例}
+若只计算到达边界瞬时的净距，能够得到约0.4202 m的表面可行值；然而把该螺距代回 $0\le q\le q_b$，更早阶段已出现负净距。这个反例说明“终点可行”不能推出“到达终点的全过程可行”。因此本文没有用终点值接近或文献数值接近来覆盖全域形态失败，而是把内层目标改为式（14）后重新计算全部下游结果。
+
+\clearpage
+\subsection{螺距—净距剖面}
+\begin{figure}[H]\centering\includegraphics[width=0.91\textwidth]{figures/q3-pitch-feasibility.png}
+\caption{完整盘入区间最小净距随螺距变化。零线交点给出可行阈值，图中保留阈值两侧而非只展示最终值。}\label{fig:q3}
+\end{figure}
+在0.44--0.47 m区间，$G(p)$由 $-0.010318$ m单调增加到0.019624 m，没有振荡、平台或多重交点。根为
+\begin{equation}\boxed{p_*=0.450337393027\ \mathrm m}.\end{equation}
+临界接触发生在龙头弧长坐标 $q=216.338214$ m，活动板对为 $(0,19)$，并非龙头刚到半径4.5 m边界的瞬间。龙头到达边界对应 $q_b=220.933937$ m，两个时刻相差4.595724 m的行程，进一步证实全域检查的必要性。
+
+\clearpage
+\subsection{阈值证书与敏感性}
+在 $p_*-0.1$ mm处，最小净距为 $-9.98077\times10^{-5}$ m；在 $p_*+0.1$ mm处为 $9.98076\times10^{-5}$ m，符号相反且量级对称。对可行侧 $p_*+0.1$ mm再覆盖完整时间区间及全部非相邻板对，最小净距仍为正，发生在 $q=216.454925$ m、板对 $(0,19)$。
+
+\begin{table}[H]\centering\caption{问题三对额外安全间隙的确定性敏感性}\label{tab:q3clear}
+\begin{tabular}{ccc}\toprule
+要求净距/mm&最小螺距/m&相对零净距增量/mm\\\midrule
+0&0.450337393&0\\5&0.455347086&5.009693\\10&0.460356895&10.019502\\\bottomrule
+\end{tabular}\end{table}
+所需螺距对安全净距近似一比一增加，这是本区间的局部敏感性，不应解释为统计置信区间。题面没有给出木板制造误差和操作扰动分布；若用于实际编排，应先测量这些分布，再把确定性净距改为机会约束或最坏情景约束。
+
+与只看相邻把手角度变化的内部简化准则相比，本文使用完整板宽和全时间域，因而得到的阈值更保守。差异来自模型语义，不将两个值平均，也不调整板宽或事件定义来追求某个预期数值。
+
+\clearpage
+\section{问题四：双圆弧调头路径}
+\subsection{分段路径与相切几何}
+取螺距 $p=1.7$ m，盘入螺线与盘出螺线关于原点中心对称。设入圆点 $A=\Gamma(\theta_{\rm in})$、出圆点 $B=-\Gamma(\theta_{\rm out})$，相应单位切向和法向为 $t_A,n_A,t_B,n_B$。两圆心必须在端点法线上：
+\begin{equation}O_1=A+\sigma_1R_1n_A,\qquad O_2=B+\sigma_2R_2n_B,\quad \sigma_1,\sigma_2\in\{-1,1\}.\end{equation}
+外切要求
+\begin{equation}\|O_2-O_1\|=R_1+R_2,\qquad R_1=2R_2.\label{eq:biarc}\end{equation}
+给定两个端点角度及法向符号后，式（18）化为 $R_2$ 的二次方程。我们枚举实正根与方向分支，构造公切点
+\begin{equation}J=O_1+\frac{R_1}{R_1+R_2}(O_2-O_1),\end{equation}
+再按运动方向计算两段圆心角 $\phi_1,\phi_2$，目标函数为
+\begin{equation}L=R_1\phi_1+R_2\phi_2.\label{eq:length}\end{equation}
+有界曲率最短路理论说明端点位置、切向和曲率界会决定弧段结构\cite{dubins1957,shkel2001dubins}，但题面已指定两段相切圆弧及2:1半径比，因此本文只在这一允许族内优化，不声称获得任意曲线族的全局最短路。
+
+\clearpage
+\subsection{可行域与分支筛选}
+一个代数上满足式（18）的候选，还须同时通过以下检查：入口、圆弧连接点和出口的单侧切向方向一致；两段圆弧全在半径4.5 m圆内；沿分段路径递推224个把手时始终选择最近连续弦根；完整通过期间全部非相邻板凳无碰撞；式（8）的所有 $u_i$ 为正且远离奇异分母。
+
+\begin{table}[H]\centering\caption{问题四候选路径的硬约束}\label{tab:q4cons}
+\begin{tabularx}{0.94\textwidth}{lXl}\toprule
+约束&数值判据&失败含义\\\midrule
+端点与连接相切&三处切向角误差小于容差&路径存在折角\\
+题定半径关系&$|R_1-2R_2|$ 小于容差&改变题意\\
+空间范围&$\max_s\|\gamma(s)\|\le4.5$ m&越出调头空间\\
+弦根连续&各 $q_i$ 取向后最近连续根&跳到非物理分支\\
+前进性&$\min_{q,i}u_i(q)>0$&某把手倒退或奇异\\
+无碰撞&$\min_{q,i,j}g_{ij}(q)\ge0$&整龙不能通过\\\bottomrule
+\end{tabularx}\end{table}
+
+在内部消融中删除“全把手正向运动”约束后，可得到小圆半径约1.431 m、弧长11.791228 m的较短候选；若只看几何长度会优于本文路径，但完整运动评估的最小有符号速度比为 $-1.408962$，在 $q\approx11.805$ m进入倒退/错误根分支。因此该候选被判为运动学不可行。这个失败案例决定了优化必须在可实现分支内进行。
+
+法向符号 $(\sigma_1,\sigma_2)$、圆弧顺逆时针方向和二次方程正根共同构成离散分支。每个分支先检查端点圆心是否位于正确侧，再检查公切点是否同时落在两段有向圆弧上；不能仅凭 $\|O_2-O_1\|=R_1+R_2$ 判定连接有效。分支筛选后，连续变量的边界由端点仍在调头圆内以及 $R_2>0$ 给出，避免无界搜索把圆心推向远处。
+
+\clearpage
+\subsection{优化策略与收敛证据}
+先以两端都取调头圆边界切点构造透明基准；再对入口角、出口角和小圆半径作多起点约束搜索，以解析几何快速淘汰无实根或越界分支。接近可行边界时，粗步长可能在窄区间发生弦根分支切换，因此对小圆半径采用粗/细两层括区二分，并在选定可行侧向上取整至 $10^{-6}$ m，最后重新运行完整通过审计。
+
+基准方案两半径为3.005418 m、1.502709 m，两弧长9.080830 m、4.540415 m，总长13.621245 m。严格方案的小圆临界括区为 $[1.444824493,1.444824524]$ m，选择 $R_2=1.444825$ m；其临界邻域细扫中最小龙头板有符号速度比0.447119，为正。多起点搜索给出同一可行分支，随后才生成问题四全链结果。
+
+算法停止条件不是“优化器成功”一项，而是：参数更新小于容差、目标不再实质下降、切向与圆内约束通过、全通过最小净距非负、最小有符号速度为正。任何一项失败都返回分支枚举而不是保留较短数值。
+
+\begin{table}[H]\centering\caption{问题四基准与选定方案}\label{tab:q4result}
+\begin{tabular}{lrrrrr}\toprule
+方案&$R_1$/m&$R_2$/m&$L_1$/m&$L_2$/m&总长/m\\\midrule
+边界切点基准&3.005418&1.502709&9.080830&4.540415&13.621245\\
+严格可行方案&2.889650&1.444825&7.374363&4.678945&12.053308\\\bottomrule
+\end{tabular}\end{table}
+严格方案缩短1.567937 m，降幅11.51\%，同时保留题定2:1关系。
+
+\clearpage
+\subsection{路径形态与完整通过审计}
+\begin{figure}[H]\centering\includegraphics[width=0.93\textwidth]{figures/q4-turn-paths.png}
+\caption{盘入螺线、双圆弧与中心对称盘出螺线。虚线圆仅约束调头圆弧；圆外螺线段是进入和离开调头区域的正常路径。}\label{fig:q4}
+\end{figure}
+三连接点的切向角误差在 $3.33\times10^{-8}$ 至 $9.06\times10^{-8}$ rad之间，双圆弧最大径向距离为4.5 m。完整通过搜索到龙尾后把手离开第二圆弧，对应龙头坐标 $q_{\rm end}=381.719409$ m。1 m粗扫下最小有符号速度比0.450272、最大速度比1.769383、最小板间净距0.273721 m；在奇异候选附近再以0.0025 m细扫，最小速度比仍为0.447119。
+
+图\ref{fig:q4}中圆外的螺线是进入和离开调头空间的通道，并非圆弧越界。正式结果坚持 $R_1/R_2=2$。放宽到1:1可得到8.382969 m候选，虽通过数值审计，但违反题面明示比例，只作为模型边界说明，不进入结果表和问题五计算。
+
+\clearpage
+\subsection{问题四代表状态}
+以双圆弧连接点附近的约定位置作为 $t=0$，龙头速度取1 m/s，向前后各计算100 s。表\ref{tab:q4rep}展示龙头前把手和龙尾后把手；完整结果覆盖224个把手和201个时刻。
+\begin{table}[H]\centering\caption{问题四代表时刻的首尾把手状态}\label{tab:q4rep}
+\begin{tabular}{crrrcrrr}\toprule
+&\multicolumn{3}{c}{龙头前把手}&\multicolumn{3}{c}{龙尾后把手}\\
+$t$/s&$x$/m&$y$/m&$v$/(m/s)&$x$/m&$y$/m&$v$/(m/s)\\\midrule
+-100&8.487928&0.798086&1.000000&-3.980299&-16.022117&0.998782\\
+-50&6.666489&-1.095655&1.000000&3.174854&15.344801&0.997790\\
+0&-4.191152&-1.026275&1.000000&-4.835770&-13.971650&0.993276\\
+50&-0.217736&6.380515&1.000000&8.376562&11.028825&0.936061\\
+100&-4.560909&6.855233&1.000000&-12.182598&-4.045539&1.111564\\\bottomrule
+\end{tabular}\end{table}
+在 $t=50$ s和100 s，尾部仍处在与龙头不同的路径区段，速度可低于或高于1 m/s。这不是能量增益，而是刚性定长约束下切向投影比例的运动学结果。所有速度仍远低于问题五上限2 m/s。
+
+输出工作簿沿用题面模板，位置页为448行、201列数据，速度页为224行、201列数据。对五个数据块逐格读回，空白数和公式错误数均为0，写入值与六位小数载荷最大绝对差为0。
+
+\clearpage
+\section{问题五：最大允许龙头速度}
+\subsection{速度放大包络}
+由式（8）可知，如果龙头速度从1 m/s整体乘以常数 $c>0$，在同一构型下所有 $u_i$、$v_i$ 同乘 $c$，而把手位置不变。因此只需在单位龙头速度下定义
+\begin{equation}A(q)=\max_{0\le i\le223}v_i(q;1),\qquad
+A_{\max}=\max_{q\in\mathcal Q}A(q),\label{eq:envelope}\end{equation}
+其中 $\mathcal Q$ 必须覆盖整龙从进入到完全离开两段圆弧的全过程。问题四表格的 $[-100,100]$ s只是指定输出窗口，不能替代问题五极值域。本文取 $q\in[-200,381.719409]$ m，先以0.25 m粗扫，再在每个局部峰邻域作有界一维极值细化。
+
+速度约束 $cA(q)\le2$ 对全部 $q$ 成立，当且仅当
+\begin{equation}c\le \frac{2}{A_{\max}}.\end{equation}
+因此最大恒定龙头速度不是各把手允许速度的平均，也不是代表时刻的最大值，而是全时间、全把手的最坏情形倒数缩放。
+
+粗扫共评估2328个龙头位置。对离散序列中高于左右邻点的候选峰，分别在相邻网格区间内直接重建链状态并优化 $-A(q)$；所有局部精化结果再与两个搜索端点比较。记录峰值把手索引可以区分“同一峰被数值重复采样”和“不同把手依次过弧形成的多个物理峰”。扫描终点取自第224个把手越过第二圆弧的几何条件，而非凭图形趋稳主观截断。
+
+\subsection{量词顺序的合成反例}
+若两个局部放大系数为1.2和2.1，正确限制由最大值2.1决定；若错误取平均则得1.65，会允许真实峰值超限。该玩具算例被写入自动测试，防止后续把 $\max_q\max_i$ 误改为平均、分位数或有限代表点。
+
+\clearpage
+\subsection{全域峰值与直接答案}
+\begin{figure}[H]\centering\includegraphics[width=0.94\textwidth]{figures/q5-speed-envelope.png}
+\caption{单位龙头速度下的全把手速度放大包络。主峰后的小峰对应不同把手依次通过曲率变化区。}\label{fig:q5}
+\end{figure}
+全域包络给出
+\begin{equation}A_{\max}=1.832878054779,\quad q_{\rm peak}=12.617460100\ \mathrm m,\quad i_{\rm peak}=1.\end{equation}
+故
+\begin{equation}\boxed{v_{0,\max}=\frac{2}{A_{\max}}=1.091180067755\ \mathrm{m/s}}.\end{equation}
+主峰由紧随龙头的第1号把手产生。后续多个次峰来自其他把手依次经过双圆弧曲率转换区；包络在尾部没有继续上升，说明扫描终点已覆盖最后把手完全通过，而非在上升段截断。
+
+\clearpage
+\subsection{缩放复核与适用范围}
+把 $v_{0,\max}$ 代回式（8），在完整域重新计算全部224个把手，所得最大速度为2.0000000000000004 m/s，线性缩放误差 $4.44\times10^{-16}$ m/s。局部极值细化所得峰值与全局报告值一致，弦长最大残差为 $1.39\times10^{-12}$ m，说明峰值不是构型求根失败造成的伪尖峰。
+
+\begin{table}[H]\centering\caption{问题五极值结果与证书}\label{tab:q5result}
+\begin{tabularx}{0.9\textwidth}{lYl}\toprule
+量&数值&解释\\\midrule
+搜索域&$[-200,381.719409]$ m&覆盖整龙完整通过\\
+$A_{\max}$&1.832878055&单位龙头速度的最坏放大\\
+峰值把手&索引1&紧随龙头的把手\\
+峰值位置&12.617460 m&龙头弧长坐标\\
+$v_{0,\max}$&1.091180068 m/s&满足全把手上限的最大恒速\\
+缩放后最大值&2.0000000000000004 m/s&饱和约束\\\bottomrule
+\end{tabularx}\end{table}
+该结论是问题四选定2:1双圆弧和刚性无滑移运动学模型下的确定性答案。若改变调头路径、允许板凳弹性或加入人员响应延迟，速度包络需重新计算；因此不能把本值直接解释为任意实际队伍的安全操作速度。
+
+\clearpage
+\section{综合检验与合理性分析}
+\subsection{独立误差通道}
+\begin{table}[H]\centering\caption{中央结论的交叉验证矩阵}\label{tab:validation}
+\begin{tabularx}{0.98\textwidth}{cXXl}\toprule
+问题&主路线&不同偏差复核&结论\\\midrule
+Q1&解析约束速度递推&中心差分速度、直线链解析真值&一致\\
+Q2&矩形SAT与事件根&Shapely多边形、全板对枚举、事件左右侧&一致\\
+Q3&全域净距嵌套优化&网格单调剖面、阈值两侧0.1 mm证书&一致\\
+Q4&解析相切降维与分支搜索&全通过粗扫、奇异邻域细扫、失败分支重放&一致\\
+Q5&单位速度包络&直接按上限速度重算、合成量词反例&一致\\\bottomrule
+\end{tabularx}\end{table}
+所谓“独立”是误差通道不同而非数据完全独立：中心差分与主模型共享路径但不共享速度递推；Shapely与SAT共享矩形顶点但不共享相交实现；全板对枚举与候选筛选共享单对SAT但不共享广相过滤。明确共享依赖可以防止把同源重复计算夸大为独立证据。
+
+镜像变换 $x\mapsto-x$ 不应改变任意板对净距。对首次接触构型做该变换后，活动板对仍为 $(0,8)$，最小净距变化为0，说明碰撞代码没有暗含坐标方向偏置。直线链则检验弦根与速度的退化极限，两项误差都达到机器精度量级。
+
+\subsection{工作簿数值完整性}
+问题一位置、问题一速度、问题二状态、问题四位置和问题四速度五个数据块逐格读回，尺寸分别为 $448\times301$、$224\times301$、$224\times3$、$448\times201$ 和 $224\times201$。全部块空白数为0，与待写六位小数载荷最大差为0，公式错误数为0。负零在导出前统一归一化为0，避免同一物理零值出现两种文本表示。
+
+\clearpage
+\subsection{安全裕量与误差来源}
+\begin{table}[H]\centering\caption{安全净距情景对问题二、三的影响}\label{tab:sensitivity}
+\begin{tabular}{crrr}\toprule
+附加净距/mm&Q2终止时刻/s&相对提前/s&Q3最小螺距/m\\\midrule
+0&412.473838&0&0.450337393\\
+5&409.097690&3.376148&0.455347086\\
+10&408.735696&3.738142&0.460356895\\\bottomrule
+\end{tabular}\end{table}
+表\ref{tab:sensitivity}是参数敏感性包络，不是置信区间。求根容差、时间离散和浮点舍入属于数值误差；板宽、孔隙、弹性和操作响应属于模型与现场不确定性。前者可由网格加密、左右侧证书和差分复核控制，后者需要实测样本才能转化为概率陈述。
+
+问题二事件时间对安全净距在0--5 mm段更敏感，表明首次接触附近的 $g(t)$ 斜率并非常数。问题三所需螺距对净距近似线性增加，但这种局部规律只在当前几何和阈值邻域成立。问题四所选路径已有0.273721 m粗扫最小净距，其主要约束反而是紧圆弧上的弦根连续和正向速度，而非矩形碰撞。
+
+若实际使用，建议把木板边缘倒角、孔径游隙、测量误差与人员同步误差合成确定性最坏偏差，或取得重复演练数据后建立概率安全约束。没有这些数据时，本文只报告可复现的几何极限和显式安全情景。
+
+\clearpage
+\subsection{全域形态一致性}
+每个中央输出都检查了整个定义域，而不是只看终点或平均误差。问题一的构型在0--300 s连续收缩，尾部沿外延螺线平滑移动，速度无跳变。问题二的最小净距在最早事件邻域由正跨负，并已排除其他板对更早过零。问题三的 $G(p)$ 在完整螺距区间单调跨零；终点瞬时伪解被全域反例否决。
+
+问题四的路径在三个连接处切向连续，但这只是一阶几何条件。更关键的是全链随路径通过时没有弦根跳支、速度倒退和矩形重叠；较短失败方案说明单一长度指标会掩盖错误机制。问题五的全域包络在主峰后出现物理可解释的次峰，随后回落，扫描直至最后把手离开圆弧，因而没有裁去不利尾部。
+
+\begin{table}[H]\centering\caption{全域结构判定摘要}\label{tab:global}
+\begin{tabularx}{0.96\textwidth}{cXXl}\toprule
+问题&必须保留的全域结构&数值证据&判定\\\midrule
+Q1&连续分支、定长、无速度发散&最大残差 $3.58\times10^{-12}$ m&通过\\
+Q2&最早零点及左右侧异号&$+2.6322/-2.6320\ \mu$m&通过\\
+Q3&全时间域最小且随螺距跨零&阈值两侧0.1 mm净距异号&通过\\
+Q4&相切、圆内、无碰撞、无倒退&最小速度比0.447119&通过\\
+Q5&完整通过域主峰及尾部&缩放后峰值2.0000000000000004&通过\\\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\subsection{基线、消融与失败边界}
+问题一以直线链为解析基线；问题二以全板对替换邻域候选筛选；问题三比较“只看终点”和“全时间域最小”；问题四比较边界切点基准、严格可行优化和较短但倒退的失败分支；问题五比较全域最大和错误平均。每个复杂机制都对应可观测改变，而不是为增加算法数量而叠加。
+
+\begin{table}[H]\centering\caption{关键消融与裁决}\label{tab:ablation}
+\begin{tabularx}{0.98\textwidth}{lXXl}\toprule
+消融项&被删除的机制&观察结果&裁决\\\midrule
+Q2邻域筛选&改为全部非相邻板对&事件净距差 $2.60\times10^{-14}$ m&筛选可保留\\
+Q3时间内层&只检查到达边界构型&得到约0.4202 m但早期已碰撞&否决简化\\
+Q4前进约束&只保留相切和长度&11.791228 m候选出现负速度比&否决候选\\
+Q5最大算子&改为平均放大&玩具例将2.1误写为1.65&否决平均\\\bottomrule
+\end{tabularx}\end{table}
+问题四的1:1半径放宽可得到8.382969 m路径，但它改变题面“前一段圆弧半径是后一段2倍”的硬约束，故不作为正式方案。该结果只说明半径比例对可达最短长度影响显著，也提示若未来规则允许自由比例，可把比例作为新决策变量并重新做完整通过审计。
+
+数值算法仍有边界：紧圆弧弦距函数存在窄根，简单倍增括区可能越过最近根；本文通过局部极大值搜索与连续分支检查修复。若曲率更大、板长更长或路径含尖点，当前根跟踪仍可能需要弧段级区间算术或连续同伦方法。
+
+\clearpage
+\section{模型评价、推广与结论}
+\subsection{模型优点}
+第一，五问共用同一单位弧长路径和定长链状态生成器，减少不同问题间的符号和实现漂移。第二，板凳按有限宽闭矩形而不是线段或把手点处理，碰撞判据直接对应题面“板凳不能相碰”。第三，连续事件根、全时间域螺距目标和完整通过速度包络均保持了题目中的量词次序。第四，主结果分别由差分、通用几何库、全板对、阈值两侧证书和直接缩放等不同偏差路线复核。
+
+\subsection{局限与改进}
+模型是平面刚体运动学模型，没有材料弹性、把手孔隙、人员步态、摩擦和惯性，因而不能替代实际安全试验。问题四仅在题定2:1双圆弧族中寻找严格可行短路径；其“最短”是模型族内、数值精度下的选定解，不是任意曲线的全局最优证明。全通过碰撞审计采用离散粗扫加危险区细化，虽有事件与局部证书，未来可用区间包络或连续碰撞时间界进一步形式化。
+
+若获得实际舞龙视频与标记点轨迹，可估计板凳挠曲、铰链游隙和操作者延迟，建立状态空间或随机安全模型；若规则允许改变调头曲线族，可比较自由半径双圆弧、曲率连续回旋线和有界曲率路径，但每种替代都必须重新检查224个把手的连续分支、碰撞和速度上限。
+
+\subsection{逐问结论}
+\begin{table}[H]\centering\caption{五问最终答案汇总}\label{tab:answers}
+\begin{tabularx}{0.98\textwidth}{cXl}\toprule
+问题&直接答案&关键可靠性证据\\\midrule
+1&0--300 s全部状态见结果表；最大定长残差 $3.58\times10^{-12}$ m&中心差分相对误差 $2.63\times10^{-8}$\\
+2&首次不能盘入时刻 $412.473837682$ s&事件左右净距异号，SAT与Shapely一致\\
+3&最小螺距 $0.450337393$ m&阈值两侧0.1 mm证书，全时间域检查\\
+4&2:1严格可行双圆弧总长 $12.053307843$ m&相切、圆内、净距与正速度同时通过\\
+5&最大恒定龙头速度 $1.091180068$ m/s&完整通过域缩放后最大值为2 m/s\\\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\section{参数、数值精度与复现说明}
+\begin{table}[H]\centering\caption{固定参数、决策量与派生量}\label{tab:param}
+\begin{tabularx}{0.98\textwidth}{lclX}\toprule
+参数&数值&类别&来源或说明\\\midrule
+板宽&0.30 m&固定&官方题面\\
+龙头板长&3.41 m&固定&官方题面\\
+龙身/龙尾板长&2.20 m&固定&官方题面\\
+相邻把手距&2.86 m；1.65 m&派生&板长减两端孔心距\\
+问题1螺距&0.55 m&固定&官方题面\\
+问题4螺距&1.70 m&固定&官方题面\\
+调头半径&4.50 m&固定&直径9 m\\
+问题3螺距&0.450337393 m&决策&全盘入域可行阈值\\
+问题4圆弧半径&2.889650 m；1.444825 m&决策&2:1严格可行方案\\
+问题5龙头速度&1.091180068 m/s&决策&全域速度包络\\\bottomrule
+\end{tabularx}\end{table}
+
+计算入口依次为路径/链状态生成、五问流水线、独立验证和基准失败重放。求根与优化均保留内部双精度；结果工作簿只在最终映射时四舍五入至六位小数。输入题面和附件保持只读，所有派生数组、实验摘要、图件和工作簿位于独立项目目录。完整源程序和支撑文件清单置于附录及匿名支撑包，便于复算。
+
+主流水线一次完整重算耗时约628 s，耗时主要来自问题三的螺距—时间—板对嵌套最小化；独立验证约245 s，主要用于关闭广相筛选后的全板对与通用多边形检查。复算环境需Python、NumPy、SciPy、Shapely和Matplotlib，工作簿导出需Node.js及表格工具依赖。随机种子不是中央结果的必要输入：主求解为确定性括区、枚举和固定初值的多起点搜索，所有摘要JSON同时保存括区、活动对象和可行性指标。
+
+\section{参考文献}
+\begin{thebibliography}{99}
+\bibitem{cumcm2024a} 全国大学生数学建模竞赛组委会. 2024年高教社杯全国大学生数学建模竞赛A题“板凳龙”[EB/OL]. 2024.
+\bibitem{brent1973} Brent R P. Algorithms for Minimization Without Derivatives[M]. Prentice-Hall, 1973.
+\bibitem{gottschalk1996} Gottschalk S, Lin M C, Manocha D. OBBTree: A hierarchical structure for rapid interference detection[C]//SIGGRAPH. 1996. DOI:10.1145/237170.237244.
+\bibitem{redon2002ccd} Redon S, Kheddar A, Coquillart S. Fast continuous collision detection between rigid bodies[J]. Computer Graphics Forum, 2002. DOI:10.1111/1467-8659.t01-1-00587.
+\bibitem{dubins1957} Dubins L E. On curves of minimal length with a constraint on average curvature[J]. American Journal of Mathematics, 1957, 79(3):497--516.
+\bibitem{shkel2001dubins} Shkel A M, Lumelsky V. Classification of the Dubins set[J]. Robotics and Autonomous Systems, 2001, 34(4):179--202.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{附录\Alph{section}}
+\section{支撑材料说明}
+支撑包给出完整、可运行的源程序代码、派生结果和验证记录。核心程序为 \texttt{bench\_dragon.py}、\texttt{run\_pipeline.py} 和 \texttt{validate\_models.py}。辅助程序包括：
+\begin{itemize}[nosep,leftmargin=2em]
+\item \texttt{benchmark\_audit.py}、\texttt{run\_synthetic\_tests.py}、\texttt{prepare\_exports.py}、\texttt{make\_figures.py}；
+\item \texttt{render\_templates.mjs}、\texttt{export\_workbooks.mjs}、\texttt{verify\_workbooks.mjs}。
+\end{itemize}
+可机读清单 \texttt{supporting-materials-manifest.csv} 记录每个文件的作用和SHA-256哈希。
+
+\section{完整源程序}
+以下嵌入三份核心完整源程序；其余辅助程序在支撑包中以原文件完整提供。
+\subsection{统一几何与运动学库 bench\_dragon.py}
+\lstinputlisting[language=Python]{../models/src/bench_dragon.py}
+\subsection{五问主流水线 run\_pipeline.py}
+\lstinputlisting[language=Python]{../models/src/run_pipeline.py}
+\subsection{独立验证程序 validate\_models.py}
+\lstinputlisting[language=Python]{../models/src/validate_models.py}
+\end{document}

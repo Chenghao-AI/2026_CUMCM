@@ -1,0 +1,108 @@
+{
+  "output": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2024\\a题\\deliverables\\supporting-materials.zip",
+  "size_bytes": 6451687,
+  "sha256": "cbbc6e42de9acddffc6ef3e3b679549e2da5139ab827e528b0724982eaa1d397",
+  "manifest_updated": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2024\\a题\\supporting\\supporting-materials-manifest.csv",
+  "files": [
+    {
+      "path": "models/src/bench_dragon.py",
+      "sha256": "497824fe4139d602a5d9ecc24a68eb0ed6bbf7d78955bcec80cdbfddf1c38b6d"
+    },
+    {
+      "path": "models/src/run_pipeline.py",
+      "sha256": "e65b8827af2f396fc625897069b5e11c0e27b9d0778df6d6d54c647960d8a1b3"
+    },
+    {
+      "path": "models/src/validate_models.py",
+      "sha256": "4ba1e2a58f6c55f8fbd266555427d7c6417312d5c77f9978e34a4a286d7e2186"
+    },
+    {
+      "path": "models/src/benchmark_audit.py",
+      "sha256": "bef0b7278e8ccea744d0d69ba814390ca73aa25bf7c2d90ddad7296beccd49eb"
+    },
+    {
+      "path": "models/src/run_synthetic_tests.py",
+      "sha256": "04dad959c818e2738e2766185bffe0fb8408418508982f977d38540a85e9b177"
+    },
+    {
+      "path": "models/src/prepare_exports.py",
+      "sha256": "b33721c06f1a3b9c11c4428017f3668fb8b93a410278286dee931c140659f718"
+    },
+    {
+      "path": "models/src/make_figures.py",
+      "sha256": "22ff18fa3adc306172a00daaa8a5900657a403d5abb88d809c27f4c54dfd7165"
+    },
+    {
+      "path": "models/src/render_templates.mjs",
+      "sha256": "4082e563a013abfc301d1a68f2e7dabc0857ef1fb040d6d01ca234fa8ae600e5"
+    },
+    {
+      "path": "models/src/export_workbooks.mjs",
+      "sha256": "440cb7815a25629914555eb0b0e8ba5ba6e40b77d6323756a557530bdee17188"
+    },
+    {
+      "path": "models/src/verify_workbooks.mjs",
+      "sha256": "207c02d5210b6ec30d20f0868231bf48ca7f731ad77b962e25e1c6e4e4254bd5"
+    },
+    {
+      "path": "data/processed/q1-results.npz",
+      "sha256": "1a4ba14e58b490d6446f0a0d8985bccf42d89bc3ba0b0b578e38d31551746046"
+    },
+    {
+      "path": "data/processed/q2-results.npz",
+      "sha256": "c373b2819912fd574c777c10b6665e3a3f00a1427b70b624381a8feabf988b0f"
+    },
+    {
+      "path": "data/processed/q3-grid.npz",
+      "sha256": "cea44b2a056f5e9b0e8ddcf5cf70ebdd7123f08576b6bfacfb4fcd997e4906e7"
+    },
+    {
+      "path": "data/processed/q4-results.npz",
+      "sha256": "97abdfdc883733413ffbf10fb924c00ec7ba3add9fb75941b43db22e7fefef7a"
+    },
+    {
+      "path": "data/processed/q5-envelope.npz",
+      "sha256": "32d7f6b2d4b1f499fc526070112423e3ebdf29988a8820dfb8e3e5b198cbe808"
+    },
+    {
+      "path": "experiments/q1-summary.json",
+      "sha256": "9b1c9725d9050165832ccfb57e7bebcca199a844f2a9f64cee40d02094065fa6"
+    },
+    {
+      "path": "experiments/q2-summary.json",
+      "sha256": "ef84a4a9b3e9bc6f1ce155f323653e7dde3854779710284845a783c465dbe946"
+    },
+    {
+      "path": "experiments/q3-summary.json",
+      "sha256": "0b8684727c29d8063ca8acebfdce58bc53337566f9468cca175fbecfdbd8ddf9"
+    },
+    {
+      "path": "experiments/q4-summary.json",
+      "sha256": "cdf108e11b6cbcda5c7cc5988b15030b0b3f2f0dfbcc5820f96fdb7782d785e5"
+    },
+    {
+      "path": "experiments/q5-summary.json",
+      "sha256": "cd7a4669fdf238e3c89a58860321088ebdd62afd31fc4687c78b7e3ac37f340f"
+    },
+    {
+      "path": "experiments/validation-metrics.json",
+      "sha256": "43a2929c77385b882c10aaae1fdbd42e0def0ab9de550e29559d344b900ae9bc"
+    },
+    {
+      "path": "experiments/synthetic-tests.json",
+      "sha256": "b89b68b64ade77b789dd1738bfad894daa7bd00ea1e6774fb040ef74e3d482c0"
+    },
+    {
+      "path": "deliverables/results/result1.xlsx",
+      "sha256": "b507f97a7dc7abc4543f6b9d623299145790ddaba0c6cb5827fe1ab4a6655a77"
+    },
+    {
+      "path": "deliverables/results/result2.xlsx",
+      "sha256": "82207e583073f613eee339f9e1b7f371f730958d58e4c07eb8dcb20a45e7c693"
+    },
+    {
+      "path": "deliverables/results/result4.xlsx",
+      "sha256": "708bc08b5b3c55ac2a26f0c2c3bcb4541d5197275f17bb807937af6a76f66e64"
+    }
+  ]
+}

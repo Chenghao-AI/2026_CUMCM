@@ -1,0 +1,10 @@
+benchmark_id,subproblem,source_id_or_internal_route,source_location,reported_value,unit,layer,current_spec,benchmark_spec,comparability,experiment_ids,adjudication,status,notes
+B001,Q2,S003,S003 PDF式后,412.4739,s,event definition,连续全矩形全板对,坐标变换精化,comparable,“EXP-Q2-MAIN;EXP-COLLISION-TRUTH”,“差-6.23e-5s；支持主结果”,adjudicated,不用作调参目标
+B002,Q4,S003,S003 PDF图10,11.7915,m,objective,严格正向全链双圆弧,遗传算法罚函数,partially-comparable,“EXP-Q4-OPT;EXP-Q4-NLP-CHECK”,“重建11.791228m但最小有符号速度比-1.40896；判不可行”,adjudicated,本文选12.053308m
+B003,Q5,S003,S003 PDF摘要,0.967044,m/s,evaluation domain,本文Q4严格路径完整通过域,该文优化路径,not-common-spec,“EXP-Q5-ENVELOPE;EXP-Q5-SCALING”,“上游路径/评价域不同；不平均”,adjudicated,本文1.091180m/s
+B004,Q2,S006,S006 PDF图5,412.6,s,solver,连续SAT根,时间遍历,approximately-comparable,EXP-Q2-MAIN,“数值量级一致；精度不足以作独立根证书”,adjudicated,板号表述存在索引差
+B005,Q3,S006,S006 PDF结果段,0.448,m,objective,全宽矩形全时域,角度波动判据,partially-comparable,“EXP-Q3-GRID;EXP-Q3-BISECT”,“本文高0.002337m；模型/验证语义差异”,adjudicated,不平均
+B006,Q5,S006,S006 PDF结果段,1.248181,m/s,evaluation domain,完整通过域,动态调整且缺统一峰值证书,not-common-spec,EXP-Q5-TRUTH,“路径/恒定速度语义不同”,adjudicated,不以更大判更优
+B007,Q3,S005,S005 PDF图6-7,0.5395,m,model,精确螺线全矩形,螺线局部圆弧/节点近似,not-comparable,EXP-Q3-BISECT,仅作近似失败消融,adjudicated,53.95cm
+B008,Q4,S005,S005 PDF路径优化段,“26.7->23.4”,m,model,双圆弧,三次B样条,not-comparable,EXP-Q4-OPT,不作同规格基准,adjudicated,改变题面可行域
+B009,Q5,S005,S005 PDF图8,0.194967,m/s,evaluation domain,全把手全通过,固定最大节点且样条路径,not-comparable,EXP-Q5-TRUTH,仅作量词/路径失败消融,adjudicated,数值冲突不平均

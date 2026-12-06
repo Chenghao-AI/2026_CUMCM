@@ -1,0 +1,7 @@
+claim_id,subproblem,claim_text,claim_type,model_or_method,experiment_ids,figure_or_table,source_ids,support_level,uncertainty_type,comparison_status,limitations,paper_location,status
+CL-Q1,Q1,在给定盘入速度下得到0至300秒全部224个把手的位置与速度且定长残差低于4e-12米,numeric,弧长参数化螺线与定弦长递推,EXP-Q1-MAIN;EXP-Q1-DIFF,图1;表3,S001;S008,supported,数值求根与差分离散误差,independent-check-consistent,忽略板凳弹性与把手孔间隙,5.4, supported
+CL-Q2,Q2,首次不能继续盘入的时刻为412.473837682秒且首先接触的板对索引为0和8,numeric,连续时间SAT碰撞事件根,EXP-Q2-MAIN;EXP-COLLISION-TRUTH;EXP-COLLISION-ALLPAIRS,图2;表4,S001;S009;S010,supported,事件根容差与几何判定误差,independent-check-consistent,以外边界首次接触作为终止准则,6.4,supported
+CL-Q3,Q3,能够到达直径9米调头边界的最小螺距为0.450337393米,numeric,全盘入区间最小净距与外层二分,EXP-Q3-GRID;EXP-Q3-BISECT;EXP-Q3-ALLPAIRS,图3;表5,S001;S006;S008,supported,阈值求根误差与几何间隙敏感性,benchmark-adjudicated,结论依赖刚体矩形和零安全裕量,7.4,supported
+CL-Q4,Q4,满足题定2比1半径关系及完整通过约束的选定调头路径长12.053307843米,numeric,严格可行双圆弧与分支筛选,EXP-Q4-BASE;EXP-Q4-OPT;EXP-Q4-NLP-CHECK;EXP-Q4-MAIN,图4;表6,S001;S007;S011,supported,可行边界离散审计与求根误差,failed-branch-rejected,不是在任意曲线族上的全局最短路径,8.5,supported
+CL-Q5,Q5,使全部把手在完整通过区间速度不超过2米每秒的最大恒定龙头速度为1.091180068米每秒,numeric,单位输入速度放大包络,EXP-Q5-TRUTH;EXP-Q5-ENVELOPE;EXP-Q5-SCALING,图5;表7,S001;S003,supported,全域网格与局部极值细化误差,independent-scaling-consistent,依赖问题4选定路径和无滑移刚性传速,9.4,supported
+CL-VAL,all,五问中央输出均通过全域趋势与独立误差通道核验,validation,差分几何库全板对敏感性与合成反例,EXP-SYNTH-CHAIN;EXP-Q1-DIFF;EXP-COLLISION-TRUTH;EXP-COLLISION-ALLPAIRS;EXP-Q5-SCALING,表8,S008;S010,supported,交叉方法一致性与敏感性包络,triangulated,缺少实物舞龙测量数据,10.1,supported

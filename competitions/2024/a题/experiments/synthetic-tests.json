@@ -1,0 +1,15 @@
+{
+  "straight_chain_q_error_m": 1.1368683772161603e-13,
+  "straight_chain_speed_error_mps": 0.0,
+  "reflection_gap_error_m": 0.0,
+  "reflection_pair": [
+    0,
+    8
+  ],
+  "reflected_pair": [
+    0,
+    8
+  ],
+  "toy_true_max": 2.1,
+  "toy_wrong_average": 1.65
+}

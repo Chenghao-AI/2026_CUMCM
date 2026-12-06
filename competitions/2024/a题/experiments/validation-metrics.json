@@ -1,0 +1,69 @@
+{
+  "finite_difference": {
+    "h_s": 0.0001,
+    "max_centered_vector_error_mps": 2.6188835884288673e-08,
+    "max_centered_relative_error": 2.6254190060246263e-08
+  },
+  "q2": {
+    "event_q_s": 412.4738376821143,
+    "epsilon_s": 0.0001,
+    "gap_before_m": 2.632153506043622e-06,
+    "gap_at_local_m": 2.5979218776228663e-14,
+    "gap_at_all_pairs_m": 2.5979218776228663e-14,
+    "gap_after_m": -2.63196294783552e-06,
+    "shapely_before_intersects": false,
+    "shapely_after_intersects": true,
+    "shapely_after_pair": [
+      0,
+      8
+    ],
+    "clearance_event_s": {
+      "0.000": 412.4738376821143,
+      "0.005": 409.097690494198,
+      "0.010": 408.7356963405863
+    }
+  },
+  "q3_clearance_sensitivity": {
+    "0.000": {
+      "pitch_m": 0.4503373930383222,
+      "raw_min_gap_m": 1.1109418940336013e-11,
+      "contact_q_m": 216.33821360026317,
+      "pair": [
+        0,
+        19
+      ]
+    },
+    "0.005": {
+      "pitch_m": 0.4553470859740936,
+      "raw_min_gap_m": 0.004999999999916849,
+      "contact_q_m": 222.16544529652253,
+      "pair": [
+        0,
+        19
+      ]
+    },
+    "0.010": {
+      "pitch_m": 0.46035689490687354,
+      "raw_min_gap_m": 0.009999999999948689,
+      "contact_q_m": 227.95359853929605,
+      "pair": [
+        0,
+        19
+      ]
+    }
+  },
+  "q4_q5": {
+    "tangent_errors": {
+      "entry_rad": 5.771194914292421e-08,
+      "arc_join_rad": 3.332000937312528e-08,
+      "exit_rad": 9.064022496787044e-08
+    },
+    "turn_curve_max_radius_m": 4.499999999999999,
+    "max_chord_abs_at_peak_m": 1.3873346915715956e-12,
+    "local_peak_amplification": 1.8328780547792016,
+    "local_peak_q_m": 12.617460100378464,
+    "reported_amplification": 1.8328780547792016,
+    "scaled_max_speed_mps": 2.0000000000000004,
+    "linear_scaling_error_mps": 4.440892098500626e-16
+  }
+}
