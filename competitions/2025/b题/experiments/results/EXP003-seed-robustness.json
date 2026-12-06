@@ -1,0 +1,51 @@
+{
+  "experiment_id": "EXP003",
+  "algorithm": "full_SiC_double_beam_fit",
+  "random_candidates_per_seed": 1400,
+  "runs": [
+    {
+      "seed": 20250902,
+      "thickness_um": 7.4339890197015155,
+      "parameters": {
+        "thickness_um": 7.4339890197015155,
+        "epi_plasma_cm1": 517.2844199414124,
+        "sub_plasma_cm1": 1272.8577692969263,
+        "plasma_damping_cm1": 749.3602246902177
+      },
+      "rmse": 0.001537808293552541,
+      "ric": -138478.03406855382
+    },
+    {
+      "seed": 20250903,
+      "thickness_um": 7.444079630908761,
+      "parameters": {
+        "thickness_um": 7.444079630908761,
+        "epi_plasma_cm1": 700.0,
+        "sub_plasma_cm1": 1447.4569003408753,
+        "plasma_damping_cm1": 489.75884232260887
+      },
+      "rmse": 0.001615548321488745,
+      "ric": -138460.88418472663
+    },
+    {
+      "seed": 20250904,
+      "thickness_um": 7.44120696471172,
+      "parameters": {
+        "thickness_um": 7.44120696471172,
+        "epi_plasma_cm1": 700.0,
+        "sub_plasma_cm1": 1428.7739876244154,
+        "plasma_damping_cm1": 441.18679025769256
+      },
+      "rmse": 0.001619013846207791,
+      "ric": -138473.38394363172
+    }
+  ],
+  "summary": {
+    "mean_um": 7.439758538440667,
+    "sample_sd_um": 0.005198900136659464,
+    "range_um": [
+      7.4339890197015155,
+      7.444079630908761
+    ]
+  }
+}

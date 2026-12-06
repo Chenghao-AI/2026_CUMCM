@@ -1,0 +1,14 @@
+claim_id,subproblem,claim_text,claim_type,model_or_method,experiment_ids,support_level,limitations,paper_location,status,uncertainty_type,comparison_status
+C01,Q1,严格双光束振幅必须包含一次往返透射系数,derivation,M1,EXP002,strong,依赖平面平行界面与相干叠加假设,4.2,supported,not-applicable,physical identity and synthetic limit checked
+C02,Q2,SiC双光束联合厚度为7.434微米,numeric,M1,EXP001;EXP002;EXP003;EXP007,strong,无外部截面真值且光学常数存在系统敏感性,7.2,supported,parameter-sensitivity envelope plus solver variation and cross-method dispersion,B060 discrepancy decomposed; main value retained
+C03,Q2,频域常折射率基线只能用于初始化,method,M0,EXP001;EXP002;EXP007,strong,未作色散修正时结果偏高,7.1,supported,cross-method dispersion,dynamic extrema added after benchmark review
+C04,Q2,SiC折射率锚点正负2%对应7.359至7.509微米,sensitivity,M1,EXP002,strong,是敏感性包络而非概率置信区间,9.2,supported,parameter-sensitivity envelope,consistent with EXP007 optical scenario spread
+C05,Q3,SiC高阶反射在统计上可检测,model-selection,M2-M3,EXP002;EXP005;EXP006,strong,RIC不是标准BIC且残差相关,8.3,supported,heldout-performance variation,multiple evidence channels agree
+C06,Q3,SiC多光束校正后厚度为7.435微米,numeric,M2,EXP001;EXP004;EXP006,strong,模型内校正且仅增加0.001微米,8.3,supported,model-form sensitivity,B060 also finds a small correction though absolute baseline differs
+C07,Q3,SiC多光束对厚度的工程影响可忽略,interpretation,M1-M2,EXP001;EXP004,strong,仅针对给定频段和模型体系,8.3,supported,model-form sensitivity,physical magnitude and fitted correction agree
+C08,Q3,硅片的收敛包络要求动态复折射率且存在强多光束证据,model-selection,M4,EXP008,strong,最低波数段整体留出时自由载流子参数识别较弱,7.2,supported,heldout-performance variation and structural-envelope check,B060 mechanism and independent fitted carrier-density scales agree
+C09,Q3,硅片有效光学厚度为3.409微米,numeric,M4,EXP001;EXP008,strong,频域交叉范围3.386至3.428微米且无外部真值,7.2,supported,solver variation contiguous-block range and phase-frequency cross-check,B060 iterative value differs by about 0.005um
+C10,validation,随机搜索和分块删失支持SiC中心值稳定,robustness,M1,EXP002;EXP003,strong,不能替代外部准确度验证,9.3,supported,solver variation and block-resampling variation,differently biased checks retained
+C11,validation,当前方法不能主张绝对测量准确度,limitation,all,EXP002;EXP006,strong,缺少SEM等独立真值且残差强相关,10.2,not-testable,externally calibrated accuracy unavailable,claim explicitly narrowed
+C12,Q2,动态折射率极值序列与全谱M1在系统敏感性范围内一致,triangulation,M0-M1,EXP002;EXP007,strong,峰位通道仍共享折射率锚点且不是完全独立真值,6.2,supported,cross-method dispersion and parameter-sensitivity envelope,B060 periodic result falls inside expanded scenario range
+C13,Q3,常折射率Airy模型不能解释硅片振幅随波数收敛,model-diagnostic,M4,EXP008,strong,分位振幅同时含仪器线形和噪声影响,7.2,supported,observed-vs-fitted envelope decay,model defect exposed by B060 visual comparison

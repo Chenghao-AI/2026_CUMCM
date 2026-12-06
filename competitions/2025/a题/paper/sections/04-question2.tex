@@ -1,0 +1,154 @@
+\section{问题二：FY1 单弹最优投放策略}
+
+\subsection{决策变量与约束}
+
+问题二的决策向量为
+\begin{equation}
+\bm x=(\theta,v,r,\delta)\in\R^4,
+\label{eq:q2-vector}
+\end{equation}
+其中航向角 $\theta$ 决定水平飞行方向，速度 $v$ 同时影响投放点与起爆点，$r$ 决定弹体从何处离机，$\delta$ 决定起爆位置和高度。优化模型为
+\begin{equation}
+\max_{\bm x}\quad T_1(\bm x)=\mu(I_{111}),
+\label{eq:q2-objective}
+\end{equation}
+满足
+\begin{align}
+0&\le\theta<360^\circ, &70&\le v\le140,\notag\\
+r&\ge0, &\delta&\ge0,\notag\\
+z^0_{\rm FY1}-\tfrac12g\delta^2&\ge0,
+&r+\delta&<t_1^{\rm hit}.
+\label{eq:q2-constraints}
+\end{align}
+目标函数在没有全覆盖窗口的大片区域恒为零，在云球恰好包含圆柱投影时发生非光滑跃迁。若直接从均匀随机点优化严格时长，种群可能长期无法区分“接近可行”和“远离可行”的候选。
+
+\subsection{两阶段差分进化}
+
+本文使用两阶段目标。第一阶段暂以圆柱中心点的视线遮蔽时长 $T_{\rm c}$ 搜索云团靠近有效视锥的区域；第二阶段恢复严格全覆盖目标。对于严格时长仍为零的候选，再用最小几何裕度
+\begin{equation}
+\psi(\bm x)=\min_{t\in[t^d,t^d+20]}\phi_{111}(t)
+\label{eq:q2-surrogate}
+\end{equation}
+排序，使 $\psi$ 更小的候选优先保留。$T_{\rm c}$ 与 $\psi$ 只用于搜索引导，最终比较仍完全依据式\eqref{eq:q2-objective}。
+
+差分进化的变异、交叉和选择写为
+\begin{align}
+\bm v_i^{(g)}&=\bm x_{r_1}^{(g)}+F
+\left(\bm x_{r_2}^{(g)}-\bm x_{r_3}^{(g)}\right),\label{eq:de-mutation}\\
+u_{ij}^{(g)}&=\begin{cases}
+v_{ij}^{(g)},&U(0,1)\le C_R\text{ 或 }j=j_{\rm rand},\\
+x_{ij}^{(g)},&\text{其余},
+\end{cases}\label{eq:de-cross}\\
+\bm x_i^{(g+1)}&=\begin{cases}
+\bm u_i^{(g)},&f(\bm u_i^{(g)})\le f(\bm x_i^{(g)}),\\
+\bm x_i^{(g)},&\text{其余}.
+\end{cases}\label{eq:de-select}
+\end{align}
+实现采用 Sobol 点初始化，变异系数 $F\in[0.5,1.0]$ 随机抖动，交叉率 $C_R=0.75$，主搜索最多 65 代。停止条件为种群目标标准差满足 SciPy 的相对与绝对容差，之后对最佳个体作局部抛光，并以 360×11 点集和 Brent 端点重新计算。图\ref{fig:q2algorithm}概括这一过程。
+
+表\ref{tab:q2-search-settings}把搜索、精修和终算的计算精度分开列出。前两层的职责是筛选参数区域，允许使用较粗时间步和目标点集；最后一层不再改变参数，只负责以统一严格口径确定可发表数值。这样既避免在数百万个低价值候选上使用最高分辨率，又防止把粗筛得分直接写入答案。
+
+\begin{table}[H]
+\centering\small
+\caption{问题二各计算层的设置与作用}
+\label{tab:q2-search-settings}
+\begin{tabularx}{\textwidth}{cXccc}
+\toprule
+计算层 & 目标与任务 & 种群倍率 & 最大代数 & 输出用途\\ \midrule
+盆地搜索 & 中心视线时长与最小裕度定位非零区域 & 6 & 32 & 产生严格搜索初值\\
+严格搜索 & 最大化圆柱全覆盖连续时长 & 8 & 65 & 选择最佳已发现参数\\
+局部复算 & 最终盆地附近的有界扰动 & 6 & 28 & 检查随机种子稳定性\\
+高密终算 & 360×11 点集、$\Delta t=0.01\,\mathrm s$、Brent 根 & --- & --- & 确定区间端点和表格数值\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+若把完整严格目标记为 $f(\bm x)=-T_1(\bm x)$，一次候选评价的主要耗时来自约
+$N_tN_P$ 次向量距离运算，其中 $N_t$ 为粗扫描时刻数、$N_P$ 为目标点数。二阶段结构把多数候选的 $N_P$ 控制在较低水平，仅对前列解执行高密复算，因而总计算量近似由“候选数×粗判据”而不是“候选数×终算判据”决定。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 12mm,
+box/.style={draw,rounded corners,align=center,minimum height=8mm,minimum width=31mm,font=\small},
+decision/.style={draw,diamond,aspect=2.2,align=center,inner sep=1.5pt,font=\small},
+arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (sobol) {Sobol 初始化\\四维可行种群};
+\node[box,right=of sobol] (center) {中心视线目标\\定位可行盆地};
+\node[box,right=of center] (strict) {恢复全覆盖时长\\并加入裕度引导};
+\node[box,below=of strict] (de) {变异—交叉—选择\\记录每代最优值};
+\node[decision,left=of de] (stop) {代数或收敛\\条件满足?};
+\node[box,left=of stop] (polish) {局部抛光与\\连续端点求根};
+\node[box,below=of polish] (repeat) {10 个固定种子\\局部多起点复算};
+\node[box,right=of repeat] (final) {加密判据、约束审计\\输出最佳已发现解};
+\draw[arr](sobol)--(center);\draw[arr](center)--(strict);\draw[arr](strict)--(de);
+\draw[arr](de)--(stop);\draw[arr](stop)--node[above]{是}(polish);\draw[arr](polish)--(repeat);\draw[arr](repeat)--(final);
+\draw[arr](stop.north)--++(0,6mm)-|node[pos=.25,above]{否}(de.north);
+\end{tikzpicture}
+\caption{问题二单弹两阶段差分进化流程}
+\label{fig:q2algorithm}
+\end{figure}
+
+\subsection{局部响应面与参数可辨识性}
+
+为检查最佳点附近的结构，固定 $r$ 和 $\delta$，在航向 $\theta^*\pm1.8^\circ$、速度 $132$--$140\,\mathrm{m/s}$ 上计算严格时长。图\ref{fig:q2profile}表明，目标对航向更敏感，在 $5.5^\circ$ 附近形成窄脊；速度方向则存在较平坦的高值带。因此“最优时长”比“唯一最优参数”更可靠，报告参数时不应夸大超过数值分辨率的差别。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.78\textwidth]{figures/q2-profile.png}
+\caption{固定投放时刻与延时后，航向—速度局部响应面}
+\label{fig:q2profile}
+\end{figure}
+
+\subsection{最优已发现策略与中间量}
+
+最终选择的参数及其派生位置见表\ref{tab:q2-plan}。投放后仅 $0.362189\,\mathrm s$ 即起爆，弹体竖直下降约 $0.6432\,\mathrm m$；起爆时刻 $0.887828\,\mathrm s$ 与遮蔽进入时刻 $0.888465\,\mathrm s$ 相差约 $6.37\times10^{-4}\,\mathrm s$，表明该方案几乎在起爆后立即形成完整遮蔽。
+
+\begin{table}[H]
+\centering\small
+\caption{问题二最佳已发现策略及派生量}
+\label{tab:q2-plan}
+\begin{tabular}{ll}
+\toprule
+量 & 数值\\ \midrule
+航向角 $\theta$ & $5.455920^\circ$\\
+飞行速度 $v$ & $139.894711\,\mathrm{m/s}$\\
+投放时刻 $r$ & $0.525639\,\mathrm s$\\
+引信延时 $\delta$ & $0.362189\,\mathrm s$\\
+投放点 $\bm P^r$ & $(17873.201,6.992,1800.000)\,\mathrm m$\\
+起爆点 $\bm P^d$ & $(17923.640,11.809,1799.357)\,\mathrm m$\\
+起爆时刻 $t^d$ & $0.887828\,\mathrm s$\\
+严格遮蔽区间 & $[0.888465,5.476444]\,\mathrm s$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在区间中点 $t=3.182455\,\mathrm s$，最坏目标点为 $(-0.732,206.962,10)\,\mathrm m$，云心到其视线段的距离仅 $0.6462\,\mathrm m$，几何裕度为 $-9.3538\,\mathrm m$。进入端与离开端的最坏距离均为 $10\,\mathrm m$，分别由圆柱下底面和上底面靠 $y$ 正、负方向的点控制，说明优化方案完整经历了“进入—充分覆盖—离开”的连续过程。
+
+从时间结构看，该方案的有效窗口可分为三个阶段。起爆后约 $6.37\times10^{-4}\,\mathrm s$ 内，云球由视锥外进入全覆盖区域；随后在区间内部形成较大的负裕度，此时小量端点误差不会改变遮蔽状态；接近 $5.476444\,\mathrm s$ 时，云团下沉与导弹视角变化共同使上底面控制点首先越过球面。进入与离开分别受不同目标点控制，说明时长不是由某个固定代表点的距离简单决定，而是圆柱最不利视线在时间上的切换结果。
+
+为核对量纲，最优方案从投放到起爆的水平位移为
+\begin{equation}
+\ell_h=v\delta=50.4411\,\mathrm m,
+\end{equation}
+竖直位移为
+\begin{equation}
+\ell_z=\tfrac12g\delta^2=0.6432\,\mathrm m.
+\end{equation}
+两者与表\ref{tab:q2-plan}的投放点、起爆点坐标差逐项一致；起爆点高度也远高于零，因而最优值并非由起爆高度边界产生。
+
+\subsection{多起点稳定性}
+
+以最终盆地为中心进行 10 个固定随机种子的局部差分进化。十次均收敛到 $4.587978944\,\mathrm s$；按保存精度计算的极差与总体标准差均低于 $10^{-12}\,\mathrm s$。图\ref{fig:q2multistart}表明该可行盆地内的时长具有高度稳定性；这并不构成全局最优证明，但排除了结果由单个随机种子偶然产生的可能。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{figures/q2-multistart.png}
+\caption{问题二十次局部多起点的高分辨率时长}
+\label{fig:q2multistart}
+\end{figure}
+
+因此问题二的答案为
+\begin{equation}
+\boxed{T_1^{(2)}=4.587979\ \mathrm s},
+\end{equation}
+相应策略见表\ref{tab:q2-plan}。该结论是已记录搜索预算下的最佳已发现解，不宣称具有解析的全局最优证书。

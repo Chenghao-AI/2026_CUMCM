@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP005",
+  "model": "partially_coherent_higher_order_series",
+  "coherence_scale": {
+    "0": "double_beam_limit",
+    "1": "fully_coherent_Airy_limit"
+  },
+  "fits": [
+    {
+      "sample": "SiC",
+      "thickness_um": 7.434989019701516,
+      "coherence_retention": 0.89,
+      "n": 10370,
+      "rss": 0.024500495803714537,
+      "rmse": 0.0015370856154960759,
+      "descriptive_bic_from_rss": -134249.25052803158,
+      "robust_loss": 1.5664463166502285e-06,
+      "ric": -138510.97594103616,
+      "ric_difference_vs_double": -32.941872482333565
+    },
+    {
+      "sample": "Si",
+      "thickness_um": 3.4010000000000002,
+      "coherence_retention": 1.0,
+      "n": 10370,
+      "rss": 5.893745779399127,
+      "rmse": 0.023840003857683034,
+      "descriptive_bic_from_rss": -77418.76092445635,
+      "robust_loss": 0.00020315229810069033,
+      "ric": -88087.14806479988,
+      "ric_difference_vs_double": -1319.6732666172466
+    }
+  ]
+}

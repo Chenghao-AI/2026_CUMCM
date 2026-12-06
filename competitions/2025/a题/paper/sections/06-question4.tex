@@ -1,0 +1,100 @@
+\section{问题四：三架无人机各投一弹}
+
+\subsection{模型分解与检验条件}
+
+FY1、FY2、FY3 各投放一枚烟幕弹，决策向量为
+\begin{equation}
+\bm x_4=(\theta_i,v_i,r_i,\delta_i)_{i=1}^{3}\in\R^{12}.
+\end{equation}
+目标是三枚弹对 M1 的协同全覆盖时长
+\begin{equation}
+\max_{\bm x_4}\quad
+T_1^{(4)}=\mu\{t:\Phi_1(t)\le0\}.
+\label{eq:q4-objective}
+\end{equation}
+三架无人机之间没有共享变量，也没有跨机投放间隔约束。若独立最优区间两两不相交，且加密复算未发现区间外的多云空间互补时段，则
+\begin{equation}
+T_1^{(4)}=\sum_{i=1}^{3}\mu(I_{i11}),
+\label{eq:q4-decomposition}
+\end{equation}
+此时联合问题可分解为三个四维单弹问题。若出现时间重叠或单云区间之外的空间互补，式\eqref{eq:q4-decomposition}不成立，必须用协同裕度联合求解。
+
+该分解不仅是计算技巧，还给出一个可检验的最优性关系。令第 $i$ 架无人机在自身可行域 $\mathcal X_i$ 上的单弹最优时长为
+\begin{equation}
+\overline T_i=\max_{\bm x_i\in\mathcal X_i}\mu(I_i(\bm x_i)).
+\end{equation}
+对任意联合方案，由测度的次可加性都有
+\begin{equation}
+\mu(I_1\cup I_2\cup I_3)\le
+\sum_{i=1}^{3}\mu(I_i)\le\sum_{i=1}^{3}\overline T_i.
+\label{eq:q4-upper-separable}
+\end{equation}
+若三个独立最优区间互不相交，其并集恰达到右端的可分上界。因此，在已发现的三个单机盆地范围内，不需要为了减少重叠而牺牲任何个体时长；联合目标与三个子目标的和完全一致。这里的“上界”仍依赖各四维子问题的最佳已发现值，不把随机搜索结果冒充解析全局证书。
+
+求解先对三架无人机分别进行广域 Sobol--DE 搜索，再围绕每个最佳盆地实施多起点局部精修。FY3 的最优点靠近零延时边界，因此延时约束按题意取 $\delta\ge0$；为避免在恰好零处产生格式和执行歧义，最终保留数值等价的 $0.01\,\mathrm s$ 延时方案。所有候选完成高分辨率复算后再检验时间区间关系。
+
+\subsection{三机策略与派生坐标}
+
+表\ref{tab:q4-plans}给出最终策略，表\ref{tab:q4-points}给出投放点、起爆点及窗口。FY1 在任务早期提供最长窗口；FY2 利用中段位置形成第二个窗口；FY3 需要持续飞行约 $23\,\mathrm s$ 后才在更靠近真目标的区域投放，形成第三个晚期窗口。
+
+\begin{table}[H]
+\centering\small
+\caption{问题四三架无人机的飞行与投放参数}
+\label{tab:q4-plans}
+\begin{tabular}{ccccc}
+\toprule
+无人机 & 航向角/$^\circ$ & 速度/(m/s) & 投放时刻/s & 延时/s\\ \midrule
+FY1 & 5.455920 & 139.894711 & 0.525639 & 0.362189\\
+FY2 & 309.062328 & 139.954907 & 8.486026 & 4.098878\\
+FY3 & 73.236219 & 139.998333 & 23.044003 & 0.010000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{问题四投放点、起爆点和有效区间}
+\label{tab:q4-points}
+\begin{tabular}{ccccc}
+\toprule
+无人机 & 投放点 $(x,y,z)$/m & 起爆点 $(x,y,z)$/m & 有效区间/s & 时长/s\\ \midrule
+FY1 & $(17873.201,6.992,1800.000)$ & $(17923.640,11.809,1799.357)$ & $[0.888465,5.476444]$ & 4.587979\\
+FY2 & $(12748.423,477.828,1400.000)$ & $(13109.922,32.405,1317.620)$ & $[12.586086,16.577781]$ & 3.991695\\
+FY3 & $(6930.499,89.018,700.000)$ & $(6930.903,90.359,700.000)$ & $[23.057748,26.224084]$ & 3.166337\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:q4windows}显示三个窗口之间存在明显空档：第一与第二段相隔 $7.109642\,\mathrm s$，第二与第三段相隔 $6.479967\,\mathrm s$。因此三段两两不交，式\eqref{eq:q4-decomposition}成立。
+
+从约束余量看，FY1、FY2、FY3 的速度分别距上界 $0.105289$、$0.045093$、$0.001667\,\mathrm{m/s}$；其中 FY3 接近速度上界且延时接近零，说明其晚期窗口主要依靠快速水平转移而非弹体自由落体。FY2 的起爆高度为 $1317.620\,\mathrm m$，FY3 为 $699.9995\,\mathrm m$，均不存在触地风险。三个起爆时刻约为 $0.887828$、$12.584904$ 和 $23.054003\,\mathrm s$，均显著早于 M1 的 $66.9992\,\mathrm s$ 到达时刻。
+
+表\ref{tab:q4-additive-audit}给出可加性审计。重叠损失定义为个体时长和减去并集时长；三步均为零到当前端点精度，因而最终 $11.746011\,\mathrm s$ 可直接追溯到三个单机贡献。
+
+\begin{table}[H]
+\centering\small
+\caption{问题四逐机并集的可加性审计}
+\label{tab:q4-additive-audit}
+\begin{tabular}{ccccc}
+\toprule
+已加入无人机 & 个体时长和/s & 并集时长/s & 重叠损失/s & 下一窗口前空档/s\\ \midrule
+FY1 & 4.587979 & 4.587979 & 0.000000 & 7.109642\\
+FY1+FY2 & 8.579674 & 8.579674 & 0.000000 & 6.479967\\
+FY1+FY2+FY3 & 11.746011 & 11.746011 & 0.000000 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\textwidth]{figures/q4-uav-windows.png}
+\caption{问题四三架无人机形成的互不重叠有效窗口}
+\label{fig:q4windows}
+\end{figure}
+
+依次加入 FY1、FY2、FY3 时，区间并集时长由 $4.587979\,\mathrm s$ 增至 $8.579674\,\mathrm s$，再增至 $11.746011\,\mathrm s$。每一架无人机的增量恰等于其个体窗口长度，说明不存在重叠损失。最终
+\begin{equation}
+T_1^{(4)}=4.587978943+3.991695154+3.166336704
+=\boxed{11.746010802\ \mathrm s}.
+\end{equation}
+完整策略已写入 \texttt{result2.xlsx}。该结果仍属于多起点随机优化下的最佳已发现方案，但分解后的每个子问题只有四个连续变量，搜索和复核均比直接 12 维联合优化更充分。

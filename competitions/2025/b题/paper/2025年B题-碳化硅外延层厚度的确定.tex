@@ -1,0 +1,706 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=windows]{ctexart}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{fancyhdr,lastpage}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\linespread{1.28}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\ctexset{
+  section={
+    name={},number=\arabic{section},
+    format=\centering\heiti\zihao{4},
+    beforeskip=1.1ex plus .3ex minus .2ex,
+    afterskip=.8ex plus .2ex
+  },
+  subsection={
+    name={},number=\thesection.\arabic{subsection},
+    format=\heiti\zihao{-4},
+    beforeskip=.9ex plus .2ex minus .1ex,
+    afterskip=.5ex
+  },
+  subsubsection={
+    name={},number=\thesubsection.\arabic{subsubsection},
+    format=\heiti\zihao{5},
+    beforeskip=.7ex,
+    afterskip=.3ex
+  }
+}
+
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\graphicspath{{figures-academic/}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 2025年全国大学生数学建模竞赛B题}
+\fancyhead[R]{\small 碳化硅外延层厚度的确定}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\wn}{\widetilde{\nu}}
+\newcommand{\dd}{\mathrm{d}}
+
+\definecolor{codegray}{RGB}{60,60,60}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{codegray},
+  stringstyle=\color{black},
+  numbers=left,
+  numberstyle=\tiny,
+  numbersep=7pt,
+  frame=single,
+  rulecolor=\color{black!35},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  xleftmargin=1.7em,
+  framexleftmargin=1.2em
+}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\zihao{2}\bfseries 碳化硅外延层厚度的确定\par}
+\end{center}
+\vspace{0.8em}
+
+\begin{center}
+  {\heiti\zihao{4}\bfseries 摘\quad 要}
+\end{center}
+
+针对红外反射光谱测定碳化硅外延层厚度的问题，本文建立“频域相位初值—动态复折射率反演—多光束干涉判别—全域形态检验”的双角度联合模型。
+
+\noindent\textbf{针对问题一，}从两束出射光的等相位面出发，推导一次往返光程差 $2d\sqrt{n_1^2-\sin^2\theta_0}$，并由电磁场切向分量连续得到 $s$、$p$ 偏振 Fresnel 系数。界面第一次返回光先后经历进入和离开外延层两次透射，故严格振幅写为 $r_{01}+t_{01}t_{10}r_{12}\exp(2\mathrm{i}\beta)$。在折射率缓变时，相邻同类条纹间距给出 $d=[2q\Delta\widetilde\nu]^{-1}$；色散明显时则直接拟合完整复反射谱。Fourier 主频与 Hilbert 连续相位用于确定厚度初值，合成光谱由 $7.400\unit{\mu m}$ 恢复为 $7.398\unit{\mu m}$，验证了相位、单位换算和程序实现。
+
+\noindent\textbf{针对问题二，}以 Lorentz 振子描述 SiC 晶格响应，以 Drude 项描述自由载流子，建立外延层与衬底的频率相关复介电函数；$10^\circ$、$15^\circ$ 光谱共享厚度和材料参数，每个角度仅设置正尺度、常数偏置和线性慢变项。严格双光束全谱联合反演得到 SiC 外延层厚度 $7.433989\unit{\mu m}$，正式答案为 $\boxed{7.434\unit{\mu m}}$。另以反射极小值的位置构造动态折射率相位坐标，并用 Theil--Sen 级次斜率估计，中心结果为 $7.460922\unit{\mu m}$。频段替换、单角度拟合、八块删失、三个随机种子和介电参数扰动分别检验采样、几何、数值与材料误差；三种主频段的结果稳定在 $7.428$--$7.440\unit{\mu m}$，主答案不由单一频段或初始种子决定。
+
+\noindent\textbf{针对问题三，}由 Airy 几何级数说明多光束可见需同时满足界面反射、弱吸收、相干长度、界面平行度和仪器分辨率条件，并以部分相干系数连接双光束与完全相干两个端点。SiC 的高阶往返因子中位数为 0.00271，Airy 模型使连续留出损失平均降低约 $2.3\%$，校正厚度为 $\boxed{7.435\unit{\mu m}}$，仅比问题二增加 $0.001\unit{\mu m}$。硅片观测条纹则随波数显著衰减并收敛，常折射率 Airy 模型虽能局部跟随相位，却不能产生该整体包络。分别为低掺杂外延层和高掺杂衬底引入 Drude 复折射率，再叠加 Airy 高阶反射后，双角度 RMSE 降至 0.01285，较常折射率模型降低 $89.4\%$；七个分波段误差均改善，五段连续留出平均损失降低 $59.7\%$，最终硅片厚度为 $\boxed{3.409\unit{\mu m}}$。全文以全域趋势、嵌套消融、求解轨迹和留出预测共同判定模型，所有答案均由附件和登记程序独立重算。
+
+为保证结论可复核，本文没有把一次最优拟合作为充分证据。SiC 通过三种拟合频段、两个角度、八块删失、三个随机种子、光学参数扰动、合成恢复和动态极值序列逐层核验；硅片则以“常折射率 Airy—动态双光束—动态 Airy”的嵌套消融识别色散与高阶反射的独立贡献。所有图表和答案均对应已登记的可运行程序及输出文件。最终明确回答为：问题二的 SiC 厚度 $7.434\unit{\mu m}$；问题三多光束校正后的 SiC 厚度 $7.435\unit{\mu m}$；硅片厚度 $3.409\unit{\mu m}$。其中材料常数是 SiC 的主要系统敏感源，硅片最低波数段仍是最困难的外推区域；这些依赖不改变上述题设模型口径下的确定答案。
+
+\noindent\textbf{关键词：}碳化硅外延层；红外反射；厚度反演；Lorentz--Drude 模型；多光束干涉；模型检验
+
+\clearpage
+
+\section{问题背景与重述}
+
+\subsection{问题背景}
+
+外延生长是在单晶衬底上制备与衬底具有确定晶向关系的薄层，是功率半导体器件制造中的关键工艺。外延层厚度直接影响器件的耐压、导通电阻和击穿特性。截面扫描电子显微镜虽能直接观察层厚，却具有破坏性；红外反射法利用外延层上下界面返回光的相位差形成干涉条纹，可实现无损、非接触测量，并已形成相应国家标准\cite{gbt42905}。
+
+红外反射谱中的条纹既受几何厚度影响，又与材料色散、吸收、载流子浓度以及界面多次反射有关。因此，若只采用常折射率和相邻峰间距公式，容易把光学常数的系统误差传递给厚度；若只比较训练残差，又可能把标定项或稳健损失造成的局部改进误判为物理机制。为此，有必要从光程差出发建立层次化反射模型，并以双角度观测和留出预测共同约束厚度。
+
+\subsection{问题重述}
+
+题目给出 SiC 外延片和硅片在 $10^\circ$、$15^\circ$ 入射角下的四组红外反射光谱，要求完成以下工作：
+
+\begin{enumerate}[label=（\arabic*）,leftmargin=3.5em,itemsep=2pt]
+  \item 在只考虑空气/外延层表面反射与外延层/衬底界面第一次返回光的条件下，推导外延层厚度计算模型；
+  \item 根据两组 SiC 数据计算外延层厚度，并讨论结果的可靠性；
+  \item 分析多光束干涉的形成条件，判断硅片与 SiC 数据中多次反射是否需要考虑；若需要，则建立相应模型并修正厚度结果。
+\end{enumerate}
+
+本文所有数值均由附件独立计算获得。文献只用于确定模型形式、参数数量级和验证方式，不直接采用相似工作的厚度结果。
+
+\section{问题分析}
+
+\subsection{问题一的分析}
+
+双光束干涉的核心是两束反射光之间的相位差。由 Snell 定律可将层内折射角消去，使厚度、波数和折射率统一进入相位坐标。相邻条纹公式适合给出初始厚度，但当折射率随波数变化时，必须使用复折射率和完整 Fresnel 振幅表达式进行全谱反演。此外，第一次界面返回光先透射进入薄层、再透射返回空气，其振幅中应保留两次透射系数。
+
+\subsection{问题二的分析}
+
+附件 1、2 对应同一 SiC 样片的两个角度，几何厚度与材料光学参数应共享，而仪器尺度和慢变基线可以随角度变化。本文先用 Fourier 频率和 Hilbert 相位得到常折射率初值，再引入 Lorentz--Drude 介电函数拟合 $1500$--$4000\unit{cm^{-1}}$ 的弱吸收区。为避免幅值拟合成为唯一依据，另从反射极小值的位置序列构造动态折射率相位坐标，形成不同观测特征下的交叉估计。
+
+\subsection{问题三的分析}
+
+多光束是否可观测不仅取决于界面反射率，还取决于吸收、光源相干长度、界面平行度和仪器分辨率。本文依次比较双光束、完全相干 Airy 和部分相干模型，并检验复杂模型能否改善未参与拟合的连续波段。硅片数据的首要特征是条纹包络随波数逐渐衰减并收敛，因此模型必须先再现这一整体趋势，再比较局部残差。若常折射率模型不能产生收敛包络，即使其相位近似正确，也不能作为问题三的有效模型。
+
+综上，本文采用“相位初值—频率相关介电函数—双角度联合反演—多光束嵌套比较—整体趋势与留出检验”的求解路线。其逻辑关系如表\ref{tab:route}所示。
+
+\begin{table}[H]
+  \centering
+  \caption{各问题的模型与检验方法}
+  \label{tab:route}
+  \small
+  \begin{tabularx}{0.96\textwidth}{c L{4.2cm} X}
+    \toprule
+    问题 & 主要模型 & 结果判据 \\
+    \midrule
+    问题一 & Snell 定律、Fresnel 系数、严格双光束相位模型 & 量纲、极限退化与合成光谱恢复 \\
+    问题二 & Fourier/Hilbert 初值、SiC Lorentz--Drude 全谱拟合 & 双角度一致性、频段及参数敏感性、极值序列交叉估计 \\
+    问题三 & Airy 无穷级数、部分相干模型、硅双 Drude 模型 & 包络趋势、信息准则、连续波段留出与物理量级 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{模型假设}
+
+为在可识别参数数量与物理完整性之间取得平衡，作如下假设：
+
+\begin{enumerate}[label=\textbf{假设\arabic*：},leftmargin=5em,itemsep=3pt]
+  \item 外延层在测量光斑范围内厚度均匀，上下界面近似平行；
+  \item 空气折射率取 $n_0=1$，同一样片在两个入射角下共享厚度与材料介电参数；
+  \item $1500$--$4000\unit{cm^{-1}}$ 为 SiC 主拟合弱吸收区，低波数强声子吸收不参与 SiC 主值估计；
+  \item 每个角度的仪器响应可用正比例系数、常数偏置和线性慢变项描述，这些项不能自由改变条纹相位；
+  \item SiC 的声子参数取经核验文献给出的数量级锚点，自由载流子参数在预设物理边界内搜索；
+  \item 多光束退相干由相干保留系数 $\eta\in[0,1]$ 概括，$\eta$ 只用于比较双光束与完全相干两个端点，不解释为直接测得的相干长度。
+\end{enumerate}
+
+上述假设均给出可检验后果。例如，若单厚度假设不成立，条纹对比度将下降且不同波段估计会发生系统漂移；若光学常数锚点不准确，厚度会随 $\varepsilon_\infty$ 扰动明显变化；若多光束项没有实际作用，则 Airy 模型不应持续改善留出波段。本文在第 6 节逐项检验这些后果。
+
+\section{符号说明}
+
+本文主要符号如表\ref{tab:symbols}所示。波数均指真空波数，厚度在相位计算中由微米换算为厘米。
+
+\begin{table}[H]
+  \centering
+  \caption{主要符号说明}
+  \label{tab:symbols}
+  \small
+  \begin{tabularx}{0.92\textwidth}{c X c c X c}
+    \toprule
+    符号 & 含义 & 单位 & 符号 & 含义 & 单位 \\
+    \midrule
+    $\wn$ & 真空波数 & $\mathrm{cm^{-1}}$ & $d$ & 外延层厚度 & $\mu\mathrm{m}$ \\
+    $\theta_0$ & 空气侧入射角 & $^\circ$ & $\theta_1$ & 层内折射角 & $^\circ$ \\
+    $\tilde n=n+\mathrm{i}\kappa$ & 复折射率 & 1 & $\varepsilon$ & 复介电函数 & 1 \\
+    $r_{ij}^{s,p}$ & 界面振幅反射系数 & 1 & $t_{ij}^{s,p}$ & 界面振幅透射系数 & 1 \\
+    $\beta$ & 层内单程相位 & rad & $\eta$ & 高阶相干保留系数 & 1 \\
+    $\nu_p$ & 等离子体波数 & $\mathrm{cm^{-1}}$ & $\gamma$ & 阻尼波数 & $\mathrm{cm^{-1}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{模型建立与求解}
+
+\subsection{问题一：双光束干涉模型}
+
+\subsubsection{相位差与厚度公式}
+
+设空气、外延层和衬底的复折射率分别为 $n_0$、$\tilde n_1$、$\tilde n_2$。暂不计吸收对相位公式的高阶影响，由 Snell 定律有
+\begin{equation}
+  n_0\sin\theta_0=n_1\sin\theta_1 .
+  \label{eq:snell}
+\end{equation}
+定义层内法向有效折射因子
+\begin{equation}
+  q(\wn,\theta_0)=n_1\cos\theta_1
+  =\sqrt{n_1^2(\wn)-\sin^2\theta_0} .
+  \label{eq:q}
+\end{equation}
+空气/外延层表面反射光与外延层/衬底界面第一次返回光之间的传播相位差为
+\begin{equation}
+  \Phi(\wn,\theta_0)=4\pi d\wn q(\wn,\theta_0)+\phi_r(\wn),
+  \label{eq:phase}
+\end{equation}
+其中 $d$ 用厘米表示，$\phi_r$ 为界面反射造成的附加相位。当相邻同类极值之间 $q$ 和 $\phi_r$ 变化缓慢，令相位增量为 $2\pi$，得到
+\begin{equation}
+  d\simeq \frac{1}{2q\Delta\wn}
+  =\frac{f_{\wn}}{2q} .
+  \label{eq:period}
+\end{equation}
+式\eqref{eq:period}表明，条纹频率 $f_{\wn}$ 决定厚度的主要尺度，而折射率色散产生系统修正。由一阶误差传播可得
+\begin{equation}
+  \frac{\delta d}{d}\simeq-\frac{\delta q}{q}
+  -\frac{\delta(\Delta\wn)}{\Delta\wn},
+  \label{eq:errorprop}
+\end{equation}
+故增加光谱点数可以降低周期估计的随机波动，却不能自动消除折射率模型的系统偏差。
+
+\subsubsection{严格双光束反射率}
+
+对 $s$、$p$ 两种偏振分别计算 Fresnel 系数。以 $s$ 偏振为例，界面 $i\to j$ 的振幅反射系数为
+\begin{equation}
+  r_{ij}^{s}=\frac{\tilde n_i\cos\theta_i-\tilde n_j\cos\theta_j}
+  {\tilde n_i\cos\theta_i+\tilde n_j\cos\theta_j},
+\end{equation}
+$p$ 偏振只需交换折射率在分子中的位置。层内单程相位为
+\begin{equation}
+  \beta=2\pi\wn d\,\tilde n_1\cos\theta_1.
+\end{equation}
+第一次界面返回光先后经历 $t_{01}$ 和 $t_{10}$ 两次透射，故严格双光束振幅应写为
+\begin{equation}
+  r_{(2)}^{s,p}=r_{01}^{s,p}
+  +t_{01}^{s,p}t_{10}^{s,p}r_{12}^{s,p}\exp(2\mathrm{i}\beta),
+  \label{eq:double}
+\end{equation}
+非偏振反射率为
+\begin{equation}
+  R_{(2)}=\frac{|r_{(2)}^s|^2+|r_{(2)}^p|^2}{2}.
+\end{equation}
+若省略两次透射系数，虽然相位周期近似不变，反射振幅与参数补偿关系却会错误，进而影响全谱联合反演。因此式\eqref{eq:double}作为问题一和问题二的基本物理模型。
+
+\input{sections/physical-derivation.tex}
+
+\subsection{数据处理与相位初值}
+
+四个附件各包含 7469 个观测，波数范围为 $399.6747$--$4000.122\unit{cm^{-1}}$，中位步长约 $0.482\unit{cm^{-1}}$；无空值、公式或 Excel 错误。附件 2 在低波数段有 262 个反射率超过 $100\%$ 的点。本文不修改原始附件，只在规范化长表中登记质量标记。四条原始光谱如图\ref{fig:raw}所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig1-raw-spectra.png}
+  \caption{四组原始红外反射光谱}
+  \label{fig:raw}
+\end{figure}
+
+\input{sections/data-details.tex}
+
+SiC 主拟合采用 $1500$--$4000\unit{cm^{-1}}$，以避开最强声子吸收区及附件 2 的低波数标定异常。用于 Fourier 与 Hilbert 分析的光谱先减去慢变趋势，再乘 Hanning 窗；零填充只用于改善频率读取，不增加观测信息。常折射率相位初值列于表\ref{tab:phase}。
+
+\begin{table}[H]
+  \centering
+  \caption{频域相位方法得到的厚度初值}
+  \label{tab:phase}
+  \small
+  \begin{tabular}{ccccc}
+    \toprule
+    样片与角度 & FFT 周期/$\mathrm{cm^{-1}}$ & FFT 厚度/$\mu$m & Hilbert 厚度/$\mu$m & 作用 \\
+    \midrule
+    SiC，$10^\circ$ & 252.707 & 7.743 & 7.862 & 初值 \\
+    SiC，$15^\circ$ & 254.745 & 7.703 & 7.804 & 初值 \\
+    Si，$10^\circ$  & 426.870 & 3.428 & 3.404 & 初值 \\
+    Si，$15^\circ$  & 429.773 & 3.411 & 3.386 & 初值 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{问题二：SiC 外延层厚度反演}
+
+\subsubsection{Lorentz--Drude 复介电函数}
+
+SiC 在红外区同时受到晶格振动和自由载流子的影响，采用 Lorentz--Drude 模型\cite{macmillan1998,oishi2006,yoshida2012}
+\begin{equation}
+  \varepsilon(\wn)=\varepsilon_\infty
+  \frac{\nu_L^2-\wn^2-\mathrm{i}\Gamma_L\wn}
+       {\nu_T^2-\wn^2-\mathrm{i}\Gamma_T\wn}
+  -\frac{\nu_p^2}{\wn^2+\mathrm{i}\gamma_p\wn},
+  \label{eq:ld}
+\end{equation}
+并取满足被动介质支路的复折射率 $\tilde n=\sqrt{\varepsilon}$。声子频率和阻尼采用已核验文献的数量级，厚度、外延层与衬底的等离子体波数及阻尼在物理边界内联合搜索。两个角度共享这些物理参数，每个角度只设置正尺度、常数偏置和线性慢变项
+\begin{equation}
+  \widehat R_j(\wn)=a_jR_j(\wn;\bm\theta)+b_j+c_jx(\wn),
+  \qquad a_j>0,
+  \label{eq:calibration}
+\end{equation}
+其中 $j\in\{10^\circ,15^\circ\}$，$x$ 为归一化波数。式\eqref{eq:calibration}不能自由改变条纹相位，从而保留厚度的可辨识性。
+
+\subsubsection{联合求解算法}
+
+为降低非线性目标的多峰影响，先以表\ref{tab:phase}的结果限定厚度范围，再进行固定种子的有界全局搜索与投影坐标细化。SiC 使用 Huber 型稳健损失
+\begin{equation}
+  L_{\mathrm{rob}}(\bm\theta)=\frac{1}{N}
+  \sum_{j,i}\rho_\delta\!\left(
+  R^{\mathrm{obs}}_{ji}-\widehat R_j(\wn_i;\bm\theta)\right),
+\end{equation}
+以减少少量标定异常点对幅值参数的影响。算法步骤如下：
+
+\begin{enumerate}[label=\textbf{步骤\arabic*：},leftmargin=5em,itemsep=2pt]
+  \item 审查网格、单位、缺失值和异常范围，形成只读规范化长表；
+  \item 对去趋势谱进行 Fourier 与 Hilbert 分析，获得厚度初值；
+  \item 在文献约束的光学参数边界内进行双角度共享厚度搜索；
+  \item 对候选最优点作厚度剖面和坐标细化，每次更新均投影回参数边界；
+  \item 以单角度、替代频段、参数扰动、分块删失和随机种子检验结果稳定性。
+\end{enumerate}
+
+\input{sections/algorithm-details.tex}
+
+\subsubsection{SiC 厚度结果}
+
+严格双光束模型得到
+\begin{equation}
+  \widehat d_{\mathrm{SiC},(2)}=7.433989\unit{\mu m}.
+\end{equation}
+常折射率相位初值为 $7.703$--$7.862\unit{\mu m}$，与色散全谱结果相差约 $0.27$--$0.43\unit{\mu m}$，说明常折射率方法适合确定搜索区间，却不宜直接作为最终测量值。双角度主模型拟合见图\ref{fig:fits}上两幅图；两条曲线的周期和慢变振幅均被同时再现。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig2-main-fits.png}
+  \caption{SiC 双光束模型与硅片双 Drude--Airy 模型的双角度拟合}
+  \label{fig:fits}
+\end{figure}
+
+两个角度单独拟合所得厚度分别为 $7.461\unit{\mu m}$ 和 $7.401\unit{\mu m}$，相差 $0.060\unit{\mu m}$；联合估计位于两者之间。三种主频段下结果为 $7.428$--$7.440\unit{\mu m}$，八块删失结果为 $7.428$--$7.437\unit{\mu m}$。综合拟合值和敏感性，问题二按三位小数报告
+\begin{equation}
+  \boxed{d_{\mathrm{SiC}}=7.434\unit{\mu m}}.
+\end{equation}
+
+\subsubsection{动态折射率极值序列的交叉估计}
+
+为检验全谱幅值拟合是否给出一致的相位尺度，在 $1500$--$4000\unit{cm^{-1}}$ 内提取反射极小值 $\wn_i$，构造
+\begin{equation}
+  x_i=\wn_iq(\wn_i,\theta_0).
+\end{equation}
+相邻极值的相位级次相差 1，故利用 Theil--Sen 斜率可估计
+\begin{equation}
+  d_{\mathrm{ext}}=\frac{10^4}{2\displaystyle
+  \operatorname*{median}_{i<j}\frac{x_j-x_i}{j-i}}\quad(\mu\mathrm{m}).
+  \label{eq:extrema}
+\end{equation}
+该方法使用峰位而非反射率幅值，对尺度、偏置与慢变基线的误差来源不同。三个平滑窗口与两个角度的中心中位数为 $7.460922\unit{\mu m}$，范围为 $7.400218$--$7.495578\unit{\mu m}$，见图\ref{fig:extrema}。它比全谱主值高 $0.026933\unit{\mu m}$，但两者在光学参数敏感性范围内一致。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig4-extrema-check.png}
+  \caption{动态折射率极值序列对 SiC 厚度的交叉估计}
+  \label{fig:extrema}
+\end{figure}
+
+\subsection{问题三：多光束条件及厚度修正}
+
+\subsubsection{多光束干涉的形成条件}
+
+薄层内第二次及更高次返回光的振幅按几何级数衰减。多光束条纹能够在测量谱中被识别，需同时满足：界面反射系数乘积不可忽略；一次往返吸收不至于使高阶光束耗尽；光源相干长度大于主要往返光程差；上下界面在光斑内近似平行；仪器波数分辨率足以解析自由光谱范围。若任一条件不满足，物理上存在的高阶反射也可能因吸收或相位平均而不可观测。
+
+完全相干时，薄膜总反射振幅为 Airy 形式
+\begin{equation}
+  r_{(\infty)}^{s,p}=
+  \frac{r_{01}^{s,p}+r_{12}^{s,p}\exp(2\mathrm{i}\beta)}
+       {1+r_{01}^{s,p}r_{12}^{s,p}\exp(2\mathrm{i}\beta)}.
+  \label{eq:airy}
+\end{equation}
+为连接双光束与完全相干两个端点，引入相干保留系数
+\begin{equation}
+  r_{(\eta)}^{s,p}=r_{01}^{s,p}+
+  \frac{t_{01}^{s,p}t_{10}^{s,p}r_{12}^{s,p}\exp(2\mathrm{i}\beta)}
+       {1+\eta r_{01}^{s,p}r_{12}^{s,p}\exp(2\mathrm{i}\beta)},
+  \quad 0\leq\eta\leq1.
+  \label{eq:partial}
+\end{equation}
+其中 $\eta=0$ 退化为式\eqref{eq:double}，$\eta=1$ 对应完全相干 Airy 模型。为比较模型复杂度，SiC 使用稳健信息准则
+\begin{equation}
+  \mathrm{RIC}=N\ln L_{\mathrm{rob}}+k\ln N,
+\end{equation}
+其中 $k$ 为自由参数数目。由于 $L_{\mathrm{rob}}$ 不是高斯最大似然，该指标仅称为 BIC 型稳健信息准则，不解释为标准 BIC。
+
+\input{sections/multibeam-details.tex}
+
+\subsubsection{硅片的色散与收敛包络}
+
+附件 3、4 的条纹振幅随波数显著衰减：$10^\circ$ 数据的分位振幅跨度由 $450$--$1000\unit{cm^{-1}}$ 内的 $0.677$ 降至 $3500$--$4000\unit{cm^{-1}}$ 内的 $0.007$，$15^\circ$ 数据由 $0.750$ 降至 $0.009$。常折射率 Airy 模型预测末段仍有约 $0.09$--$0.11$ 的振幅，不能产生观测中的收敛结构。因此，首先分别对低掺杂外延层和高掺杂衬底建立 Drude 介电函数
+\begin{equation}
+  \varepsilon_j(\wn)=\varepsilon_\infty-
+  \frac{\nu_{p,j}^2}{\wn^2+\mathrm{i}\gamma_j\wn},
+  \qquad \tilde n_j(\wn)=\sqrt{\varepsilon_j(\wn)},
+  \label{eq:si-drude}
+\end{equation}
+再代入式\eqref{eq:double}和式\eqref{eq:airy}，以区分“动态色散”和“高阶反射”的贡献。
+
+硅片在全波段采用平方预测误差确定厚度和物理参数，稳健迭代只用于估计小幅仪器标定项。这样可避免把低波数的大振幅真结构误判为异常值。三个嵌套模型的结果见表\ref{tab:si-models}。
+
+\begin{table}[H]
+  \centering
+  \caption{硅片模型的分层比较}
+  \label{tab:si-models}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    模型 & 厚度/$\mu$m & RMSE & 比较信息准则 & 结构判断 \\
+    \midrule
+    常折射率 Airy & 3.258 & 0.1209 & $-62157$ & 不能再现收敛包络 \\
+    双 Drude 双光束 & 3.360 & 0.0441 & $-91791$ & 色散正确，仍遗漏高阶项 \\
+    双 Drude--Airy & 3.409 & 0.01285 & $-128146$ & 包络与相位同时吻合 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+图\ref{fig:si-convergence}直接比较观测包络、常折射率基线和双 Drude--Airy 拟合。后者在低波数保持大振幅，随后随波数逐步衰减至稳定基线，再现了问题三所考察的整体收敛趋势；常折射率模型只在部分周期附近重合，整体形态不成立。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig3-si-convergence.png}
+  \caption{硅片条纹收敛包络的模型比较}
+  \label{fig:si-convergence}
+\end{figure}
+
+双 Drude--Airy 模型的厚度为 $3.4093929\unit{\mu m}$，双角度相关系数分别为 $0.99545$ 和 $0.99509$，RMSE 相对常折射率模型降低 $89.4\%$。其比较信息准则相对动态双光束降低 36354，表明高阶相干项不能由色散单独替代。三组全局搜索所得厚度为 $3.375$--$3.415\unit{\mu m}$，五段留出训练厚度为 $3.380$--$3.422\unit{\mu m}$，故问题三对硅片报告
+\begin{equation}
+  \boxed{d_{\mathrm{Si}}=3.409\unit{\mu m}}.
+\end{equation}
+
+拟合等离子体波数分别为 $352.6$ 和 $3669.4\unit{cm^{-1}}$。若仅为数量级解释，按电导有效质量 $0.26m_e$ 换算，外延层和衬底的等效载流子浓度约为 $3.60\times10^{17}$ 和 $3.90\times10^{19}\unit{cm^{-3}}$。该换算依赖有效质量且没有 Hall 测量标定，不作为独立材料检测结果。
+
+\subsubsection{SiC 的多光束修正}
+
+将问题二的双光束最优解作为 Airy 模型的初值，得到 SiC 完全相干模型厚度
+\begin{equation}
+  \widehat d_{\mathrm{SiC},(\infty)}=7.434989\unit{\mu m}.
+\end{equation}
+高阶往返因子中位数为 $0.00271$，95\% 分位数为 $0.00725$；固定同一组参数比较时，Airy 与双光束反射率之差的中位数仅 $6.67\times10^{-6}$。部分相干模型得到 $\eta=0.89$，相对双光束的 RIC 降低 32.94；完全相干模型降低 42.54，连续波段留出损失平均降低约 $2.3\%$。这些结果说明高阶项在统计上可以检出，但对厚度的工程影响很小。
+
+\begin{table}[H]
+  \centering
+  \caption{SiC 双光束与多光束结果对照}
+  \label{tab:sic-results}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    模型 & 厚度/$\mu$m & 相对双光束变化 & 结论 \\
+    \midrule
+    Fourier/Hilbert 常折射率基线 & 7.703--7.862 & --- & 只用于初始化 \\
+    严格双光束模型 & 7.433989 & 基准 & 问题二结果 \\
+    完全相干 Airy 模型 & 7.434989 & $+0.013\%$ & 问题三修正 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+因此，多光束修正后的 SiC 厚度按三位小数报告为
+\begin{equation}
+  \boxed{d_{\mathrm{SiC,corr}}=7.435\unit{\mu m}}.
+\end{equation}
+该变化远小于折射率参数引起的系统敏感性，不应因优化器输出位数较多而夸大其测量意义。
+
+\input{sections/result-details.tex}
+
+\section{模型检验及合理性分析}
+
+\subsection{数值实现与极限退化检验}
+
+以已知厚度 $7.400\unit{\mu m}$ 生成合成反射谱，再执行相同反演流程，恢复值为 $7.398\unit{\mu m}$，误差 $0.002\unit{\mu m}$，说明相位、单位换算与优化实现一致。当外延层和衬底折射率设为相同时，界面反射消失，双光束与 Airy 模型的最大差为 0，满足物理退化关系。局部细化对所有参数执行边界投影，避免数值更新越过预先规定的物理范围。
+
+\subsection{频段、角度与光学参数敏感性}
+
+SiC 厚度对关键设定的敏感性如表\ref{tab:sensitivity}和图\ref{fig:sensitivity}所示。三种拟合频段和八块删失的变化均在 $0.02\unit{\mu m}$ 内，三个随机种子的样本标准差为 $0.0052\unit{\mu m}$；相比之下，高频介电常数 $\varepsilon_\infty$ 扰动 $\pm2\%$ 时厚度变化为 $7.359$--$7.509\unit{\mu m}$，是当前最主要的系统敏感源。
+
+\begin{table}[H]
+  \centering
+  \caption{SiC 厚度的稳健性与敏感性结果}
+  \label{tab:sensitivity}
+  \small
+  \begin{tabularx}{0.92\textwidth}{L{3.2cm} L{4.0cm} X}
+    \toprule
+    检验项目 & 厚度结果 & 解释 \\
+    \midrule
+    三种拟合频段 & 7.428--7.440 $\mu$m & 主值不由单一频段决定 \\
+    两个角度单独拟合 & 7.401--7.461 $\mu$m & 存在 $0.060\unit{\mu m}$ 的角度差 \\
+    $\varepsilon_\infty\pm2\%$ & 7.359--7.509 $\mu$m & 主要系统敏感源 \\
+    八块删失 & 7.428--7.437 $\mu$m & Jackknife 标准误 $0.0079\unit{\mu m}$ \\
+    三个随机种子 & 7.434--7.444 $\mu$m & 样本标准差 $0.0052\unit{\mu m}$ \\
+    合成谱恢复 & $7.400\to7.398$ $\mu$m & 实现误差 $0.002\unit{\mu m}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig5-sensitivity.png}
+  \caption{SiC 厚度对频段、角度及光学参数的敏感性}
+  \label{fig:sensitivity}
+\end{figure}
+
+拟合残差的一阶自相关约为 0.995，逐点误差并不独立。因此，若直接把约一万个光谱点视为独立样本计算标准误，会产生虚假精度。本文用分块删失、连续波段留出、随机种子和参数扰动描述稳定性；$7.359$--$7.509\unit{\mu m}$ 是在明确介电参数扰动条件下重新计算得到的敏感性范围，主答案仍为 $7.434\unit{\mu m}$。
+
+\subsection{连续波段留出检验}
+
+训练拟合的改善可能来自参数增多。为检验物理模型的外推能力，将光谱划分为五个连续波段，每次完全留出一段。SiC 每折固定主实验确定的光学参数，只重新估计厚度和角度标定项；硅片每折从其余四段重新搜索双 Drude--Airy 物理参数。表\ref{tab:holdout}给出留出结果。
+
+\begin{table}[H]
+  \centering
+  \caption{连续波段留出预测结果}
+  \label{tab:holdout}
+  \scriptsize
+  \begin{tabular}{ccccc}
+    \toprule
+    留出波段/$\mathrm{cm^{-1}}$ & SiC 双光束 & SiC Airy & Si 常 $n$ Airy & Si 双 Drude--Airy \\
+    \midrule
+    450--1160   & --- & --- & $8.23\times10^{-2}$ & $4.26\times10^{-2}$ \\
+    1160--1870  & --- & --- & $1.67\times10^{-2}$ & $3.53\times10^{-4}$ \\
+    1870--2580  & --- & --- & $2.78\times10^{-3}$ & $2.06\times10^{-4}$ \\
+    2580--3290  & --- & --- & $1.73\times10^{-3}$ & $1.29\times10^{-4}$ \\
+    3290--4000  & --- & --- & $4.27\times10^{-3}$ & $1.34\times10^{-4}$ \\
+    \midrule
+    1500--2000  & $3.89\times10^{-6}$ & $3.82\times10^{-6}$ & --- & --- \\
+    2000--2500  & $2.59\times10^{-6}$ & $2.58\times10^{-6}$ & --- & --- \\
+    2500--3000  & $1.46\times10^{-6}$ & $1.32\times10^{-6}$ & --- & --- \\
+    3000--3500  & $6.38\times10^{-7}$ & $6.26\times10^{-7}$ & --- & --- \\
+    3500--4000  & $7.14\times10^{-7}$ & $7.31\times10^{-7}$ & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+硅片五段留出中，双 Drude--Airy 均优于常折射率基线，平均平方损失降低 $59.7\%$，支持其对收敛包络的结构性解释。不过，最低波数段的留出损失仍为 $0.0426$，明显高于其余四段，说明自由载流子参数主要由低波数信息识别。SiC Airy 的平均稳健损失只比双光束低约 $2.3\%$，与厚度修正很小的物理量级一致。
+
+\subsection{误差来源与结果精度}
+
+数值优化、采样选择、入射几何、材料光学常数和外部真值缺失对结果的作用不同，不能合并为一个过窄的误差条。数值层面的随机种子波动约 $0.005\unit{\mu m}$；频段和删失造成约 $0.01$--$0.02\unit{\mu m}$ 的变化；两个角度单独估计相差 $0.060\unit{\mu m}$；材料参数扰动形成约 $0.150\unit{\mu m}$ 宽的包络。可见，材料与几何的系统误差大于优化器重复性。
+
+附件没有提供截面 SEM、椭偏、标准厚度片或 Hall 测量，故无法直接检验绝对准确度。本文据此只把 $7.434\unit{\mu m}$ 和 $7.435\unit{\mu m}$ 作为相应模型口径下的估计，并将数值保留到三位小数；不把六位优化结果等同于微米量级下的六位测量精度。
+
+\subsection{整体趋势一致性检验}
+
+除标量损失外，本文把全局形态作为模型成立的必要条件。对于周期信号，应检查相位是否连续、条纹间距是否随色散合理变化；对于衰减信号，应检查包络是否随波数收敛；对于饱和或单调过程，应检查极限和导数符号。硅片常折射率模型虽能在局部相位上接近观测，却不能产生图\ref{fig:si-convergence}中的收敛包络，因而被否决。重新引入外延层与衬底的动态复折射率后，包络、相位、留出预测和参数数量级同时改善，才接受双 Drude--Airy 模型。
+
+这一检验避免了“局部指标较小、整体机理错误”的伪优解。若未来数据的目标趋势与算法输出相矛盾，应先退回检查状态变量、边界条件、目标函数和数据变换，而不继续围绕错误模型调节局部参数。
+
+\input{sections/validation-details.tex}
+
+\input{sections/experiment-details.tex}
+
+\section{模型评价与展望}
+
+\subsection{模型优点}
+
+第一，模型由光程差和 Fresnel 系数出发，频域方法只负责确定初值，最终厚度由含色散的全谱模型给出，避免常折射率近似的系统偏差。第二，同一样片的双角度共享厚度和材料参数，充分利用观测条件，同时保留角度专属的标定项。第三，双光束、Airy 和部分相干模型构成明确的嵌套关系，复杂模型必须同时通过整体趋势、信息准则和连续留出检验。第四，频段、删失、随机种子、光学参数及合成恢复从不同误差通道限制了可主张范围。
+
+\subsection{模型局限}
+
+模型尚未显式描述入射角展宽、表面粗糙度、界面渐变和仪器线形，这些效应可能残留在慢变标定项中。Si 的等效载流子浓度依赖单一有效质量，且阻尼参数比厚度更易受起点影响，故只具有光学等效含义。最低波数段整体留出时预测仍较弱，表明低频信息对自由载流子参数不可替代。更重要的是，缺少外部厚度真值使本文不能评价绝对偏差。
+
+\subsection{模型改进与推广}
+
+在实际检测中，可用已知厚度标准片联合标定折射率与入射角偏差，并以仪器线形卷积替代经验线性基线；若具备空间扫描数据，可把单一厚度参数扩展为二维厚度场，以识别楔角和局部不均匀性。若材料体系改变，只需替换复介电函数及其参数证据，相位初值、双角度约束、嵌套反射模型和整体趋势检验仍可复用。
+
+\subsection{主要结论}
+
+问题一建立了含两次透射系数的严格双光束相位—反射率模型。问题二在双光束口径下得到 SiC 外延层厚度 $7.434\unit{\mu m}$；动态折射率极值序列的中心交叉估计为 $7.461\unit{\mu m}$。问题三表明，SiC 的高阶反射可以检出，但修正厚度仅为 $7.435\unit{\mu m}$；对硅片，必须同时考虑外延层—衬底双 Drude 色散和 Airy 高阶反射，最终有效厚度为 $3.409\unit{\mu m}$。结论汇总见表\ref{tab:conclusion}。
+
+\begin{table}[H]
+  \centering
+  \caption{各问题的最终结果与适用边界}
+  \label{tab:conclusion}
+  \small
+  \begin{tabularx}{0.95\textwidth}{c L{5.2cm} X}
+    \toprule
+    问题 & 主要结果 & 适用边界 \\
+    \midrule
+    问题一 & 严格双光束相位与 Fresnel 振幅模型 & 色散显著时应采用全谱模型，不直接使用常 $n$ 峰间距 \\
+    问题二 & SiC 厚度 $7.434\unit{\mu m}$ & $7.359$--$7.509\unit{\mu m}$ 为参数敏感性包络 \\
+    问题三（Si） & 存在多光束；厚度 $3.409\unit{\mu m}$ & 留出训练厚度 $3.380$--$3.422\unit{\mu m}$，无外部真值 \\
+    问题三（SiC） & 可检出多光束；修正为 $7.435\unit{\mu m}$ & 校正仅 $+0.001\unit{\mu m}$，工程影响很小 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{物理常数与材料参数}
+
+表\ref{tab:constants}列出模型中直接使用或用于数量级换算的主要常数。固定材料参数来自文献核验，优化参数的完整边界、配置和结果见支撑材料；为避免伪精度，正文只给出与解释相关的有效位数。
+
+\begin{table}[H]
+  \centering
+  \caption{主要物理常数与材料参数}
+  \label{tab:constants}
+  \small
+  \begin{tabularx}{0.92\textwidth}{L{3.5cm} c c X}
+    \toprule
+    参数 & 符号 & 取值 & 用途或说明 \\
+    \midrule
+    真空介电常数 & $\varepsilon_0$ & $8.854\times10^{-12}\unit{F\,m^{-1}}$ & 等效载流子浓度换算 \\
+    元电荷 & $e$ & $1.602\times10^{-19}\unit{C}$ & 等效载流子浓度换算 \\
+    电子静止质量 & $m_e$ & $9.109\times10^{-31}\unit{kg}$ & 有效质量参照 \\
+    电导有效质量 & $m^*$ & $0.26m_e$ & 仅用于数量级解释，未作 Hall 标定 \\
+    SiC 高频介电常数 & $\varepsilon_\infty$ & 6.56 & 主模型锚点，并作 $\pm2\%$ 扰动 \\
+    Si 高频介电常数 & $\varepsilon_\infty$ & 11.704 & 双 Drude 模型固定参数 \\
+    Si 外延层等离子体波数 & $\nu_{p,1}$ & $352.6\unit{cm^{-1}}$ & 全谱拟合值 \\
+    Si 衬底等离子体波数 & $\nu_{p,2}$ & $3669.4\unit{cm^{-1}}$ & 全谱拟合值 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+  \bibitem{gbt42905} 国家市场监督管理总局，国家标准化管理委员会. GB/T 42905--2023 碳化硅外延层厚度的测试 红外反射法[S]. 北京：中国标准出版社，2023.
+  \bibitem{macmillan1998} MacMillan M F, Henry A, Janzén E. Thickness determination of low doped SiC epi-films on highly doped SiC substrates[J]. Journal of Electronic Materials, 1998. DOI: \url{10.1007/s11664-998-0404-9}.
+  \bibitem{oishi2006} Oishi S, Hijikata Y, Yaguchi H, et al. Simultaneous determination of carrier concentration, mobility, and thickness of SiC homoepilayers by infrared reflectance spectroscopy[J]. Japanese Journal of Applied Physics, 2006, 45: L1226--L1229. DOI: \url{10.1143/JJAP.45.L1226}.
+  \bibitem{yoshida2012} Yoshida S, Hijikata Y, Yaguchi H. Nondestructive and contactless characterization method for spatial mapping of the thickness and electrical properties in homo-epitaxially grown SiC epilayers using infrared reflectance spectroscopy[M]//Physics and Technology of Silicon Carbide Devices. IntechOpen, 2012. DOI: \url{10.5772/50749}.
+  \bibitem{yang2026} Yang S, Wang Z, Han X, et al. Accurate infrared interferometric thickness measurement of silicon carbide epitaxial layers using dynamic refractive index correction[J]. Nondestructive Testing and Evaluation, 2026. DOI: \url{10.1080/10589759.2026.2653119}.
+  \bibitem{li2026} Li Z, Li J, Yang H, et al. Phase-resolved determination of SiC epitaxial layer thickness from FTIR reflectance interference spectra[J]. Microelectronics Reliability, 2026. DOI: \url{10.1016/j.microrel.2026.116263}.
+  \bibitem{tang2009} Tang X, Zhang Y, Li Z, et al. Thickness determination of 4H-SiC epitaxial films by infrared reflectance[C]//EDSSC. IEEE, 2009. DOI: \url{10.1109/EDSSC.2009.5394259}.
+  \bibitem{li2010} Li Z Y, Sun J W, Zhang Y M, et al. Methods for thickness determination of SiC homoepilayers by using infrared reflectance spectroscopy[J]. Chinese Physics Letters, 2010, 27(6): 068103. DOI: \url{10.1088/0256-307X/27/6/068103}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{附录\Alph{section}}
+
+\section{支撑材料说明}
+
+支撑材料包中的原始输入均为只读副本；清洗数据、配置、随机种子、模型输出和验证结果分别登记在数据清单、实验登记表和支撑材料清单中。复现入口为 \texttt{supporting/reproduce.ps1}。主要程序及作用见表\ref{tab:code-list}。
+
+\begin{longtable}{L{5.6cm} L{9.2cm}}
+  \caption{主要源程序及作用}\label{tab:code-list}\\
+  \toprule
+  文件 & 主要作用 \\
+  \midrule
+  \endfirsthead
+  \multicolumn{2}{c}{续表\thetable}\\
+  \toprule
+  文件 & 主要作用 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \path{data/scripts/prepare_spectra.py} & 读取四个附件、规范化长表、生成质量标记与数据概况 \\
+  \path{models/src/optics.py} & Snell 定律、复折射率、Fresnel 系数、双光束和 Airy 反射核心函数 \\
+  \path{models/src/run_models.py} & Fourier/Hilbert 初值、SiC M1/M2 主模型及预测曲线 \\
+  \path{models/src/validate_models.py} & 频段、角度、参数、删块、合成恢复及残差检验 \\
+  \path{models/src/seed_robustness.py} & 多随机种子优化稳定性检验 \\
+  \path{models/src/multibeam_diagnostics.py} & 高阶往返因子和同参数反射率差的物理量级检验 \\
+  \path{models/src/partial_coherence.py} & 部分相干模型与相干保留系数估计 \\
+  \path{models/src/block_holdout.py} & SiC 连续波段留出比较 \\
+  \path{models/src/dynamic_extrema.py} & 动态折射率极值序列与 Theil--Sen 交叉估计 \\
+  \path{models/src/si_convergence_model.py} & 硅片双 Drude--Airy 收敛包络模型及五段留出 \\
+\end{longtable}
+
+\section{完整源程序}
+
+\subsection{数据准备程序}
+\lstinputlisting[language=Python,caption={光谱数据准备程序}]{../data/scripts/prepare_spectra.py}
+
+\subsection{光学模型公共函数}
+\lstinputlisting[language=Python,caption={Fresnel、双光束与 Airy 公共函数}]{../models/src/optics.py}
+
+\subsection{SiC 主模型程序}
+\lstinputlisting[language=Python,caption={SiC 主模型与预测程序}]{../models/src/run_models.py}
+
+\subsection{验证与敏感性程序}
+\lstinputlisting[language=Python,caption={验证矩阵程序}]{../models/src/validate_models.py}
+
+\subsection{随机种子稳定性程序}
+\lstinputlisting[language=Python,caption={随机种子稳定性程序}]{../models/src/seed_robustness.py}
+
+\subsection{多光束物理量级程序}
+\lstinputlisting[language=Python,caption={多光束物理量级程序}]{../models/src/multibeam_diagnostics.py}
+
+\subsection{部分相干模型程序}
+\lstinputlisting[language=Python,caption={部分相干模型程序}]{../models/src/partial_coherence.py}
+
+\subsection{连续波段留出程序}
+\lstinputlisting[language=Python,caption={SiC 连续波段留出程序}]{../models/src/block_holdout.py}
+
+\subsection{动态极值序列程序}
+\lstinputlisting[language=Python,caption={动态折射率极值序列程序}]{../models/src/dynamic_extrema.py}
+
+\subsection{硅片收敛模型程序}
+\lstinputlisting[language=Python,caption={硅片双 Drude--Airy 模型程序}]{../models/src/si_convergence_model.py}
+
+\end{document}

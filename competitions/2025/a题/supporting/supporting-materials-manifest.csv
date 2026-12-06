@@ -1,0 +1,39 @@
+﻿path,role,related_claims,generated_by,required,include,sha256,notes
+models/src/smoke_geometry.py,core geometry,C01;C02;C03;C04;C05;C06,registered workflow,yes,yes,a25394f2be82f7e0ab33c548c2d8ec066ea63914f6c1ecfdd67c866b6be107f5,anonymous support material
+models/src/optimize_strategies.py,optimization routines,C02;C03;C04;C05;C06,registered workflow,yes,yes,2d7ea7629aa9a5e3251272d7105e1fcfd6134d64c617bf5c2a8d11a859e9e9b4,anonymous support material
+models/src/run_models.py,initial experiment entry,C01;C02;C03;C04,registered workflow,yes,yes,377f74d866ad1b2f6f9e021fef440492f95f51dfbcf90b5f0df4c46b2026df6f,anonymous support material
+models/src/refine_candidates.py,controlled refinement,C02;C03;C04;C05,registered workflow,yes,yes,6073e7c2341914509364d4ac4ce63e0619f7ea106fb403f4ed35fc6ad80460ba,anonymous support material
+models/src/probe_q5_extra_bombs.py,Q5 capacity probes,C05;C06,registered workflow,yes,yes,90d6d38f5ba6f1862bb5c559258cdf10a45ad979f08edf18f91655eede9e831f,anonymous support material
+models/src/augment_q5_solution.py,Q5 M3 augmentation,C05;C06,registered workflow,yes,yes,342bb460497e5d4a71a7420a70687bdc9232b4d0215357312f9146bd3ca6a9ee,anonymous support material
+models/src/refine_q5_joint.py,Q5 coupled UAV refinement,C05;C06,registered workflow,yes,yes,c41fe7ded51b74ab18d69c51659119c3ffdf4e549f3ddbf2bbf2b893ed290e48,anonymous support material
+models/src/optimize_q5_collective.py,Q5 all-cloud all-missile collaborative optimization,C05;C06,registered workflow,yes,yes,94df63b6d71800a2c55240270907b5232c6702608898124362e57b2f5ae2b120,anonymous support material
+models/src/validate_models.py,validation suite,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,7e9b9b4f1c8ae9ba0eccf05e8f71459b769bdf22819dfc59c9e1b1a002953fe4,anonymous support material
+models/src/finalize_solutions.py,canonical selection,C01;C02;C03;C04;C05;C06,registered workflow,yes,yes,f5b15ecaaadd89af5dc392993aed3f5921726b54037c846a337e3d1101d20b06,anonymous support material
+models/src/make_paper_figures.py,figure generation,C02;C05;C07,registered workflow,yes,yes,28c4624e1412fe44cbf14386a3cfe2f0d86e8243a98ae981770b59c5bee387ad,anonymous support material
+experiments/results/EXP202-final-solutions.json,canonical final results,C01;C02;C03;C04;C05;C06,registered workflow,yes,yes,c0ab5eb31da3ae0613aa85d1673003945b852f63bde2d2f86edde6895f8b741a,anonymous support material
+experiments/results/EXP201-validation-summary.json,validation summary,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,f1f09a2e3975f63f93fdae9f2f8c914b3c73df961b4f1a5c7efd7b2a7e75dc7d,anonymous support material
+experiments/results/EXP203-q5-joint-refinement.json,Q5 coupled refinement evidence,C05;C06,registered workflow,yes,yes,4f8ec8b5b39adcc51245e09bc925ea3da3356d0c4906af221efb324da608411b,anonymous support material
+experiments/results/EXP204-q4-multistart-refinement.json,Q4 multistart refinement evidence,C04,registered workflow,yes,yes,4ecd221223958a44c53fcb45b90cd28b8937d7cad7d5c04ee8742264ad39b787,anonymous support material
+experiments/results/EXP205-q5-collective-audit.json,Q5 semantic and spatial-collaboration audit,C05;C06,registered workflow,yes,yes,86cc71f38eb618aaba3fa0102caaa3c5217141970ed1e1443575b387e8472c24,anonymous support material
+experiments/validation-resolution.csv,resolution convergence,C07,registered workflow,yes,yes,05385922ce6aa3da477a58fb6d7c91f9333dd5902b831adcce4b28485221912e,anonymous support material
+experiments/validation-criteria.csv,criterion sensitivity,C01;C02;C03;C04;C05,registered workflow,yes,yes,622e33acaf02c1eed48ec86e1ababdf6c5a4d6f6ca7d8332368fc5a840d30c6f,anonymous support material
+experiments/validation-parameters.csv,parameter sensitivity,C01;C05,registered workflow,yes,yes,89f24ededf47ae375d80e58d01b1e65f33a264edc308b1977e29fb1ea9917960,anonymous support material
+experiments/validation-cross-method.csv,independent fixed-grid check,C07,registered workflow,yes,yes,66d1e4ce0492c9582717f6a0d601bbf61f3c665a747a398c867d7b30e6378d50,anonymous support material
+experiments/validation-q2-multistart.csv,solver variation,C02,registered workflow,yes,yes,56f430a332080a1c6d9dd5d6edb4d04acaebffed539ba47d437c5da287a7a31f,anonymous support material
+experiments/validation-constraints.csv,constraint audit,C02;C03;C04;C05;C06,registered workflow,yes,yes,4d9310fdf5447c78d1063c35321295b8fd0a9a3da6562396ae7ad88e8b69bc8a,anonymous support material
+experiments/experiment-registry.csv,experiment registry,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,6dc8da49fabe33d7076fca30de19356c206cfb2035d23bb53a4b99a4804360e3,anonymous support material
+experiments/validation-report.md,validation report,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,84d4c849b21f67c34f9f9b38ee82757d6755182760fcd4c35b3e1e39e789b0d3,anonymous support material
+paper/claim-evidence-matrix.csv,claim evidence matrix,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,6fc71c635f7a1531dcfe4edd8cd290219dabbb33cdf2f97dc879109d702df3cf,anonymous support material
+sources/source-registry.csv,source registry,C01;C02;C03;C04;C05,registered workflow,yes,yes,49ef3423d80fbb89ee1ab989c8e33ad7f43fc7bd93a898d7139f1015152f077b,anonymous support material
+sources/literature-search-matrix.csv,literature search matrix,C01;C02;C03;C04;C05,registered workflow,yes,yes,3db5bc98f91aabbd7990f8206b04b07830ffb3a004d70672c334e4bf2a4f3c20,anonymous support material
+sources/search-log.md,search log,C01;C02;C03;C04;C05,registered workflow,yes,yes,7d8a8608d3a17163c1ff6c5fa31a6978b8fd17b8dfec786e93eaf888d7fb3ec4,anonymous support material
+analysis/literature-review.md,literature synthesis,C01;C02;C03;C04;C05,registered workflow,yes,yes,6dda919a2f2e62d461eb1b48078fad918f8d990d21996676aa4a0e35c8d329c0,anonymous support material
+analysis/structural-diagnostics.md,whole-domain diagnostics,C01;C02;C03;C04;C05;C07,registered workflow,yes,yes,53f017ada881b06e6280d32a8d7f84e1a0ebed96c6a6cf445b72ef3565a6bdf7,anonymous support material
+state/decision-log.md,human decision log,C05;C06,registered workflow,yes,yes,b0cbad66bc0af4e7e36f421235d8d3097fb62eafe69fe52232efe3f71735b66e,anonymous support material
+supporting/results/result1.xlsx,official result workbook Q3,C03,registered workflow,yes,yes,9af8cb864418d2581778077f29bbd0642a4b804c288044669bf0a9c98014d9d6,anonymous support material
+supporting/results/result2.xlsx,official result workbook Q4,C04,registered workflow,yes,yes,c41c830e133c9dac55fd5c53eb1560c34bb3982dc4d0d7b85e19bae9a0a013bc,anonymous support material
+supporting/results/result3.xlsx,official result workbook Q5,C05;C06,registered workflow,yes,yes,ecc6afb0dbf6391a9a6227ff35d8b8dbc4e18e5ccf1f7e9c9ad6a247f65a2561,anonymous support material
+supporting/update_result_workbooks.py,official workbook builder,C03;C04;C05;C06,registered workflow,yes,yes,73554b494cfacd3ef9a9d8a26ebde3612f35945ec31200cee556028f1f6bc404,anonymous support material
+supporting/AI工具使用详情.pdf,AI usage disclosure,,registered workflow,yes,yes,32e176e46e5fc0a023b41f984d248e733c9f4a42db99d743bb2c56ba7ef3949d,anonymous support material
+supporting/README.md,reproduction guide,C01;C02;C03;C04;C05;C06;C07,registered workflow,yes,yes,74191c43f209d3878b140d877fc918f91acb017c054d496921c3b8f93a724653,anonymous support material
+supporting/requirements.txt,Python dependencies,,registered workflow,yes,yes,21dcabe00e3049815b4ff5f6e18d9668b8b62ae42969656ee550acd26b0dc188,anonymous support material

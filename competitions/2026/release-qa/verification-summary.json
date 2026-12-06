@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "rows": [
+    {
+      "file": "result1.xlsx",
+      "sheet": "温度",
+      "rows": 1801,
+      "columns": 22,
+      "first_time_s": 1,
+      "last_time_s": 1800,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    },
+    {
+      "file": "result1.xlsx",
+      "sheet": "水分浓度",
+      "rows": 1801,
+      "columns": 22,
+      "first_time_s": 1,
+      "last_time_s": 1800,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    },
+    {
+      "file": "result2.xlsx",
+      "sheet": "温度",
+      "rows": 10801,
+      "columns": 22,
+      "first_time_s": 1,
+      "last_time_s": 10800,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    },
+    {
+      "file": "result2.xlsx",
+      "sheet": "水分浓度",
+      "rows": 10801,
+      "columns": 22,
+      "first_time_s": 1,
+      "last_time_s": 10800,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    },
+    {
+      "file": "result3.xlsx",
+      "sheet": "Sheet1",
+      "rows": 3432,
+      "columns": 22,
+      "first_time_s": 60,
+      "last_time_s": 205836.636,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    },
+    {
+      "file": "result4.xlsx",
+      "sheet": "Sheet1",
+      "rows": 3050,
+      "columns": 22,
+      "first_time_s": 60,
+      "last_time_s": 182940,
+      "formula_error_matches": 0,
+      "values_exceeding_four_decimals": 0
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,hyperref,setspace}
+\hypersetup{hidelinks}\setstretch{1.25}\setlength{\emergencystretch}{3em}\pagestyle{plain}
+\title{人工智能工具使用详情}
+\author{}\date{}
+\begin{document}\maketitle
+
+\section{工具与使用范围}
+本项目使用 OpenAI Codex 桌面环境，模型为 GPT-5，使用日期为 2026-09-04。AI 参与范围包括：赛题与附件读取、文献检索记录整理、数学模型候选比较、Python 代码编写与调试、优化实验编排、验证表与图生成、LaTeX 论文初稿和支撑材料清单。未向工具提供个人身份、学校、账号密码、Cookie 或其他参赛敏感信息。
+
+\section{关键交互与处理决定}
+\begin{longtable}{p{0.12\textwidth}p{0.28\textwidth}p{0.28\textwidth}p{0.14\textwidth}}
+\toprule
+阶段 & 关键请求或 AI 建议 & 采纳、修改或拒绝 & 复核责任\\ \midrule\endfirsthead
+\toprule 阶段 & 关键请求或 AI 建议 & 采纳、修改或拒绝 & 复核责任\\ \midrule\endhead
+项目启动 & 用户要求使用数学建模工作台端到端完成题目目录中的 2025 A 题 & 递归复制题面与附件到独立项目，原收件箱保持不变 & 参赛队确认题目身份与附件完整性\\
+判据选择 & AI 比较中心点、90\%/95\%和圆柱表面全覆盖 & 用户明确批准全覆盖作主结果、其余作敏感性 & 参赛队确认该高风险定义\\
+Q5目标 & AI 建议先总时长、后最短导弹时长的字典序目标 & 用户明确批准；程序同时输出总量和最短值 & 参赛队确认目标语义\\
+文献 & AI 检索正式同题论文、烟幕机理、差分进化、重力标准和竞赛规定 & 只采用打开并核验的来源；同题数值隔离，不作为答案输入 & 参赛队核对引用与许可\\
+模型 & AI 推导导弹、无人机、弹体和云心轨迹，以及有限视线段--球距离 & 保留投影参数 $s\in[0,1]$ 与圆柱底面内环检查；删除只看中心点的主路线 & 参赛队逐式检查符号、单位和约束\\
+优化 & AI 使用差分进化、Sobol 初始化和几何裕度引导 & 严格目标只按全覆盖时长评分；引导项仅用于穿越平坦不可行区 & 参赛队运行代码并核对随机种子\\
+外部基准 & AI 找到 MIT 开源严格圆柱仓库并发现 Q1--Q5 候选 & 固定 commit 3019bff；全部候选由独立代码、标准重力和加密点集复算 & 参赛队不得把开源结果直接充当原创答案\\
+调试 & 初始额外弹探针因布尔目标平坦而全部返回零 & 记录失败；增加中心视线和最小裕度搜索引导，最终仍用严格判据终算 & 参赛队检查失败记录和修复合理性\\
+验证 & AI 执行点集/步长加密、0.01 s 独立积分、10 起点和参数情景 & 分别标注数值离散、求解器波动和参数情景，不混称置信区间 & 参赛队复算中央结果\\
+写作 & AI 生成图表、工作簿副本和 LaTeX 初稿 & 数值仅来自 EXP202；禁止出现学校和个人身份 & 参赛队全文审读、修改和定稿\\ \bottomrule
+\end{longtable}
+
+\section{AI 生成内容的位置}
+论文中的运动学推导、视线段几何表达、差分进化算法说明、Q1--Q5 数值表、验证与敏感性段落、图表和参考文献格式均含 AI 辅助。支撑材料中的 \texttt{models/src/*.py} 文件头已注明 OpenAI Codex、GPT-5 和日期。三份结果工作簿的数值由 AI 辅助代码自动写入官方模板，但来源是经过高密度复算的实验 JSON。
+
+\section{独立性、证据边界与人工复核清单}
+AI 输出不被视为事实来源。外部论文和开源仓库只用于结构参考或隔离基准；正式数值必须能从本项目代码复现。随机优化没有全局最优证明，因此论文用“最佳已发现解”而非“全局最优”。真实烟幕风场和浓度没有题面参数，未写成已验证机理。
+
+提交前参赛队必须完成：
+\begin{enumerate}
+\item 逐式核对坐标系、航向定义、重力项、起爆时刻和视线段投影；
+\item 运行 \texttt{finalize\_solutions.py}，确认 EXP202 与论文及三个工作簿一致；
+\item 核对 Q5 每架无人机的投放间隔、弹数和目标导弹编号；
+\item 检查所有来源的题名、作者、DOI/URL、许可与访问日期；
+\item 阅读并修改论文措辞，确认不存在虚构数据、过度最优性声明或身份信息；
+\item 对最终提交内容承担全部责任。
+\end{enumerate}
+
+\section{关键产物}
+可审计文件包括：
+\begin{itemize}
+\item \path{state/decision-log.md} 与 \path{sources/source-registry.csv}；
+\item \path{experiments/experiment-registry.csv} 与 \path{experiments/validation-report.md}；
+\item \path{paper/claim-evidence-matrix.csv}；
+\item \path{supporting/supporting-materials-manifest.csv}。
+\end{itemize}
+
+\end{document}

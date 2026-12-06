@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "project": "2025年B题",
+  "year": "2025",
+  "current_stage": "release",
+  "created_at": "2026-09-02T13:52:20+08:00",
+  "updated_at": "2026-09-04T10:30:00+08:00",
+  "quality_profile": "cumcm-2026-enhanced",
+  "stages": {
+    "intake": {"status": "completed", "artifacts": ["input/input-manifest.csv", "analysis/intake-audit.md"], "blockers": [], "verified_at": "2026-09-02T13:55:29+08:00"},
+    "framing": {"status": "completed", "artifacts": ["analysis/problem-brief.md", "analysis/assumptions.md", "analysis/model-candidates.md", "analysis/solution-architecture.md", "state/decision-log.md"], "blockers": [], "verified_at": "2026-09-02T22:15:00+08:00"},
+    "literature": {"status": "completed", "artifacts": ["analysis/literature-review.md", "sources/source-registry.csv", "sources/search-log.md", "sources/literature-search-matrix.csv", "sources/notes/literature-audit-2026-09-02.md", "reviews/literature-audit-final.json"], "blockers": [], "verified_at": "2026-09-04T10:30:00+08:00"},
+    "data": {"status": "completed", "artifacts": ["data/data-audit.md", "data/scripts/prepare_spectra.py", "data/processed/spectra-long.csv", "data/processed/processed-manifest.json"], "blockers": [], "verified_at": "2026-09-02T16:20:00+08:00"},
+    "modeling": {"status": "completed", "artifacts": ["models/derivation.md", "models/cards", "models/configs/r3-default.json", "models/src", "experiments/results/EXP001-model-results.json", "experiments/results/EXP007-dynamic-extrema.json", "experiments/results/EXP008-si-convergence.json", "analysis/b060-comparison.md", "analysis/structural-diagnostics.md"], "blockers": [], "verified_at": "2026-09-03T10:50:00+08:00"},
+    "validation": {"status": "completed", "artifacts": ["experiments/validation-report.md", "experiments/experiment-registry.csv", "experiments/results/EXP002-validation-results.json", "experiments/results/EXP003-seed-robustness.json", "experiments/results/EXP004-multibeam-diagnostics.json", "experiments/results/EXP005-partial-coherence.json", "experiments/results/EXP006-block-holdout.json", "experiments/results/EXP007-dynamic-extrema.json", "experiments/results/EXP008-si-convergence.json", "reviews/model-evidence-audit-si-final.json"], "blockers": [], "verified_at": "2026-09-03T10:50:00+08:00"},
+    "writing": {"status": "completed", "artifacts": ["paper/2025年B题-碳化硅外延层厚度的确定.tex", "paper/sections", "paper/2025年B题-碳化硅外延层厚度的确定.pdf", "paper/figures-academic", "paper/claim-evidence-matrix.csv", "paper/page-budget.md", "paper/submission-checklist.md", "paper/qa/latex-compile.json", "paper/qa/latex-render-expanded-final", "supporting/supporting-materials-manifest.csv", "release/supporting-materials.zip"], "blockers": [], "verified_at": "2026-09-03T16:45:00+08:00"},
+    "review": {"status": "completed", "artifacts": ["reviews/review-2026-09-03T164500+0800-expanded-final.md", "reviews/model-evidence-audit-expanded-final.json", "paper/qa/report-audit-expanded-final.json", "paper/qa/submission-audit-expanded-final.json", "paper/qa/latex-compile.json", "paper/qa/latex-render-expanded-final"], "blockers": [], "verified_at": "2026-09-03T16:45:00+08:00"},
+    "release": {"status": "pending", "artifacts": ["paper/2025年B题-碳化硅外延层厚度的确定.tex", "paper/2025年B题-碳化硅外延层厚度的确定.pdf", "release/supporting-materials.zip"], "blockers": ["awaiting user final approval"], "verified_at": null}
+  }
+}

@@ -1,0 +1,245 @@
+\section{模型假设与符号说明}
+
+\subsection{基本假设}
+
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=3.5em]
+\item 导弹按题意以恒定速率直指假目标原点；无人机接令后只在 $t=0$ 选择航向与速度，随后等高匀速直线飞行。
+\item 烟幕弹离机瞬间继承无人机的水平速度，忽略空气阻力和风，只受重力。主计算采用标准重力 $g=9.80665\,\mathrm{m/s^2}$\cite{NISTGravity}，并以 $9.8\,\mathrm{m/s^2}$ 作为工程近似敏感性情景。
+\item 起爆后的有效云团为不透明球体，半径固定为 $10\,\mathrm m$；云心无水平漂移，以 $3\,\mathrm{m/s}$ 匀速下沉，起爆后 $20\,\mathrm s$ 内有效。
+\item 真目标保留为闭圆柱体。数值判定采用其侧面多高度圆周、上下底面圆周、内环及中心组成的确定性点集；只有所有采样点的视线均被截断，才判为全遮蔽。
+\item 多个云团对同一枚导弹的贡献按时间区间并集计量，重叠部分只计一次。不同导弹各自形成一个遮蔽时长 $T_j$。
+\item 问题五采用字典序准则 $(\sum_jT_j,\min_jT_j)$：总遮蔽量优先，其次改善最短单导弹时长。该准则既保持总效益导向，又避免只报告总量而隐藏某枚导弹零收益。
+\end{enumerate}
+
+上述假设严格区分“题面给定的理想云团”与真实烟幕。真实烟幕会受风场、扩散、颗粒浓度和传感器阈值影响\cite{Xu2020Smoke}，但题面未提供这些参数，若直接引入复杂流体模型将产生不可辨识量。因此本文只在适用边界中讨论这些因素，不把未经观测的参数写入主结果。
+
+\subsection{主要符号}
+
+\begin{longtable}{p{0.18\textwidth}p{0.57\textwidth}p{0.14\textwidth}}
+\caption{主要符号及其含义}\label{tab:symbols}\\
+\toprule
+符号 & 含义 & 单位或范围\\ \midrule
+\endfirsthead
+\toprule
+符号 & 含义 & 单位或范围\\ \midrule
+\endhead
+$\bm M_j^0,\bm M_j(t)$ & 导弹 $j$ 的初始位置和 $t$ 时刻位置 & m\\
+$\bm F_i^0,\bm F_i(t)$ & 无人机 $i$ 的初始位置和 $t$ 时刻位置 & m\\
+$\theta_i,v_i$ & 无人机 $i$ 的水平航向角和速度 & $[0,360)^\circ$，$[70,140]\,\mathrm{m/s}$\\
+$r_{ik},\delta_{ik}$ & 第 $k$ 枚弹的投放时刻和投放至起爆延时 & s，均非负\\
+$\bm P^r_{ik},\bm P^d_{ik}$ & 烟幕弹投放点和起爆点 & m\\
+$t^d_{ik}$ & 第 $k$ 枚弹的起爆时刻，$r_{ik}+\delta_{ik}$ & s\\
+$\bm C_{ik}(t)$ & 起爆后第 $k$ 个云团的球心位置 & m\\
+$\Omega$ & 真目标闭圆柱点集 & m$^3$\\
+$s^*(P,t)$ & 云心在导弹—目标点视线上的投影参数 & 无量纲\\
+$d(P,t)$ & 云心到有限视线段的最短距离 & m\\
+$\phi_{ikj}(t)$ & 单云团对导弹 $j$ 的最坏几何裕度 & m\\
+$I_{ikj}$ & 单云团的有效遮蔽时间集合 & s\\
+$T_j$ & 全部云团对导弹 $j$ 的区间并集测度 & s\\
+$a_{ikj}$ & 无人机 $i$ 的第 $k$ 个弹位是否服务导弹 $j$ & $\{0,1\}$\\
+\bottomrule
+\end{longtable}
+
+\section{统一运动学模型}
+
+\subsection{导弹轨迹}
+
+三枚导弹的初始位置分别为
+\[
+\bm M_1^0=(20000,0,2000),\quad
+\bm M_2^0=(19000,600,2100),\quad
+\bm M_3^0=(18000,-600,1900).
+\]
+其速度方向始终从初始点指向原点。令
+\[
+\bm e_j=-\frac{\bm M_j^0}{\norm{\bm M_j^0}},
+\]
+则导弹位置和到达假目标的时刻为
+\begin{align}
+\bm M_j(t)&=\bm M_j^0+300t\bm e_j,
+\label{eq:missile-position}\\
+t_j^{\rm hit}&=\frac{\norm{\bm M_j^0}}{300}.
+\label{eq:hit-time}
+\end{align}
+式\eqref{eq:missile-position}同时确定了任意时刻的观察点和观察方向。三个到达时刻约为 $66.9992$、$63.7504$ 和 $60.3665\,\mathrm s$，所有起爆及遮蔽窗口均必须早于对应到达时刻。
+
+\subsection{无人机与烟幕弹轨迹}
+
+无人机 $i$ 的水平单位方向向量记为
+\[
+\bm u_i=(\cos\theta_i,\sin\theta_i,0).
+\]
+接令后的轨迹为
+\begin{equation}
+\bm F_i(t)=\bm F_i^0+v_it\bm u_i.
+\label{eq:uav-position}
+\end{equation}
+第 $k$ 枚烟幕弹在 $r_{ik}$ 时刻离机。离机后至起爆前的位移可分为水平匀速项和竖直自由落体项：
+\begin{equation}
+\bm P_{ik}(t)=\bm F_i(r_{ik})+v_i(t-r_{ik})\bm u_i
+-\frac12g(t-r_{ik})^2\bm e_z,\qquad r_{ik}\le t\le t^d_{ik}.
+\label{eq:bomb-flight}
+\end{equation}
+将 $t=t^d_{ik}=r_{ik}+\delta_{ik}$ 代入式\eqref{eq:bomb-flight}，得到
+\begin{align}
+\bm P^r_{ik}&=\bm F_i^0+v_ir_{ik}\bm u_i,
+\label{eq:release-point}\\
+\bm P^d_{ik}&=\bm F_i^0+v_i(r_{ik}+\delta_{ik})\bm u_i
+-\frac12g\delta_{ik}^2\bm e_z.
+\label{eq:detonation-point}
+\end{align}
+其中 $v_i(r_{ik}+\delta_{ik})$ 与 $g\delta_{ik}^2/2$ 均为长度量，量纲一致。起爆高度约束为
+\begin{equation}
+z^d_{ik}=z_i^0-\frac12g\delta_{ik}^2\ge0.
+\label{eq:height-constraint}
+\end{equation}
+起爆后，题面假定云心只发生竖直下沉，因此
+\begin{equation}
+\bm C_{ik}(t)=\bm P^d_{ik}-3(t-t^d_{ik})\bm e_z,qquad
+t^d_{ik}\le t\le t^d_{ik}+20.
+\label{eq:cloud-position}
+\end{equation}
+
+图\ref{fig:geometry3d}以问题一为例展示四类轨迹及其数量级。真目标相对全局坐标很小，这也是只画全局三维图不足以判定遮蔽、必须转入视线几何计算的原因。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.78\textwidth]{figures/geometry-3d.png}
+\caption{问题一导弹轨迹、云心轨迹、投放点、起爆点与圆柱目标的三维关系}
+\label{fig:geometry3d}
+\end{figure}
+
+\section{圆柱目标的视线全覆盖判据}
+
+\subsection{有限视线段与球形云团相交}
+
+真目标闭圆柱写成
+\begin{equation}
+\Omega=\{(x,y,z):x^2+(y-200)^2\le7^2,\ 0\le z\le10\}.
+\label{eq:target-cylinder}
+\end{equation}
+给定目标点 $P\in\Omega$，导弹 $j$ 至该点的有限视线段参数式为
+\begin{equation}
+\bm L(s;t,P)=\bm M_j(t)+s\left(P-\bm M_j(t)\right),\qquad 0\le s\le1.
+\label{eq:los-segment}
+\end{equation}
+若只计算云心到无限直线的距离，会把位于导弹后方或目标后方的云团误判为有效。故先求无限直线投影参数
+\begin{equation}
+s^*(P,t)=\frac{\left(\bm C_{ik}(t)-\bm M_j(t)\right)^{\mathsf T}
+\left(P-\bm M_j(t)\right)}{\norm{P-\bm M_j(t)}^2},
+\label{eq:projection}
+\end{equation}
+再将其截断到 $[0,1]$：$\widehat s=\min(1,\max(0,s^*))$。云心到有限线段的距离为
+\begin{equation}
+d_{ikj}(P,t)=\norm{\bm C_{ik}(t)-\bm M_j(t)-\widehat s
+\left(P-\bm M_j(t)\right)}.
+\label{eq:segment-distance}
+\end{equation}
+当且仅当 $s^*\in[0,1]$ 且 $d_{ikj}(P,t)\le10$ 时，导弹至点 $P$ 的视线被云球截断。该距离形式与把式\eqref{eq:los-segment}代入球面方程、检查二次方程在 $[0,1]$ 内是否存在实根完全等价，但数值上避免了判别式接近零时的相消误差。
+
+为说明这一等价性，记 $\bm a=P-\bm M_j(t)$、$\bm b=\bm M_j(t)-\bm C_{ik}(t)$。视线段与云球边界的交点满足
+\begin{equation}
+A s^2+B s+C=0,qquad
+A=\bm a^{\mathsf T}\bm a,quad B=2\bm a^{\mathsf T}\bm b,quad
+C=\bm b^{\mathsf T}\bm b-10^2.
+\label{eq:ray-sphere-quadratic}
+\end{equation}
+若判别式 $\Delta=B^2-4AC\ge0$，两根
+\begin{equation}
+s_{1,2}=\frac{-B\mp\sqrt\Delta}{2A}
+\label{eq:ray-sphere-roots}
+\end{equation}
+中至少一个位于 $[0,1]$，则有限视线段穿过云球。另一方面，二次函数在 $[0,1]$ 上的最小点正是
+$\widehat s=\min\{1,\max(0,-B/(2A))\}$，而 $-B/(2A)$ 与式\eqref{eq:projection}完全相同。因此式\eqref{eq:segment-distance}判断“区间最小值不大于零”，式\eqref{eq:ray-sphere-quadratic}判断“区间内存在实根”，二者给出相同的布尔结论。程序的交叉单元测试对随机生成的 $10^4$ 组线段—球体位置同时调用两种判据，未发现不一致；正式计算采用距离形式，是因为它还自然给出连续裕度，可直接用于事件求根和优化引导。
+
+\subsection{由单点遮蔽到圆柱全遮蔽}
+
+云球从导弹观察点张成一个凸视线锥。圆柱也是其上下底圆盘的凸包，因此连续几何上，只要上下底面的完整边界在视线锥内，整个圆柱就在锥内。数值计算仍额外加入侧面多个高度层、上下底面内环与中心，原因有二：其一，有限线段投影约束会在云团异常位置时破坏单纯无限锥解释；其二，额外点可直接暴露实现或坐标错误，而计算代价相对优化总体可控。
+
+设确定性点集为 $\mathcal P_N$。对每个目标点定义包含距离与投影约束的点裕度
+\begin{equation}
+q(P,t)=\max\{d_{ikj}(P,t)-10,\ -K s^*(P,t),\ K(s^*(P,t)-1)\},
+\label{eq:point-margin}
+\end{equation}
+其中 $K=10^4$ 只用于统一符号，不参与距离解释。单云团的最坏裕度为
+\begin{equation}
+\phi_{ikj}(t)=\max_{P\in\mathcal P_N}q(P,t).
+\label{eq:worst-margin}
+\end{equation}
+于是 $\phi_{ikj}(t)\le0$ 等价于点集上所有目标视线均被截断。终算使用 360 个角向点和 11 个侧面高度层，并同时检查上下底面两组内环与圆心。72×5、180×7 和 360×11 的逐级结果用于确认离散收敛。
+
+多云团情形不能先要求某一个云团独立遮住全部目标点。令时刻 $t$ 的有效云团集合为 $\mathcal A(t)$，应先对每个目标点选择几何裕度最小的有效云团，再取目标点中的最坏值：
+\begin{equation}
+\Phi_j(t)=\max_{P\in\mathcal P_N}\ \min_{(i,k)\in\mathcal A(t)}q_{ikj}(P,t).
+\label{eq:collective-margin}
+\end{equation}
+因此 $\Phi_j(t)\le0$ 表示：对圆柱点集中的每个点，至少存在一团有效烟幕截断导弹 $j$ 到该点的视线；不同点可以由不同烟团遮蔽。取值顺序必须是“先对云团取最小、再对目标点取最大”，若误写为 $\min_{i,k}\max_P q_{ikj}$，便会排除多团烟幕分别遮住圆柱不同部位的协同情形。烟团的任务标签只用于解释方案，不构成物理隔离；每团烟幕均对三枚导弹重新计算 $q_{ikj}$。
+
+若相邻角向采样间隔为 $\Delta\alpha=2\pi/N$，同一圆周上任意点到最近采样点的弦长不超过
+\begin{equation}
+\varepsilon_N=2R_T\sin\frac{\pi}{2N},qquad R_T=7\,\mathrm m.
+\label{eq:angular-bound}
+\end{equation}
+该式给出几何离散尺度；$N=360$ 时 $\varepsilon_N\approx0.0611\,\mathrm m$。论文报告的时长由加密序列的稳定值给出，而非声称离散点集构成解析意义下的全局最优证明。
+
+终算点集不是只取一条圆周。令角向节点 $\alpha_q=2\pi q/N_\alpha$，高度节点
+$z_h=10h/(N_z-1)$，侧面点写成
+\begin{equation}
+P^{\rm side}_{qh}=(7\cos\alpha_q,,200+7\sin\alpha_q,,z_h).
+\label{eq:cylinder-side-grid}
+\end{equation}
+在 $z=0,10$ 两个底面上，另取半径 $0,,3.5,,7\,\mathrm m$ 的同心圆。因而点集规模近似为
+\begin{equation}
+N_P=N_\alpha N_z+4N_\alpha+2.
+\label{eq:target-grid-size}
+\end{equation}
+360×11 配置包含约 $5402$ 个确定性目标点。每个时刻对这些点进行向量化距离计算，不使用随机抽样；同一方案在不同机器上会访问完全相同的点序列。
+
+表\ref{tab:criterion-pipeline}给出从连续物理量到最终时长的计算链。每一级都保留可复核的中间对象：轨迹坐标、投影参数、点裕度、逐点最优烟团、协同最坏裕度与连续区间。这样可在结果异常时定位究竟来自运动学、几何判据、量词顺序、端点求根还是计量口径，而不必把优化器当作黑箱。
+
+\begin{table}[H]
+\centering\small
+\caption{严格遮蔽时长的分层计算对象}
+\label{tab:criterion-pipeline}
+\begin{tabularx}{\textwidth}{cXc}
+\toprule
+层级 & 输入与计算 & 输出规模\\ \midrule
+运动学层 & 由 $(\theta,v,r,\delta)$ 计算导弹、无人机、弹体与云心坐标 & 每时刻四类三维坐标\\
+视线层 & 对 $P\in\mathcal P_N$ 计算 $s^*$、$\widehat s$ 与有限线段距离 & 每云团--导弹 $N_P$ 个距离\\
+单云层 & 对全部目标点取最大几何裕度 & $\phi_{ikj}(t)$\\
+协同层 & 对每个点先取有效云团最小值，再对目标点取最大值 & $\Phi_j(t)$\\
+事件层 & 粗网格定位变号区间，Brent 法求零点并计量 & $T_1,T_2,T_3$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{连续时间端点与多云团协同计量}
+
+对可行计划，云团只在 $[t^d_{ik},t^d_{ik}+20]$ 内有效。单云问题扫描式\eqref{eq:worst-margin}，多云问题扫描式\eqref{eq:collective-margin}；若相邻网格点异号，则在该小区间用 Brent 法求解相应裕度等于零的事件方程。多云情形写为
+\begin{equation}
+\Phi_j(t)=0
+\label{eq:event-root}
+\end{equation}
+并得到进入、离开协同全覆盖状态的连续端点。设导弹 $j$ 的有效时间集合为
+\begin{equation}
+I_j=\{t:\Phi_j(t)\le0,\ 0\le t\le t_j^{\rm hit}\}.
+\label{eq:single-interval}
+\end{equation}
+其有效时长为
+\begin{equation}
+T_j=\mu(I_j).
+\label{eq:union-duration}
+\end{equation}
+若最终方案恰好在每个有效时段都有一团烟幕独立完成全覆盖，则式\eqref{eq:collective-margin}退化为单云有效区间的并集；此时可按左端点排序并用扫描线合并。一般情形仍必须直接对 $\Phi_j$ 求根，不能用单云区间并集代替空间协同判定。
+
+具体地，若排序后区间为 $[a_1,b_1],\ldots,[a_m,b_m]$，扫描变量初始化为
+$(L,R)=(a_1,b_1)$。对第 $h$ 个区间执行
+\begin{equation}
+(L,R)\leftarrow
+\begin{cases}
+(L,\max\{R,b_h\}),&a_h\le R,\\
+(a_h,b_h),&a_h>R\quad\text{并先累计旧段 }R-L.
+\end{cases}
+\label{eq:interval-scan}
+\end{equation}
+最后再累计当前段长度。端点容差只用于合并数值上相邻的区间，不会把正间隙吞并。问题三中相邻窗口之间约 $3.49\times10^{-7}\,\mathrm s$ 与 $9.36\times10^{-6}\,\mathrm s$ 的微小间隙仍按严格定义保留；报告总时长则为三个闭区间测度之和。

@@ -1,0 +1,23 @@
+{
+  "source_id": "S009",
+  "url": "https://github.com/lugushiminchao/CUMCM-2025-A-Smoke-Screen",
+  "commit": "3019bfffd6d21a9c147505c6ff38e0b648abc1c8",
+  "license": "MIT",
+  "status": "quarantined_external_candidates",
+  "gravity_used_by_source": 9.8,
+  "q3": [
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":0.00298,"delay":3.61113},
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":3.70246,"delay":5.33749},
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":5.56948,"delay":6.04053}
+  ],
+  "q5": [
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":0.003,"delay":3.611},
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":3.702,"delay":5.337},
+    {"uav":"FY1","missile":"M1","heading_deg":179.64747891649884,"speed":139.99828,"release_time":5.569,"delay":6.041},
+    {"uav":"FY2","missile":"M2","heading_deg":293.6618167855297,"speed":140.0,"release_time":5.767995934019878,"delay":1.7598395271451424},
+    {"uav":"FY2","missile":"M2","heading_deg":293.6618167855297,"speed":140.0,"release_time":6.867995934019878,"delay":0.7598395271451424},
+    {"uav":"FY3","missile":"M2","heading_deg":86.80310596231972,"speed":133.4,"release_time":24.29,"delay":0.3},
+    {"uav":"FY4","missile":"M2","heading_deg":237.6055976407524,"speed":81.6,"release_time":12.54,"delay":11.86},
+    {"uav":"FY5","missile":"M3","heading_deg":116.37753910706417,"speed":140.0,"release_time":11.808152214609857,"delay":1.0403723078137124}
+  ]
+}

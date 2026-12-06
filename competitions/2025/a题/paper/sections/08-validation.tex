@@ -1,0 +1,206 @@
+\section{综合验证与敏感性分析}
+\label{sec:validation}
+
+\subsection{角向、高度与时间分辨率收敛}
+
+优化阶段为控制计算量使用较粗点集，所有最终候选均在三组逐级加密配置上重新计算：$(N_\alpha,N_z,\Delta t)=(72,5,0.04)$、$(180,7,0.02)$ 和 $(360,11,0.01)$。表\ref{tab:resolution}给出各问的中心结果。问题五按 M1、M2、M3 分别列出，因为三个时间轴的误差不应在求和后相互抵消。
+
+\begin{table}[H]
+\centering\small
+\caption{圆柱与时间分辨率加密下的遮蔽时长（s）}
+\label{tab:resolution}
+\begin{tabular}{cccc}
+\toprule
+场景 & 72×5，0.04 s & 180×7，0.02 s & 360×11，0.01 s\\ \midrule
+Q1--M1 & 1.370905 & 1.370905 & 1.370903\\
+Q2--M1 & 4.588005 & 4.587979 & 4.587979\\
+Q3--M1 & 7.610465 & 7.610412 & 7.610412\\
+Q4--M1 & 11.746345 & 11.746011 & 11.746011\\
+Q5--M1 & 7.609821 & 7.609770 & 7.609770\\
+Q5--M2 & 14.301512 & 14.296865 & 14.295733\\
+Q5--M3 & 7.973688 & 7.973091 & 7.973091\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由 180×7 加密到 360×11 后，最大单导弹变化为 Q5--M2 的 $1.1323\times10^{-3}\,\mathrm s$；其原因是空间协同状态的最坏目标点会随角向加密切换。其余场景的终层变化均小于 $3\times10^{-6}\,\mathrm s$。由最粗配置到最密配置，Q5--M2 变化 $5.779\times10^{-3}\,\mathrm s$，因此终版统一采用最密配置，不用中层数值替代。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.78\textwidth]{figures/resolution-convergence.png}
+\caption{Q1--Q4 相对最密圆柱点集的绝对变化}
+\label{fig:resolution}
+\end{figure}
+
+该检验说明报告到 $10^{-2}\,\mathrm s$ 是稳定的；表格保留六位小数主要用于工作簿复现和端点核对，不意味着物理模型具有微秒级精度。正文的六位小数均取自最密配置，三位小数用于结果性表述。
+
+为把“显示位数”与“可信位数”分离，定义相邻两层离散结果的后验差
+\begin{equation}
+e_h=\left|T(N_{\alpha,h},N_{z,h},\Delta t_h)-
+T(N_{\alpha,h-1},N_{z,h-1},\Delta t_{h-1})\right|.
+\label{eq:posterior-grid-error}
+\end{equation}
+终层最大 $e_h$ 为 $1.1323\times10^{-3}\,\mathrm s$。它略高于三位小数的一个末位单位，却远低于 $0.01\,\mathrm s$；因此六位数只用于在公式、JSON 和结果工作簿之间建立可追溯对应，物理解读不超过百分之一秒。
+
+角向离散与时间离散的作用不同：增加 $N_\alpha,N_z$ 会改变每个时刻的最坏目标点，而减小 $\Delta t$ 只改变变号区间的初始括定。端点最终由连续根求解确定，所以时间粗网格只要不漏掉短窗口，其误差不会等同于 $\Delta t$。固定步长复核专门用于检查是否存在这种漏检。
+
+\subsection{独立固定步长积分}
+
+事件求根的潜在风险是漏掉短区间或选择错误根。为此另写固定步长布尔积分：以 $0.01\,\mathrm s$ 遍历全部有效期，在每个时刻直接计算严格判据，不使用 Brent 根，也不复用区间端点。表\ref{tab:cross-method}列出两种方法的差异。
+
+\begin{table}[H]
+\centering\small
+\caption{连续事件求根与独立固定步长积分的交叉验证}
+\label{tab:cross-method}
+\begin{tabular}{cccc}
+\toprule
+场景 & 事件求根/s & 固定步长/s & 绝对差/ms\\ \midrule
+Q1--M1 & 1.370905 & 1.370000 & 0.905\\
+Q2--M1 & 4.588005 & 4.580000 & 8.005\\
+Q3--M1 & 7.610465 & 7.610000 & 0.465\\
+Q4--M1 & 11.746345 & 11.740000 & 6.345\\
+Q5--M1 & 7.609821 & 7.610000 & 0.179\\
+Q5--M2 & 14.301512 & 14.300000 & 1.512\\
+Q5--M3 & 7.973688 & 7.980000 & 6.312\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+最大差异为 $0.008005\,\mathrm s$，小于一个固定积分步长。图\ref{fig:crossmethod}显示误差没有随总时长单调扩大；其来源主要是每个区间的两个端点被 $0.01\,\mathrm s$ 网格向内或向外量化，而非事件求根产生系统性偏移。
+
+固定步长估计可写成
+\begin{equation}
+\widehat T_{\Delta t}=\Delta t\sum_{n=0}^{N}
+\ind\!\left\{\Phi_j(n\Delta t)\le0\right\}.
+\label{eq:fixed-grid-integral}
+\end{equation}
+单个连续区间的左右端点各自最多产生一个网格单元的量化偏差；多个区间的误差符号可能相反，故不能简单按总时长比例放大。表\ref{tab:cross-method}中所有差异均在一个步长内，且没有遗漏整段窗口，支持事件根的完整性。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.76\textwidth]{figures/cross-method-errors.png}
+\caption{各场景固定步长积分与事件求根的绝对差异}
+\label{fig:crossmethod}
+\end{figure}
+
+\subsection{遮蔽判据敏感性}
+
+严格全覆盖要求全部圆柱采样点被遮蔽。为判断这一选择对结论的影响，固定最终策略，另计算 95\% 点、90\% 点和仅中心点被遮蔽的时长。后三者不是替代答案，而是定义敏感性情景。
+
+\begin{table}[H]
+\centering\small
+\caption{不同遮蔽口径下的时长（s）}
+\label{tab:criterion}
+\begin{tabular}{ccccc}
+\toprule
+场景 & 全覆盖 & 95\% 点 & 90\% 点 & 中心点\\ \midrule
+Q1 & 1.370905 & 1.379003 & 1.383596 & 1.414642\\
+Q2 & 4.587979 & 4.598745 & 4.605574 & 4.636279\\
+Q3 & 7.610412 & 7.629913 & 7.641293 & 7.748772\\
+Q4 & 11.746011 & 12.002978 & 12.163142 & 12.939832\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+所有场景均满足“全覆盖 $\le$ 95\% 点 $\le$ 90\% 点 $\le$ 中心点”的逻辑顺序。Q1 中心点口径比全覆盖长 $0.043737\,\mathrm s$，Q4 则长 $1.197288\,\mathrm s$。多机窗口越多，单点近似造成的偏差越容易累积，因此本文坚持采用全覆盖作为主判据。图\ref{fig:criterion}直观展示这一差距。
+
+令 $K(t)$ 为被遮蔽目标采样点数，则不同口径分别要求
+\begin{equation}
+K(t)=N_P,\qquad K(t)\ge0.95N_P,\qquad
+K(t)\ge0.90N_P,\qquad q(P_c,t)\le0.
+\end{equation}
+这些集合按包含关系逐级放宽，故时长应单调不减。验证表满足该必要条件，也间接检查了判据实现中不等号方向和目标点计数是否正确。主结果选取最严格的第一种口径，避免用中心点代表具有明显空间尺度的圆柱目标。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.80\textwidth]{figures/criterion-sensitivity.png}
+\caption{严格全覆盖、部分点覆盖与中心点口径的定义敏感性}
+\label{fig:criterion}
+\end{figure}
+
+\subsection{物理参数情景}
+
+题面给出云团半径 $10\,\mathrm m$、下沉速度 $3\,\mathrm{m/s}$ 和有效期 $20\,\mathrm s$。为识别结论对这些理想参数的依赖，固定最终策略，不重新优化，分别改变重力、云团半径、下沉速度和寿命。表\ref{tab:parameter}列出 Q1 与 Q5 总量的结果。
+
+\begin{table}[H]
+\centering\small
+\caption{固定最终策略下的物理参数情景分析}
+\label{tab:parameter}
+\begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.18\textwidth}p{0.19\textwidth}p{0.23\textwidth}X}
+\toprule
+参数 & 取值 & Q1/s & Q5 总量/s & 解释\\ \midrule
+$g$/(m/s$^2$) & 9.8 / 9.80665 & 1.362068 / 1.370906 & 29.872299 / 29.879022 & 工程近似影响较小\\
+云团半径/m & 9 / 10 / 11 & 1.135011 / 1.370906 / 1.604303 & 25.541417 / 29.879022 / 31.544206 & 半径最敏感\\
+下沉速度/(m/s) & 2.5 / 3.0 / 3.5 & 1.011161 / 1.370906 / 1.633607 & 30.341342 / 29.879022 / 28.005576 & 影响方向与时段有关\\
+有效期/s & 18 / 20 / 22 & 1.370906 / 1.370906 / 1.370906 & 29.882320 / 29.879022 / 29.882320 & 差异处于粗复算离散量级\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+半径从 $10\,\mathrm m$ 减至 $9\,\mathrm m$ 时，Q5 总量下降约 $4.3376\,\mathrm s$，说明云团几何尺度是主要风险源。下沉速度的影响并非对所有问题同向：Q1 中更快下沉使云心更早进入有利高度，而 Q5 中过快下沉缩短若干后期窗口。图\ref{fig:parameters}只表示固定策略下的情景包络，不是置信区间，也不是每个情景重新优化后的最优值。
+
+对参数 $p$ 的中心差分弹性定义为
+\begin{equation}
+E_p=\frac{T(p_+)-T(p_-)}{p_+-p_-}\frac{p_0}{T(p_0)}.
+\label{eq:parameter-elasticity}
+\end{equation}
+以 Q5 总量计，半径从 9 m 到 11 m 的割线弹性约为 $1.004$，说明半径相对变化约 1\% 时，总时长相对变化也约 1\%；下沉速度在 2.5--3.5 m/s 上的割线弹性约为 $-0.235$。这些量只描述当前策略附近的情景响应，不把题面常数当作待估计随机变量。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\textwidth]{figures/q5-parameter-sensitivity.png}
+\caption{问题五总时长对云团半径和下沉速度的固定策略敏感性}
+\label{fig:parameters}
+\end{figure}
+
+\subsection{约束审计与失败模式}
+
+最终方案逐弹检查了速度上下界、非负投放时刻、非负引信延时、起爆高度、导弹到达时刻以及同机投放间隔。问题五最小同机投放间隔为 FY2 的 $1.101564\,\mathrm s$；最低起爆高度为 FY3 服务 M3 的 $656.178\,\mathrm m$；因此不存在贴近地面起爆或在导弹到达后才生效的方案。结果工作簿中的坐标由同一运动学公式生成，并与 JSON 结果逐项核对。
+
+约束审计不是只看优化器返回的“success”标记，而是从保存参数重新计算每条逻辑条件。表\ref{tab:constraint-audit-summary}汇总最终方案的最紧余量；布尔审计覆盖 Q1--Q5 全部计划，未发现失败项。
+
+\begin{table}[H]
+\centering\small
+\caption{最终方案的可行性审计摘要}
+\label{tab:constraint-audit-summary}
+\begin{tabularx}{\textwidth}{lccX}
+\toprule
+检查项 & 最紧对象 & 最紧值 & 判定\\ \midrule
+速度区间 $70\le v\le140$ & Q5--FY2 & $139.999432\,\mathrm{m/s}$ & 在闭区间内\\
+投放时刻 $r\ge0$ & Q3--FY1/1 & $0.002382\,\mathrm s$ & 非负\\
+引信延时 $\delta\ge0$ & Q5--FY5/1 & $0.006552\,\mathrm s$ & 非负\\
+起爆高度 $z^d\ge0$ & Q5--FY3/M3 & $656.178\,\mathrm m$ & 高于地面\\
+同机间隔 $\ge1\,\mathrm s$ & Q5--FY2/1--2 & $1.101564\,\mathrm s$ & 余量 $0.101564\,\mathrm s$\\
+起爆早于导弹到达 & 全部计划 & 最大起爆约 $24.573404\,\mathrm s$ & 早于最早到达时刻 $60.3665\,\mathrm s$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+搜索与复核阶段观察到四类典型失败。第一，若在零时长区域只使用严格布尔目标，所有候选得分相同，随机搜索可能错误地表现为“没有可行方案”；加入中心视线和最小几何裕度后可找到进入全覆盖区域的方向。第二，若把引信延时人为设为正下界，会排除问题四 FY3 和问题五 FY5 的近零延时高值区。第三，若先对每团烟幕取目标点最大值、再对烟团取最小值，就会漏掉不同烟团分别遮住圆柱不同部位的空间协同。第四，若按任务标签筛掉其他烟团，就会漏检跨导弹物理作用。本文逐项恢复题意约束，并用固定参数消融验证第三、第四项；最终结果统一由式\eqref{eq:collective-margin}决定。
+
+综合上述检验，数值端点误差远小于三位小数的报告精度；更主要的不确定性来自球形二值云团、无风和固定半径等建模假设，而非优化器输出的小数位。
+
+\subsection{证据链与复现顺序}
+
+最终结果遵循“参数文件—严格复算—验证表—论文与工作簿”的单向生成顺序。最佳已发现参数保存在 \texttt{EXP202-final-solutions.json}；验证程序从该文件重新构造每个烟幕弹，而不是读取论文中的手工数字；输出的分辨率、判据、参数、固定步长和约束表再被绘图脚本与正文使用。三个结果工作簿最后生成，坐标和时间均由同一参数计算，避免人工复制导致的漂移。
+
+复现时依次运行核心几何单元测试、最终方案严格复算、验证脚本和制图脚本即可。若任一步改变 $T_j$，须先更新实验登记，再同步更新正文、摘要和结果工作簿；不得只改其中一个载体。本文所列的关键数字均能在实验结果或验证 CSV 中找到同名字段，主要映射见表\ref{tab:evidence-map}。
+
+\begin{table}[H]
+\centering\small
+\caption{论文关键结论与机器可读证据的映射}
+\label{tab:evidence-map}
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+结论类别 & 机器可读证据 & 正文位置\\ \midrule
+五问终值与区间 & \texttt{experiments/results/EXP202-final-solutions.json} & 各问题结果小节\\
+网格收敛 & \texttt{experiments/validation-resolution.csv} & 表\ref{tab:resolution}\\
+固定步长交叉验证 & \texttt{experiments/validation-cross-method.csv} & 表\ref{tab:cross-method}\\
+判据与参数敏感性 & \texttt{validation-criteria.csv}、\texttt{validation-parameters.csv} & 表\ref{tab:criterion}、\ref{tab:parameter}\\
+可行性约束 & \texttt{experiments/validation-constraints.csv} & 表\ref{tab:constraint-audit-summary}\\
+提交结果表 & \texttt{supporting/results/result1--3.xlsx} & 问题三至五结尾\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+数值不确定性可分为三层：端点与点集离散误差由本节的收敛和交叉算法直接量化；随机优化误差由多起点和分阶段改进记录约束，但没有全局上界；题面理想化带来的结构误差只能通过参数情景和适用边界讨论。三者不可混为一个“误差百分比”。因此本文对固定策略的时长给出三位小数，而对优化结论统一使用“最佳已发现”表述。

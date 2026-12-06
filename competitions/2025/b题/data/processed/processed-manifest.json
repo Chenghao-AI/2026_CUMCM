@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "transformation": {
+    "script": "data/scripts/prepare_spectra.py",
+    "operation": "lossless long-form copy with additive QC flags",
+    "raw_values_changed": false,
+    "rows_removed": 0,
+    "reversible": true
+  },
+  "inputs": [
+    {
+      "source_file": "附件1.xlsx",
+      "sample": "SiC",
+      "incidence_deg": 10,
+      "row_count": 7469,
+      "first_point_zero_count": 1,
+      "outside_0_100_count": 0,
+      "sha256": "b42f8bdabe7497951284cd044386c3cdf9d349b5e8ef4baaa0336e65ff84c67b",
+      "wavenumber_min_cm1": 399.6747,
+      "wavenumber_max_cm1": 4000.122
+    },
+    {
+      "source_file": "附件2.xlsx",
+      "sample": "SiC",
+      "incidence_deg": 15,
+      "row_count": 7469,
+      "first_point_zero_count": 1,
+      "outside_0_100_count": 262,
+      "sha256": "24b3113e80d5ec5458ba4f447df9ed185578481e8b0081bdf0673689505e49d0",
+      "wavenumber_min_cm1": 399.6747,
+      "wavenumber_max_cm1": 4000.122
+    },
+    {
+      "source_file": "附件3.xlsx",
+      "sample": "Si",
+      "incidence_deg": 10,
+      "row_count": 7469,
+      "first_point_zero_count": 1,
+      "outside_0_100_count": 0,
+      "sha256": "79e9f66a00409f1d1130d9f4f3d76b4d5e5a1ccd3ac2d24dc0af8ecc583d0ec8",
+      "wavenumber_min_cm1": 399.6747,
+      "wavenumber_max_cm1": 4000.122
+    },
+    {
+      "source_file": "附件4.xlsx",
+      "sample": "Si",
+      "incidence_deg": 15,
+      "row_count": 7469,
+      "first_point_zero_count": 1,
+      "outside_0_100_count": 0,
+      "sha256": "9cf1400404c4560958da06685beb8c2e1e4df5918a6e13863663a54440ba12e3",
+      "wavenumber_min_cm1": 399.6747,
+      "wavenumber_max_cm1": 4000.122
+    }
+  ],
+  "output": {
+    "path": "data/processed/spectra-long.csv",
+    "sha256": "47dca19c99078d656253d24051313f42c51bb9765b37b993c093f3c5830dc8a9",
+    "row_count": 29876,
+    "series_count": 4,
+    "wavenumber_grid_equal": true,
+    "wavenumber_step_median_cm1": 0.4819999999999709,
+    "qc_any_count": 266
+  }
+}

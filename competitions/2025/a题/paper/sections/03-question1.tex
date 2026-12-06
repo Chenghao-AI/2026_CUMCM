@@ -1,0 +1,77 @@
+\section{问题一：固定投放策略的遮蔽时长}
+
+\subsection{已知参数与轨迹代入}
+
+FY1 初始位置为 $(17800,0,1800)\,\mathrm m$，以 $120\,\mathrm{m/s}$ 朝假目标原点作水平直线飞行，故 $\theta_1=180^\circ$、$\bm u_1=(-1,0,0)$。投放时刻 $r_{11}=1.5\,\mathrm s$，延时 $\delta_{11}=3.6\,\mathrm s$，起爆时刻为
+\[
+t^d_{11}=1.5+3.6=5.1\,\mathrm s.
+\]
+由式\eqref{eq:release-point}，投放点为
+\begin{align}
+\bm P^r_{11}
+&=(17800,0,1800)+120\times1.5(-1,0,0)\notag\\
+&=(17620,0,1800)\ \mathrm m.
+\end{align}
+由式\eqref{eq:detonation-point}，弹体在 $3.6\,\mathrm s$ 内继续向 $x$ 轴负方向运动 $432\,\mathrm m$，竖直下降
+\[
+\frac12g\delta_{11}^2=\frac12\times9.80665\times3.6^2=63.547092\,\mathrm m.
+\]
+于是
+\begin{equation}
+\bm P^d_{11}=(17188,0,1736.452908)\ \mathrm m.
+\label{eq:q1-detonation}
+\end{equation}
+起爆后的云心轨迹可具体写成
+\begin{equation}
+\bm C_{11}(t)=\left(17188,0,1736.452908-3(t-5.1)\right),
+\quad 5.1\le t\le25.1.
+\label{eq:q1-cloud}
+\end{equation}
+
+\subsection{遮蔽事件的求解}
+
+将式\eqref{eq:q1-cloud}、M1 的式\eqref{eq:missile-position}及目标点集代入式\eqref{eq:worst-margin}。先在 $[5.1,25.1]$ 上扫描 $\phi_{111}(t)$，得到唯一一段负值区间；再分别对进入和离开处求根。图\ref{fig:q1margin}显示，裕度在进入端由正变负，在离开端重新变正，区间内部最小值约为 $-2.85\,\mathrm m$。这说明云球并非只在边界处擦过圆柱投影，而是在中部形成了明确的全覆盖余量。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\textwidth]{figures/q1-margin.png}
+\caption{固定策略下最坏几何裕度随任务时间的变化}
+\label{fig:q1margin}
+\end{figure}
+
+表\ref{tab:q1-events}列出三个代表时刻。进入端的限制点位于圆柱下底面靠近 $y$ 正向的一侧，此时云心至该视线段恰为 $10\,\mathrm m$；区间中点的最坏距离降至 $7.1480\,\mathrm m$；离开端则由有限线段投影边界控制，说明只计算无限直线距离会错误延长遮蔽时间。
+
+\begin{table}[H]
+\centering\small
+\caption{问题一遮蔽区间的中间几何量}
+\label{tab:q1-events}
+\begin{tabular}{cccccc}
+\toprule
+时刻/s & 状态 & 最坏目标点 $(x,y,z)$/m & 最短距离/m & $s^*$ & 裕度/m\\ \midrule
+8.047622 & 进入 & $(1.336,206.871,0)$ & 10.0000 & 0.023230 & $0$\\
+8.733073 & 区间中部 & $(1.929,206.729,0)$ & 7.1480 & 0.011752 & $-2.8520$\\
+9.418525 & 离开 & $(7.000,200.000,0)$ & 4.6740 & $\approx0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由连续端点直接相减，得到
+\begin{equation}
+T_1^{(1)}=9.418524780-8.047622139
+=\boxed{1.370902641\ \mathrm s}.
+\label{eq:q1-answer}
+\end{equation}
+固定步长 $0.01\,\mathrm s$ 布尔积分给出 $1.3700\,\mathrm s$，与式\eqref{eq:q1-answer}相差 $0.000905\,\mathrm s$；差异量级不超过一个时间步长，支持事件求根结果。
+
+\subsection{本问结论}
+
+在题给固定投放策略和标准重力假设下，烟幕弹对 M1 的严格全遮蔽区间为
+\[
+\boxed{[8.047622,9.418525]\ \mathrm s},
+\]
+有效遮蔽时长为
+\[
+\boxed{1.370903\ \mathrm s}.
+\]
+该数值是圆柱采样加密后的连续时间结果，不是固定步长计数值；其对重力常数和目标采样密度的变化将在第\ref{sec:validation}节统一分析。
+

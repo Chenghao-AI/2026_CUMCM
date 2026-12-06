@@ -1,0 +1,672 @@
+{
+  "experiment_id": "EXP007",
+  "method": "dynamic refractive-index minima sequence with Theil-Sen order regression",
+  "fit_band_cm1": [
+    1500.0,
+    4000.0
+  ],
+  "results": [
+    {
+      "window_points": 61,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1713.925,
+        1950.162,
+        2197.006,
+        2451.563,
+        2706.603,
+        2962.125,
+        3215.718,
+        3465.455,
+        3720.012,
+        3978.909
+      ],
+      "thickness_um": 7.495578177889134,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1712.479,
+        1948.716,
+        2198.934,
+        2450.117,
+        2704.675,
+        2960.678,
+        3217.647,
+        3467.865,
+        3720.977,
+        3971.677
+      ],
+      "thickness_um": 7.485190370696199,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1711.996,
+        1950.162,
+        2197.488,
+        2449.635,
+        2705.157,
+        2963.089,
+        3216.683,
+        3467.865,
+        3722.423,
+        3976.498
+      ],
+      "thickness_um": 7.48556068679908,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1713.925,
+        1950.162,
+        2197.006,
+        2451.563,
+        2706.603,
+        2962.125,
+        3215.718,
+        3465.455,
+        3720.012,
+        3978.909
+      ],
+      "thickness_um": 7.513211436162998,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1712.479,
+        1948.716,
+        2198.934,
+        2450.117,
+        2704.675,
+        2960.678,
+        3217.647,
+        3467.865,
+        3720.977,
+        3971.677
+      ],
+      "thickness_um": 7.502805828879098,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1711.996,
+        1950.162,
+        2197.488,
+        2449.635,
+        2705.157,
+        2963.089,
+        3216.683,
+        3467.865,
+        3722.423,
+        3976.498
+      ],
+      "thickness_um": 7.503160312145363,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1713.925,
+        1950.162,
+        2197.006,
+        2451.563,
+        2706.603,
+        2962.125,
+        3215.718,
+        3465.455,
+        3720.012,
+        3978.909
+      ],
+      "thickness_um": 7.479725135991589,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1712.479,
+        1948.716,
+        2198.934,
+        2450.117,
+        2704.675,
+        2960.678,
+        3217.647,
+        3467.865,
+        3720.977,
+        3971.677
+      ],
+      "thickness_um": 7.470501002905819,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1711.996,
+        1950.162,
+        2197.488,
+        2449.635,
+        2705.157,
+        2963.089,
+        3216.683,
+        3467.865,
+        3722.423,
+        3976.498
+      ],
+      "thickness_um": 7.470884575808102,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1713.925,
+        1950.162,
+        2197.006,
+        2451.563,
+        2706.603,
+        2962.125,
+        3215.718,
+        3465.455,
+        3720.012,
+        3978.909
+      ],
+      "thickness_um": 7.571646448423896,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1712.479,
+        1948.716,
+        2198.934,
+        2450.117,
+        2704.675,
+        2960.678,
+        3217.647,
+        3467.865,
+        3720.977,
+        3971.677
+      ],
+      "thickness_um": 7.561153063921309,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1711.996,
+        1950.162,
+        2197.488,
+        2449.635,
+        2705.157,
+        2963.089,
+        3216.683,
+        3467.865,
+        3722.423,
+        3976.498
+      ],
+      "thickness_um": 7.561527521366529,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1713.925,
+        1950.162,
+        2197.006,
+        2451.563,
+        2706.603,
+        2962.125,
+        3215.718,
+        3465.455,
+        3720.012,
+        3978.909
+      ],
+      "thickness_um": 7.421757353938519,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1712.479,
+        1948.716,
+        2198.934,
+        2450.117,
+        2704.675,
+        2960.678,
+        3217.647,
+        3467.865,
+        3720.977,
+        3971.677
+      ],
+      "thickness_um": 7.411472000158315,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 10,
+      "minima_cm1": [
+        1711.996,
+        1950.162,
+        2197.488,
+        2449.635,
+        2705.157,
+        2963.089,
+        3216.683,
+        3467.865,
+        3722.423,
+        3976.498
+      ],
+      "thickness_um": 7.411838308433127,
+      "series_id": "SiC_10deg",
+      "angle_deg": 10.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1731.763,
+        1968.965,
+        2219.183,
+        2475.187,
+        2734.566,
+        2989.124,
+        3247.538,
+        3501.131,
+        3774.009
+      ],
+      "thickness_um": 7.4002183605604,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1730.317,
+        1968.965,
+        2218.701,
+        2474.705,
+        2731.191,
+        2988.641,
+        3246.574,
+        3496.792,
+        3765.331
+      ],
+      "thickness_um": 7.420723641045293,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1728.87,
+        1969.447,
+        2220.629,
+        2474.223,
+        2733.119,
+        2990.088,
+        3245.127,
+        3499.685,
+        3755.207
+      ],
+      "thickness_um": 7.436653443562903,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "fitted_anchor",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1731.763,
+        1968.965,
+        2219.183,
+        2475.187,
+        2734.566,
+        2989.124,
+        3247.538,
+        3501.131,
+        3774.009
+      ],
+      "thickness_um": 7.421418192241349,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1730.317,
+        1968.965,
+        2218.701,
+        2474.705,
+        2731.191,
+        2988.641,
+        3246.574,
+        3496.792,
+        3765.331
+      ],
+      "thickness_um": 7.439907394141117,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1728.87,
+        1969.447,
+        2220.629,
+        2474.223,
+        2733.119,
+        2990.088,
+        3245.127,
+        3499.685,
+        3755.207
+      ],
+      "thickness_um": 7.45390567556172,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "zero_plasma",
+      "plasma_cm1": 0.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1731.763,
+        1968.965,
+        2219.183,
+        2475.187,
+        2734.566,
+        2989.124,
+        3247.538,
+        3501.131,
+        3774.009
+      ],
+      "thickness_um": 7.386843189593918,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1730.317,
+        1968.965,
+        2218.701,
+        2474.705,
+        2731.191,
+        2988.641,
+        3246.574,
+        3496.792,
+        3765.331
+      ],
+      "thickness_um": 7.404856591802945,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1728.87,
+        1969.447,
+        2220.629,
+        2474.223,
+        2733.119,
+        2990.088,
+        3245.127,
+        3499.685,
+        3755.207
+      ],
+      "thickness_um": 7.422099207314214,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "upper_plasma",
+      "plasma_cm1": 700.0,
+      "eps_inf": 6.56
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1731.763,
+        1968.965,
+        2219.183,
+        2475.187,
+        2734.566,
+        2989.124,
+        3247.538,
+        3501.131,
+        3774.009
+      ],
+      "thickness_um": 7.47575788953077,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1730.317,
+        1968.965,
+        2218.701,
+        2474.705,
+        2731.191,
+        2988.641,
+        3246.574,
+        3496.792,
+        3765.331
+      ],
+      "thickness_um": 7.4963997622950345,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1728.87,
+        1969.447,
+        2220.629,
+        2474.223,
+        2733.119,
+        2990.088,
+        3245.127,
+        3499.685,
+        3755.207
+      ],
+      "thickness_um": 7.512539934378596,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x0.98",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.4288
+    },
+    {
+      "window_points": 61,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1731.763,
+        1968.965,
+        2219.183,
+        2475.187,
+        2734.566,
+        2989.124,
+        3247.538,
+        3501.131,
+        3774.009
+      ],
+      "thickness_um": 7.3269233153391,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    },
+    {
+      "window_points": 101,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1730.317,
+        1968.965,
+        2218.701,
+        2474.705,
+        2731.191,
+        2988.641,
+        3246.574,
+        3496.792,
+        3765.331
+      ],
+      "thickness_um": 7.347293937809939,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    },
+    {
+      "window_points": 151,
+      "minimum_count": 9,
+      "minima_cm1": [
+        1728.87,
+        1969.447,
+        2220.629,
+        2474.223,
+        2733.119,
+        2990.088,
+        3245.127,
+        3499.685,
+        3755.207
+      ],
+      "thickness_um": 7.363021022110007,
+      "series_id": "SiC_15deg",
+      "angle_deg": 15.0,
+      "scenario": "eps_inf_x1.02",
+      "plasma_cm1": 517.2844199414124,
+      "eps_inf": 6.691199999999999
+    }
+  ],
+  "summary": {
+    "central_median_um": 7.460921907129551,
+    "central_range_um": [
+      7.4002183605604,
+      7.495578177889134
+    ],
+    "all_optical_scenarios_range_um": [
+      7.3269233153391,
+      7.571646448423896
+    ],
+    "full_spectrum_m1_um": 7.4339890197015155,
+    "difference_central_minus_m1_um": 0.026932887428035457
+  },
+  "limitations": [
+    "Peak locations are independent of amplitude fitting, but refractive-index anchors overlap with EXP001.",
+    "Window and optical scenarios are treated as a robustness grid, not repeated random samples."
+  ]
+}

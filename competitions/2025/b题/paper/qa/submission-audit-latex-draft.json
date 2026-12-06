@@ -1,0 +1,21 @@
+{
+  "project": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2025\\b题",
+  "report": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2025\\b题\\paper\\2025年B题-碳化硅外延层厚度的确定.pdf",
+  "profile": "cumcm-2026",
+  "latex_source_count": 1,
+  "source_file_count": 10,
+  "registered_experiment_count": 8,
+  "support_file_count": 31,
+  "errors": [
+    "electronic paper page 1 is not the abstract page"
+  ],
+  "warnings": [
+    "paper does not explicitly state that complete runnable source code is included",
+    "paper appendix does not list program file: models/src/dynamic_extrema.py",
+    "paper appendix does not list program file: models/src/multibeam_diagnostics.py",
+    "paper appendix does not list program file: models/src/partial_coherence.py",
+    "paper appendix does not list program file: models/src/seed_robustness.py",
+    "paper appendix does not list program file: models/src/si_convergence_model.py",
+    "paper appendix does not list program file: models/src/validate_models.py"
+  ]
+}

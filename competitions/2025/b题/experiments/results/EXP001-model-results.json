@@ -1,0 +1,146 @@
+{
+  "experiment_id": "EXP001",
+  "seed": 20250902,
+  "fit_band_cm1": [
+    1500.0,
+    4000.0
+  ],
+  "phase_baseline": {
+    "SiC_10deg": {
+      "period_fft_cm1": 252.7068159999847,
+      "period_hilbert_cm1": 248.87757360397367,
+      "thickness_fft_um": 7.742862886191905,
+      "thickness_hilbert_um": 7.861994949402573,
+      "reference_index": 2.5612496949731396
+    },
+    "SiC_15deg": {
+      "period_fft_cm1": 254.74477419353298,
+      "period_hilbert_cm1": 251.44393811833697,
+      "thickness_fft_um": 7.702675361893274,
+      "thickness_hilbert_um": 7.80379240969458,
+      "reference_index": 2.5612496949731396
+    },
+    "Si_10deg": {
+      "period_fft_cm1": 426.8696216215958,
+      "period_hilbert_cm1": 429.86169666281955,
+      "thickness_fft_um": 3.4283242310895927,
+      "thickness_hilbert_um": 3.4044611992244582,
+      "reference_index": 3.421
+    },
+    "Si_15deg": {
+      "period_fft_cm1": 429.77349659861346,
+      "period_hilbert_cm1": 432.8270075238799,
+      "thickness_fft_um": 3.410544997422195,
+      "thickness_hilbert_um": 3.386484261308895,
+      "reference_index": 3.421
+    }
+  },
+  "fits": [
+    {
+      "sample": "SiC",
+      "model": "double_beam",
+      "parameters": {
+        "thickness_um": 7.4339890197015155,
+        "epi_plasma_cm1": 517.2844199414124,
+        "sub_plasma_cm1": 1272.8577692969263,
+        "plasma_damping_cm1": 749.3602246902177
+      },
+      "nuisance": {
+        "SiC_10deg": {
+          "scale": 0.9378811443687094,
+          "offset": 0.007319652687784866,
+          "linear_baseline": 0.0009803792647063029
+        },
+        "SiC_15deg": {
+          "scale": 0.8276930261499735,
+          "offset": 0.03521437585212469,
+          "linear_baseline": 0.007968883476646284
+        }
+      },
+      "n": 10370,
+      "rss": 0.024523539585845806,
+      "rmse": 0.001537808293552541,
+      "descriptive_bic_from_rss": -134248.74834810544,
+      "robust_loss": 1.5728321124999563e-06,
+      "ric": -138478.03406855382
+    },
+    {
+      "sample": "SiC",
+      "model": "multibeam",
+      "parameters": {
+        "thickness_um": 7.434989019701516,
+        "epi_plasma_cm1": 517.2844199414124,
+        "sub_plasma_cm1": 1272.8577692969263,
+        "plasma_damping_cm1": 749.3602246902177
+      },
+      "nuisance": {
+        "SiC_10deg": {
+          "scale": 0.9395647923225051,
+          "offset": 0.007019140705903854,
+          "linear_baseline": 0.0009321299140243942
+        },
+        "SiC_15deg": {
+          "scale": 0.8261773774021002,
+          "offset": 0.035487575839961996,
+          "linear_baseline": 0.008009188007282538
+        }
+      },
+      "n": 10370,
+      "rss": 0.024500258990792237,
+      "rmse": 0.0015370781870215884,
+      "descriptive_bic_from_rss": -134258.59743348285,
+      "robust_loss": 1.5663931926811003e-06,
+      "ric": -138520.57430422882
+    },
+    {
+      "sample": "Si",
+      "model": "double_beam",
+      "parameters": {
+        "thickness_um": 3.412
+      },
+      "nuisance": {
+        "Si_10deg": {
+          "scale": 0.04495637269227189,
+          "offset": 0.2620354955810531,
+          "linear_baseline": -0.0009432733368714935
+        },
+        "Si_15deg": {
+          "scale": 0.04671521384227142,
+          "offset": 0.28803641197357505,
+          "linear_baseline": 0.00229199066350394
+        }
+      },
+      "n": 10370,
+      "rss": 5.64180397744534,
+      "rmse": 0.023324890743604644,
+      "descriptive_bic_from_rss": -77881.05094098076,
+      "robust_loss": 0.0002309280898616276,
+      "ric": -86767.47479818264
+    },
+    {
+      "sample": "Si",
+      "model": "multibeam",
+      "parameters": {
+        "thickness_um": 3.4010000000000002
+      },
+      "nuisance": {
+        "Si_10deg": {
+          "scale": 0.052501641184697176,
+          "offset": 0.2571323661230943,
+          "linear_baseline": 0.0005659882073275733
+        },
+        "Si_15deg": {
+          "scale": 0.05580932272679437,
+          "offset": 0.282180240368106,
+          "linear_baseline": 0.0038882101187710807
+        }
+      },
+      "n": 10370,
+      "rss": 5.893745779399131,
+      "rmse": 0.023840003857683045,
+      "descriptive_bic_from_rss": -77428.00759675757,
+      "robust_loss": 0.00020315229810069513,
+      "ric": -88096.39473710087
+    }
+  ]
+}

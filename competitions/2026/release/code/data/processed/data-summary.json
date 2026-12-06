@@ -1,0 +1,46 @@
+{
+  "environment": {
+    "rows": 241,
+    "time_range_s": [
+      0.0,
+      14400.0
+    ],
+    "time_step_s": {
+      "min": 60.0,
+      "max": 60.0
+    },
+    "temperature_c_range": [
+      28.0,
+      50.246
+    ],
+    "moisture_range": [
+      0.01963,
+      0.05025
+    ],
+    "missing": 0
+  },
+  "radius": {
+    "rows": 145,
+    "time_range_s": [
+      0.0,
+      259200.0
+    ],
+    "time_step_s": {
+      "min": 1800.0,
+      "max": 1800.0
+    },
+    "radius_cm_range": [
+      1.198,
+      2.0
+    ],
+    "relative_shrinkage": 0.401,
+    "negative_steps": 52,
+    "zero_steps": 92,
+    "positive_steps": 0,
+    "missing": 0
+  },
+  "processing": {
+    "environment": "raw observations retained; shape-preserving PCHIP; last observation held after 14400 s",
+    "radius": "raw observations retained; cumulative-min guard then shape-preserving PCHIP; last radius held after final observation"
+  }
+}

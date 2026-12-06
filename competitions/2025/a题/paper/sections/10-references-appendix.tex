@@ -1,0 +1,69 @@
+\begin{thebibliography}{99}
+\bibitem{CUMCMProblem2025} 全国大学生数学建模竞赛组委会. 2025 年高教社杯全国大学生数学建模竞赛 A 题：烟幕干扰弹的投放策略[EB/OL]. 2025.
+\bibitem{Xu2020Smoke} 徐路程, 郝雪颖, 肖凯涛, 等. 爆炸型烟幕弹遮蔽效能仿真研究[J]. 兵工学报, 2020, 41(7):1299--1306. DOI:10.3969/j.issn.1000-1093.2020.07.006.
+\bibitem{StornPrice1997} Storn R, Price K. Differential Evolution---A Simple and Efficient Heuristic for Global Optimization over Continuous Spaces[J]. Journal of Global Optimization, 1997, 11(4):341--359. DOI:10.1023/A:1008202821328.
+\bibitem{SciPyDE} SciPy Developers. scipy.optimize.differential\_evolution[EB/OL]. \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.differential_evolution.html}, 2026-09-04.
+\bibitem{NISTGravity} National Institute of Standards and Technology. Guide to the SI, Appendix B.8: standard acceleration of free fall[EB/OL]. \url{https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8}, 2026-09-04.
+\bibitem{CUMCMFormat2025} 全国大学生数学建模竞赛组委会. 2025 年全国大学生数学建模竞赛论文格式规范（2025 年修订稿）[EB/OL]. 2025.
+\bibitem{CUMCMAI2025} 全国大学生数学建模竞赛组委会. 全国大学生数学建模竞赛人工智能工具使用规定（2025 年试行）[EB/OL]. 2025.
+\bibitem{OpenAICodex} OpenAI. OpenAI Codex[EB/OL]. \url{https://openai.com/codex/}, 2026-09-04.
+\end{thebibliography}
+
+\appendix
+\clearpage
+\section*{附录 A\quad 支撑材料目录}
+\addcontentsline{toc}{section}{附录 A\quad 支撑材料目录}
+
+随文支撑材料按“入口说明—模型程序—实验结果—验证证据—题定工作簿”组织。表\ref{tab:appendix-files}给出复现所需的主要文件；附录 B--E 给出完整、可运行的核心源程序代码，完整相对路径、文件大小和 SHA-256 校验值另见清单文件。原始题目文件保持只读，所有派生数据均位于项目目录内。
+
+\begingroup
+\urlstyle{tt}\small
+\begin{longtable}{p{.34\textwidth}p{.58\textwidth}}
+\caption{支撑材料主要文件及用途}\label{tab:appendix-files}\\
+\toprule
+相对路径 & 内容与复现用途\\ \midrule
+\endfirsthead
+\toprule
+相对路径 & 内容与复现用途\\ \midrule
+\endhead
+\path{supporting/README.md} & 运行环境、程序顺序、输入输出及复现命令。\\
+\path{models/src/smoke_geometry.py} & 导弹、无人机、弹体和烟团运动学；有限视线段判定；单云与多云空间协同裕度；连续事件求根。\\
+\path{models/src/optimize_strategies.py} & 问题一至四的候选生成、差分进化和结果记录。\\
+\path{models/src/run_models.py} & 问题一至五的统一运行入口与阶段调度。\\
+\path{models/src/refine_candidates.py} & 候选解的连续参数精修与可行域投影。\\
+\path{models/src/probe_q5_extra_bombs.py} & 问题五剩余投放容量的边际增益探测。\\
+\path{models/src/augment_q5_solution.py} & 问题五候选方案的容量增广与去重。\\
+\path{models/src/refine_q5_joint.py} & 同一无人机航向、速度及多次投放时序的联合精修。\\
+\path{models/src/optimize_q5_collective.py} & 问题五全部烟团对全部导弹的协同评价、坐标块搜索与任务标签生成。\\
+\path{models/src/finalize_solutions.py} & 从已验证实验中选择终版参数并生成唯一数值源。\\
+\path{models/src/validate_models.py} & 分辨率、判据、参数、固定步长积分、约束和多起点复核。\\
+\path{models/src/make_paper_figures.py} & 仅从登记实验和终版 JSON 生成正文图件。\\
+\path{experiments/results/EXP202-final-solutions.json} & 摘要、正文、图表和结果工作簿共同使用的终版数值源。\\
+\path{experiments/validation-*.csv} & 网格加密、判据敏感性、参数敏感性、独立积分及约束审计明细。\\
+\path{supporting/results/result1.xlsx} & 问题三三枚烟幕干扰弹投放策略。\\
+\path{supporting/results/result2.xlsx} & 问题四三架无人机投放策略。\\
+\path{supporting/results/result3.xlsx} & 问题五五架无人机多弹投放策略。\\
+\path{supporting-materials-manifest.csv} & 支撑材料逐文件相对路径、字节数与 SHA-256。\\
+\path{AI工具使用详情.pdf} & 人工智能工具名称、版本、使用环节、采纳情况及人工复核事项。\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section*{附录 B\quad 核心几何与协同遮蔽程序}
+\addcontentsline{toc}{section}{附录 B\quad 核心几何与协同遮蔽程序}
+\lstset{language=Python,numbers=left,numberstyle=\tiny,stepnumber=1,numbersep=6pt,
+  basicstyle=\ttfamily\fontsize{7.2pt}{8.6pt}\selectfont,breaklines=true,
+  breakatwhitespace=false,showstringspaces=false,frame=single,columns=fullflexible}
+\lstinputlisting[caption={运动学、有限视线段与多烟团空间协同判定程序}]{../models/src/smoke_geometry.py}
+
+\section*{附录 C\quad 问题五协同优化程序}
+\addcontentsline{toc}{section}{附录 C\quad 问题五协同优化程序}
+\lstinputlisting[caption={问题五全部烟团—全部导弹联合评价与坐标块优化程序}]{../models/src/optimize_q5_collective.py}
+
+\section*{附录 D\quad 终版结果生成程序}
+\addcontentsline{toc}{section}{附录 D\quad 终版结果生成程序}
+\lstinputlisting[caption={终版参数选择与统一结果源生成程序}]{../models/src/finalize_solutions.py}
+
+\section*{附录 E\quad 验证与敏感性程序}
+\addcontentsline{toc}{section}{附录 E\quad 验证与敏感性程序}
+\lstinputlisting[caption={分辨率、独立积分、参数与约束审计程序}]{../models/src/validate_models.py}

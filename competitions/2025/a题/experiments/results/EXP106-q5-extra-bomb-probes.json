@@ -1,0 +1,520 @@
+{
+  "restriction": "Current heading and speed fixed per UAV; one extra bomb optimized independently.",
+  "probes": {
+    "FY2-M1": {
+      "capacity_remaining_before": 1,
+      "baseline_seconds": 7.609769026815436,
+      "total_with_candidate_seconds": 7.609769026815436,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY2",
+        "missile": "M1",
+        "heading_deg": 293.6680272033877,
+        "speed": 139.99976788590044,
+        "release_time": 14.916432553451365,
+        "delay": 16.79895084800061,
+        "detonation_time": 31.715383401451977,
+        "release_position": [
+          12838.319191357125,
+          -512.6436393361728,
+          1400.0
+        ],
+        "detonation_position": [
+          13782.437889985602,
+          -2666.671177208493,
+          16.25839619925341
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          5.198698576870249,
+          9.014233330575836
+        ],
+        [
+          9.014234273357925,
+          12.808468546467774
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251071
+    },
+    "FY2-M2": {
+      "capacity_remaining_before": 1,
+      "baseline_seconds": 13.945651270996544,
+      "total_with_candidate_seconds": 13.945651270996544,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY2",
+        "missile": "M2",
+        "heading_deg": 293.6680272033877,
+        "speed": 139.99976788590044,
+        "release_time": 42.038693171249975,
+        "delay": 8.858301829428457,
+        "detonation_time": 50.89699500067843,
+        "release_position": [
+          14362.618752087496,
+          -3990.366551242988,
+          1400.0
+        ],
+        "detonation_position": [
+          14860.464627757385,
+          -5126.212846170664,
+          1015.2384834987711
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          9.08762959590633,
+          13.018117449561542
+        ],
+        [
+          13.269913482529839,
+          17.11309381679873
+        ],
+        [
+          24.160470690726843,
+          27.449029931043142
+        ],
+        [
+          28.26048869598235,
+          31.14391253873849
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251072
+    },
+    "FY2-M3": {
+      "capacity_remaining_before": 1,
+      "baseline_seconds": 3.7600911413907507,
+      "total_with_candidate_seconds": 4.769432206334416,
+      "marginal_seconds": 1.0093410649436656,
+      "candidate": {
+        "uav": "FY2",
+        "missile": "M3",
+        "heading_deg": 293.6680272033877,
+        "speed": 139.99976788590044,
+        "release_time": 11.271733754395758,
+        "delay": 2.8966454803310855,
+        "detonation_time": 14.168379234726842,
+        "release_position": [
+          12633.483287127623,
+          -45.306026919124406,
+          1400.0
+        ],
+        "detonation_position": [
+          12796.277808405941,
+          -416.7253011667874,
+          1358.858381714756
+        ],
+        "intervals": [
+          [
+            14.168379234726842,
+            17.45385611749483
+          ]
+        ],
+        "individual_duration": 3.2854768827679877
+      },
+      "combined_intervals": [
+        [
+          12.684423911160414,
+          17.45385611749483
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251073
+    },
+    "FY3-M1": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 7.609769026815436,
+      "total_with_candidate_seconds": 7.609769026815436,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY3",
+        "missile": "M1",
+        "heading_deg": 86.97917990738117,
+        "speed": 133.39038722981618,
+        "release_time": 45.59014811055795,
+        "delay": 6.605123606497428,
+        "detonation_time": 52.19527171705538,
+        "release_position": [
+          6320.476760696255,
+          3072.837263518065,
+          700.0
+        ],
+        "detonation_position": [
+          6366.907595100991,
+          3952.672983077641,
+          486.0794145377881
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          5.198698576870249,
+          9.014233330575836
+        ],
+        [
+          9.014234273357925,
+          12.808468546467774
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251081
+    },
+    "FY3-M2": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 13.945651270996544,
+      "total_with_candidate_seconds": 13.945651270996544,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY3",
+        "missile": "M2",
+        "heading_deg": 86.97917990738117,
+        "speed": 133.39038722981618,
+        "release_time": 45.96105106954928,
+        "delay": 5.562161206919822,
+        "detonation_time": 51.5232122764691,
+        "release_position": [
+          6323.084029673359,
+          3122.2434050609572,
+          700.0
+        ],
+        "detonation_position": [
+          6362.1833412557935,
+          3863.1512819374275,
+          548.3027096263625
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          9.08762959590633,
+          13.018117449561542
+        ],
+        [
+          13.269913482529839,
+          17.11309381679873
+        ],
+        [
+          24.160470690726843,
+          27.449029931043142
+        ],
+        [
+          28.26048869598235,
+          31.14391253873849
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251082
+    },
+    "FY3-M3": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 3.7600911413907507,
+      "total_with_candidate_seconds": 6.744805710867391,
+      "marginal_seconds": 2.9847145694766404,
+      "candidate": {
+        "uav": "FY3",
+        "missile": "M3",
+        "heading_deg": 86.97917990738117,
+        "speed": 133.39038722981618,
+        "release_time": 18.659349079971474,
+        "delay": 2.9924639928333887,
+        "detonation_time": 21.651813072804863,
+        "release_position": [
+          6131.166227741758,
+          -514.4807573108037,
+          700.0
+        ],
+        "detonation_position": [
+          6152.201806845334,
+          -115.86948714460414,
+          656.0915054873302
+        ],
+        "intervals": [
+          [
+            21.65227832662693,
+            24.636992896103433
+          ]
+        ],
+        "individual_duration": 2.984714569476502
+      },
+      "combined_intervals": [
+        [
+          12.684423911160414,
+          16.444515052551164
+        ],
+        [
+          21.652278326626945,
+          24.636992896103585
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251083
+    },
+    "FY4-M1": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 7.609769026815436,
+      "total_with_candidate_seconds": 7.609769026815436,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY4",
+        "missile": "M1",
+        "heading_deg": 237.5497686708474,
+        "speed": 81.51595354095777,
+        "release_time": 21.665927008186806,
+        "delay": 2.1585464152513953,
+        "detonation_time": 23.8244734234382,
+        "release_position": [
+          10052.359318047453,
+          509.646888031725,
+          1800.0
+        ],
+        "detonation_position": [
+          9957.947184368513,
+          361.1650637330331,
+          1777.153826880972
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          5.198698576870249,
+          9.014233330575836
+        ],
+        [
+          9.014234273357925,
+          12.808468546467774
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251091
+    },
+    "FY4-M2": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 13.945651270996544,
+      "total_with_candidate_seconds": 13.945651270996544,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY4",
+        "missile": "M2",
+        "heading_deg": 237.5497686708474,
+        "speed": 81.51595354095777,
+        "release_time": 22.76362489967518,
+        "delay": 6.005687631326916,
+        "detonation_time": 28.769312531002093,
+        "release_position": [
+          10004.347378467168,
+          434.1385810037111,
+          1800.0
+        ],
+        "detonation_position": [
+          9741.66607614421,
+          21.02008173639024,
+          1623.145481723091
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          9.08762959590633,
+          13.018117449561542
+        ],
+        [
+          13.269913482529839,
+          17.11309381679873
+        ],
+        [
+          24.160470690726843,
+          27.449029931043142
+        ],
+        [
+          28.26048869598235,
+          31.14391253873849
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251092
+    },
+    "FY4-M3": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 3.7600911413907507,
+      "total_with_candidate_seconds": 3.7600911413907507,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY4",
+        "missile": "M3",
+        "heading_deg": 237.5497686708474,
+        "speed": 81.51595354095777,
+        "release_time": 15.372013580505286,
+        "delay": 12.621158864629072,
+        "detonation_time": 27.993172445134356,
+        "release_position": [
+          10327.647257977495,
+          942.5918277917283,
+          1800.0
+        ],
+        "detonation_position": [
+          9775.61347751709,
+          74.4091101338006,
+          1018.931458287734
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          12.684423911160414,
+          16.444515052551164
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251093
+    },
+    "FY5-M1": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 7.609769026815436,
+      "total_with_candidate_seconds": 7.609769026815436,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY5",
+        "missile": "M1",
+        "heading_deg": 114.6965054789892,
+        "speed": 139.93431285965585,
+        "release_time": 6.75920805369698,
+        "delay": 1.2940044482436068,
+        "detonation_time": 8.053212501940587,
+        "release_position": [
+          12604.814872093793,
+          -1140.6678563666694,
+          1300.0
+        ],
+        "detonation_position": [
+          12529.159364920783,
+          -976.1545572425151,
+          1291.7896396528586
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          5.198698576870249,
+          9.014233330575836
+        ],
+        [
+          9.014234273357925,
+          12.808468546467774
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251101
+    },
+    "FY5-M2": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 13.945651270996544,
+      "total_with_candidate_seconds": 13.945651270996544,
+      "marginal_seconds": 0.0,
+      "candidate": {
+        "uav": "FY5",
+        "missile": "M2",
+        "heading_deg": 114.6965054789892,
+        "speed": 139.93431285965585,
+        "release_time": 38.157284018206056,
+        "delay": 13.038129076571686,
+        "detonation_time": 51.19541309477774,
+        "release_position": [
+          10769.08906405972,
+          2851.1275892234617,
+          1300.0
+        ],
+        "detonation_position": [
+          10006.799360021916,
+          4508.730568645034,
+          466.4700058023716
+        ],
+        "intervals": [],
+        "individual_duration": 0.0
+      },
+      "combined_intervals": [
+        [
+          9.08762959590633,
+          13.018117449561542
+        ],
+        [
+          13.269913482529839,
+          17.11309381679873
+        ],
+        [
+          24.160470690726843,
+          27.449029931043142
+        ],
+        [
+          28.26048869598235,
+          31.14391253873849
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251102
+    },
+    "FY5-M3": {
+      "capacity_remaining_before": 2,
+      "baseline_seconds": 3.7600911413907507,
+      "total_with_candidate_seconds": 3.7806311891199407,
+      "marginal_seconds": 0.020540047729189936,
+      "candidate": {
+        "uav": "FY5",
+        "missile": "M3",
+        "heading_deg": 114.6965054789892,
+        "speed": 139.93431285965585,
+        "release_time": 11.625920908187826,
+        "delay": 1.0373977529502012,
+        "detonation_time": 12.663318661138028,
+        "release_position": [
+          12320.276724043622,
+          -521.9381536450508,
+          1300.0
+        ],
+        "detonation_position": [
+          12259.624032125816,
+          -390.04855537243884,
+          1294.7230705752768
+        ],
+        "intervals": [
+          [
+            12.663883863431197,
+            15.761429768041664
+          ]
+        ],
+        "individual_duration": 3.0975459046104667
+      },
+      "combined_intervals": [
+        [
+          12.663883863431224,
+          16.444515052551164
+        ]
+      ],
+      "solver_success": true,
+      "message": "Optimization terminated successfully.",
+      "seed": 20251103
+    }
+  }
+}

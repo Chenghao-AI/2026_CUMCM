@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP004",
+  "fit_band_cm1": [
+    1500.0,
+    4000.0
+  ],
+  "thickness_um": 7.4339890197015155,
+  "diagnostics": [
+    {
+      "angle_deg": 10.0,
+      "roundtrip_factor_median": 0.00271213999196848,
+      "roundtrip_factor_p95": 0.0072531013030449005,
+      "roundtrip_factor_max": 0.008561073228640024,
+      "same_parameter_reflectance_difference_median": 6.674586445487574e-06,
+      "same_parameter_reflectance_difference_p95": 6.201040267821838e-05,
+      "same_parameter_reflectance_difference_max": 0.00011464037690817053
+    },
+    {
+      "angle_deg": 15.0,
+      "roundtrip_factor_median": 0.0027106296366538984,
+      "roundtrip_factor_p95": 0.007247184950186124,
+      "roundtrip_factor_max": 0.008762280961301671,
+      "same_parameter_reflectance_difference_median": 6.67031699375098e-06,
+      "same_parameter_reflectance_difference_p95": 6.169073468610397e-05,
+      "same_parameter_reflectance_difference_max": 0.0001140553432699698
+    }
+  ],
+  "interpretation_rule": "higher orders are material only when the coherent roundtrip factor and resulting reflectance correction are non-negligible relative to measurement/model error"
+}

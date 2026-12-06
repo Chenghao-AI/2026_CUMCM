@@ -1,0 +1,273 @@
+\section{问题五：五机多弹对三枚导弹的协同策略}
+
+\subsection{目标函数与离散连续变量}
+
+对每架无人机设置至多三个弹位。令 $a_{ikj}\in\{0,1\}$ 表示无人机 $i$ 的第 $k$ 个弹位主要面向导弹 $j$ 设计，令
+\[
+\mathcal B_j=\{(i,k):a_{ikj}=1\}
+\]
+为导弹 $j$ 的任务标签集合。该标签用于生成候选和解释方案，不限制烟团的物理作用；所有已部署烟团均按式\eqref{eq:collective-margin}对每枚导弹复算。因而
+\begin{equation}
+T_j=\mu\{t:\Phi_j(t)\le0\},\qquad j=1,2,3.
+\label{eq:q5-tj}
+\end{equation}
+问题五采用两层字典序目标
+\begin{equation}
+\max_{\rm lex}\quad
+\left(F_1,F_2\right)=\left(\sum_{j=1}^{3}T_j,\ \min_{j=1,2,3}T_j\right).
+\label{eq:q5-objective}
+\end{equation}
+即只有当两个方案的 $F_1$ 在数值容差内近似相同时，才用 $F_2$ 破除平局。这样既保持总遮蔽量最大化，又显式报告最弱导弹的覆盖水平。
+
+字典序比较在实现中不把两个目标随意加权。设数值容差为 $\varepsilon_F=10^{-4}\,\mathrm s$，方案 $A$ 优于方案 $B$ 当且仅当
+\begin{equation}
+A\succ B\Longleftrightarrow
+\begin{cases}
+F_1(A)>F_1(B)+\varepsilon_F,\quad\text{或}\\
+|F_1(A)-F_1(B)|\le\varepsilon_F\ \text{且}\ F_2(A)>F_2(B).
+\end{cases}
+\label{eq:q5-lex-rule}
+\end{equation}
+因此 $F_2$ 不会以某个主观权重换取明显的总时长损失。最终方案同时报告 $(F_1,F_2)$，使总效益和最弱导弹状态都可被独立核对。
+
+除式\eqref{eq:height-constraint}和导弹到达时刻外，还必须满足
+\begin{align}
+&\sum_{j=1}^{3}a_{ikj}\le1, &&\forall i,k,
+\label{eq:q5-slot}\\
+&\sum_{k=1}^{3}\sum_{j=1}^{3}a_{ikj}\le3, &&\forall i,
+\label{eq:q5-capacity}\\
+&|r_{ik}-r_{i\ell}|\ge1, &&\forall i, k\ne\ell,
+\label{eq:q5-spacing}\\
+&\theta_{ik}=\theta_i,\quad v_{ik}=v_i, &&\forall k,j\text{ assigned to UAV }i.
+\label{eq:q5-shared}
+\end{align}
+式\eqref{eq:q5-shared}是最重要的跨导弹耦合：同一无人机即使以不同导弹作为各弹的主任务，也不能分别选择航向或速度；同时，任何烟团对非主任务导弹仍可能产生遮蔽贡献。
+
+对当前方案 $S$，候选弹 $b$ 的严格边际收益定义为三个导弹有效时长增量之和：
+\begin{equation}
+G(b\mid S)=\sum_{j=1}^{3}\left[T_j(S\cup\{b\})-T_j(S)\right].
+\label{eq:q5-marginal-gain}
+\end{equation}
+只有 $G>0$ 的弹才占用最终容量。特别地，“单独不能完全遮住圆柱”不再是删除理由：若它与其他烟团在空间上互补，仍会使 $G>0$。真正应排除的是在三枚导弹的协同裕度中均无边际改善、或有效期完全落在威胁结束后的候选。由此最终弹数是优化结果而非预先指定的 15 枚。
+
+\subsection{分层求解与同机耦合精修}
+
+直接枚举 15 个弹位的分配并同步优化全部连续变量，维度高、零目标区大。本文使用四阶段求解。
+
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=5em]
+\item \textbf{弹—导弹候选生成。}对 5 架无人机与 3 枚导弹的 15 个组合分别进行单弹搜索，记录严格时长、中心视线时长、最小几何裕度和可行参数。严格时长为零的组合不立即判死，而保留几何裕度较小者作为空间互补候选。
+\item \textbf{初始任务分配。}用单弹或同机多弹候选的并集收益构造分配权重，在每机三弹容量内选择使 $F_1$ 较大的可行分配，再按导弹分别精修投放时序。
+\item \textbf{剩余容量增广。}对每个空弹位，固定当前无人机航向和速度，只优化其投放时刻与延时；以加入前后三枚导弹协同时长的变化作为边际收益。对正收益弹重新联合调整时间链，删除最终仍为零贡献的探索弹。
+\item \textbf{同机跨导弹耦合精修。}以无人机为坐标块，固定其余无人机，同时调整该机共享的 $(\theta_i,v_i)$ 和全部已分配弹的 $(r_{ik},\delta_{ik})$。每次候选评价都按“全部烟团×全部导弹”构造逐点最小裕度，最终输出再用加密点集和连续端点求根复算。
+\end{enumerate}
+
+若第 $c$ 轮选择无人机 $i$，其坐标块写成
+\begin{equation}
+\bm z_i^{(c)}=(\theta_i,v_i,r_{i1},\delta_{i1},\ldots,r_{im_i},\delta_{im_i}),
+\end{equation}
+其中 $m_i$ 是该机当前使用的正效弹数。坐标更新为
+\begin{equation}
+\bm z_i^{(c+1)}\in\arg\max_{\bm z_i\in\mathcal Z_i}
+\left(F_1(\bm z_i,\bm z_{-i}^{(c)}),10^{-4}F_2(\bm z_i,\bm z_{-i}^{(c)})\right),
+\label{eq:q5-block}
+\end{equation}
+其中 $10^{-4}F_2$ 只在粗筛阶段提供次级排序，最终仍按字典序比较。该过程消除了“先按导弹优化、再被迫共享无人机轨迹”造成的分解偏差。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm and 10mm,
+box/.style={draw,rounded corners,align=center,minimum height=9mm,minimum width=31mm,font=\small},
+decision/.style={draw,diamond,aspect=2.25,align=center,inner sep=1.5pt,font=\small},
+arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (pairs) {15 个 UAV--导弹组合\\单弹候选与几何裕度};
+\node[box,right=of pairs] (assign) {容量约束下的\\初始任务分配};
+\node[box,right=of assign] (refine) {按导弹精修\\区间时间链};
+\node[box,below=of refine] (probe) {空弹位边际探针\\加入正收益候选};
+\node[box,left=of probe] (block) {按无人机坐标块\\联合共享轨迹与时序};
+\node[decision,left=of block] (sat) {高分辨率\\收益仍增加?};
+\node[box,below=of sat] (clean) {删除零贡献弹\\约束与容量审计};
+\node[box,right=of clean] (out) {计算 $T_1,T_2,T_3$\\填写结果工作簿};
+\draw[arr](pairs)--(assign);\draw[arr](assign)--(refine);\draw[arr](refine)--(probe);
+\draw[arr](probe)--(block);\draw[arr](block)--(sat);\draw[arr](sat)--node[left]{否}(clean);\draw[arr](clean)--(out);
+\end{tikzpicture}
+\caption{问题五候选生成、容量增广与同机耦合精修流程}
+\label{fig:q5flow}
+\end{figure}
+
+若饱和性检查仍发现正边际增益，算法回到“空弹位边际探针”阶段并重新执行后续步骤；为避免回边穿越节点，图中仅保留一次前向迭代，循环条件在此处明确说明。
+
+\subsection{最终任务分配}
+
+最终使用 10 枚具有正严格遮蔽时长的烟幕弹，分配矩阵如图\ref{fig:q5matrix}。FY1 的三枚弹全部服务 M1；FY2 的两枚弹服务 M2、一枚服务 M3；FY3 各用一枚服务 M2 和 M3；FY4、FY5 分别用一枚服务 M2、M3。其余五个弹位不写入最终结果，因为容量上限不是必须用满的数量要求。
+
+各机容量使用情况见表\ref{tab:q5-capacity-audit}。未使用的 5 个弹位经过固定共享航向下的边际探针后均未产生正的高分辨率增量；强行写入会增加策略复杂度，却不改变三个并集时长。FY2 是跨导弹耦合最强的无人机：三枚弹全部使用，但必须在同一航向和速度下同时兼顾 M2 与 M3。
+
+\begin{table}[H]
+\centering\small
+\caption{问题五各无人机的弹位容量审计}
+\label{tab:q5-capacity-audit}
+\begin{tabular}{ccccc}
+\toprule
+无人机 & 容量上限 & 正效弹数 & 剩余弹位 & 服务导弹\\ \midrule
+FY1 & 3 & 3 & 0 & M1\\
+FY2 & 3 & 3 & 0 & M2、M3\\
+FY3 & 3 & 2 & 1 & M2、M3\\
+FY4 & 3 & 1 & 2 & M2\\
+FY5 & 3 & 1 & 2 & M3\\ \midrule
+合计 & 15 & 10 & 5 & M1、M2、M3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.58\textwidth]{figures/q5-allocation-matrix.png}
+\caption{问题五正效烟幕弹的无人机—导弹分配矩阵}
+\label{fig:q5matrix}
+\end{figure}
+
+各无人机共享的航向与速度见表\ref{tab:q5-uav}。FY2、FY3 均跨导弹执行任务，但其同机所有弹严格使用同一组航向与速度，满足式\eqref{eq:q5-shared}。
+
+\begin{table}[H]
+\centering\small
+\caption{问题五各无人机的共享飞行参数与任务组成}
+\label{tab:q5-uav}
+\begin{tabular}{cccc}
+\toprule
+无人机 & 航向角/$^\circ$ & 速度/(m/s) & 正效弹任务\\ \midrule
+FY1 & 179.647100 & 139.982892 & M1, M1, M1\\
+FY2 & 293.662626 & 139.999432 & M2, M2, M3\\
+FY3 & 86.963420 & 133.390374 & M3, M2\\
+FY4 & 237.549769 & 81.515954 & M2\\
+FY5 & 112.808731 & 139.995371 & M3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{投放时序与个体窗口}
+
+表\ref{tab:q5-timing}列出 10 枚正效弹的时序和个体区间。FY1 三弹承接 M1 的连续早期窗口；M2 的四段由 FY2 两弹、FY4 和 FY3 分别承担；M3 由 FY5 提供早期窗口，FY2 延长其右端，FY3 再提供晚期独立窗口。
+
+\begin{longtable}{ccccccc}
+\caption{问题五烟幕弹投放时序与个体遮蔽区间}\label{tab:q5-timing}\\
+\toprule
+无人机/弹序 & 导弹 & 投放/s & 延时/s & 起爆/s & 个体区间/s & 时长/s\\ \midrule
+\endfirsthead
+\toprule
+无人机/弹序 & 导弹 & 投放/s & 延时/s & 起爆/s & 个体区间/s & 时长/s\\ \midrule
+\endhead
+FY1/1 & M1 & 0.000691 & 3.611532 & 3.612223 & $[5.198699,9.014233]$ & 3.815535\\
+FY1/2 & M1 & 3.678080 & 5.336154 & 9.014234 & $[9.014234,11.597628]$ & 2.583394\\
+FY1/3 & M1 & 5.561656 & 6.035422 & 11.597078 & $[11.597078,12.808469]$ & 1.211390\\
+FY2/1 & M2 & 5.760795 & 1.771281 & 7.532077 & $[9.086537,13.017002]$ & 3.930465\\
+FY2/2 & M2 & 6.862359 & 0.773818 & 7.636177 & $[13.267611,17.110698]$ & 3.843087\\
+FY2/3 & M3 & 11.436195 & 2.733332 & 14.169527 & $[15.068964,17.452607]$ & 2.383643\\
+FY3/1 & M3 & 18.662099 & 2.989513 & 21.651612 & $[21.657798,24.642587]$ & 2.984790\\
+FY3/2 & M2 & 24.316050 & 0.257354 & 24.573404 & $[28.273556,31.158058]$ & 2.884502\\
+FY4/1 & M2 & 12.248712 & 11.911520 & 24.160232 & $[24.160471,27.449030]$ & 3.288559\\
+FY5/1 & M3 & 12.457754 & 0.006552 & 12.464306 & $[12.464306,15.135900]$ & 2.671594\\
+\bottomrule
+\end{longtable}
+
+为便于复核落点，表\ref{tab:q5-points}进一步给出投放点和起爆点。所有坐标均由式\eqref{eq:release-point}--\eqref{eq:detonation-point}从表\ref{tab:q5-uav}和表\ref{tab:q5-timing}统一生成，而非独立填写。
+
+\begin{longtable}{cccc}
+\caption{问题五投放点与起爆点坐标}\label{tab:q5-points}\\
+\toprule
+无人机/任务 & 投放点 $(x,y,z)$/m & 起爆点 $(x,y,z)$/m & 起爆高度/m\\ \midrule
+\endfirsthead
+\toprule
+无人机/任务 & 投放点 $(x,y,z)$/m & 起爆点 $(x,y,z)$/m & 起爆高度/m\\ \midrule
+\endhead
+FY1/1--M1 & $(17799.903,0.001,1800.000)$ & $(17294.360,3.114,1736.045)$ & 1736.045\\
+FY1/2--M1 & $(17285.141,3.171,1800.000)$ & $(16538.185,7.772,1660.380)$ & 1660.380\\
+FY1/3--M1 & $(17021.478,4.795,1800.000)$ & $(16176.638,9.999,1621.390)$ & 1621.390\\
+FY2/1--M2 & $(12323.692,661.299,1400.000)$ & $(12423.219,434.170,1384.616)$ & 1384.616\\
+FY2/2--M2 & $(12385.588,520.047,1400.000)$ & $(12429.068,420.821,1397.064)$ & 1397.064\\
+FY2/3--M3 & $(12642.586,-66.451,1400.000)$ & $(12796.169,-416.943,1363.367)$ & 1363.367\\
+FY3/1--M3 & $(6131.869,-514.151,700.000)$ & $(6152.994,-115.938,656.178)$ & 656.178\\
+FY3/2--M2 & $(6171.821,238.973,700.000)$ & $(6173.640,273.253,699.675)$ & 699.675\\
+FY4/1--M2 & $(10464.257,1157.437,1800.000)$ & $(9943.262,338.069,1104.295)$ & 1104.295\\
+FY5/1--M3 & $(12323.917,-392.348,1300.000)$ & $(12323.561,-391.502,1300.000)$ & 1300.000\\
+\bottomrule
+\end{longtable}
+
+同机投放最小间隔出现在 FY2 的前两枚弹之间，为 $6.862359-5.760795=1.101564\,\mathrm s$；FY1 的最小间隔为 $1.883576\,\mathrm s$，FY3 为 $5.653951\,\mathrm s$。全部均严格满足 $1\,\mathrm s$ 约束。起爆高度均为正，且起爆时刻早于对应导弹到达假目标的时刻。
+
+表\ref{tab:q5-constraint-margin}进一步列出最紧约束的余量。速度上界余量最小的是 FY2，仅 $5.68\times10^{-4}\,\mathrm{m/s}$；延时下界余量最小的是 FY5 的 $0.006552\,\mathrm s$；同机间隔余量最小的是 FY2 的 $0.101564\,\mathrm s$。这些量虽然较小但均为正，终算没有依赖违反约束的舍入值。
+
+\begin{table}[H]
+\centering\small
+\caption{问题五最紧可行性约束及其余量}
+\label{tab:q5-constraint-margin}
+\begin{tabularx}{\textwidth}{lcccX}
+\toprule
+约束 & 对象 & 实际值 & 边界 & 余量解释\\ \midrule
+速度上界 & FY2 & $139.999432$ & $140\,\mathrm{m/s}$ & 低于上界 $0.000568\,\mathrm{m/s}$\\
+延时非负 & FY5/1 & $0.006552$ & $0\,\mathrm s$ & 高于下界 $0.006552\,\mathrm s$\\
+同机投放间隔 & FY2/1--2 & $1.101564$ & $1\,\mathrm s$ & 高于下界 $0.101564\,\mathrm s$\\
+起爆高度 & FY3/1 & $656.178$ & $0\,\mathrm m$ & 高于地面 $656.178\,\mathrm m$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{分导弹协同时段与判据层消融}
+
+M1 的协同有效区间为 $[5.198699,12.808469]$，时长为
+\[
+T_1=7.609770\,\mathrm s.
+\]
+M2 的协同烟团在第一时段填补了两个单云全覆盖窗口之间的空档，得到
+\begin{align}
+T_2={}&(17.110698-9.086565)+(27.547590-24.160491)\notag\\
+&+(31.158058-28.273556)\notag\\
+={}&14.295733\,\mathrm s.
+\end{align}
+M3 的 FY5 与 FY2 窗口部分相接并合并为 $[12.464306,17.452607]$，FY3 形成独立晚期窗口 $[21.657798,24.642587]$，从而
+\[
+T_3=(17.452607-12.464306)+(24.642587-21.657798)
+=7.973091\,\mathrm s.
+\]
+三枚导弹的全部有效时段见图\ref{fig:alltimelines}。
+
+为验证量词顺序与任务标签是否影响结论，依次计算三种内部口径：只使用主任务标签内烟团的单云区间并集；允许全部烟团对全部导弹作用、但仍要求单团独立全覆盖；最后采用式\eqref{eq:collective-margin}的空间协同判据。表\ref{tab:q5-union-audit}给出同一组投放参数下的逐层结果。
+
+\begin{table}[H]
+\centering\small
+\caption{问题五任务过滤、跨导弹作用与空间协同的内部消融}
+\label{tab:q5-union-audit}
+\begin{tabular}{ccccc}
+\toprule
+导弹 & 任务过滤/s & 全烟团单云并集/s & 空间协同/s & 协同增量/s\\ \midrule
+M1 & 7.609769 & 7.609769 & 7.609770 & 0.000001\\
+M2 & 13.946552 & 13.946552 & 14.295733 & 0.349181\\
+M3 & 7.973091 & 7.973091 & 7.973091 & 0.000000\\ \midrule
+合计 & 29.529412 & 29.529412 & 29.878594 & 0.349182\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M2 的 $0.349181\,\mathrm s$ 增量来自多团烟幕在同一时刻分别截断不同目标点的视线，其中原先两个单云窗口间约 $0.2506\,\mathrm s$ 的空档被协同覆盖，并且中期窗口终点略有延后。跨导弹物理作用在当前方案下没有形成新的单云全覆盖窗口，但程序仍逐团逐弹检查，不能在模型层预先删去。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\textwidth]{figures/coverage-timelines-final.png}
+\caption{五个问题的严格全遮蔽区间；问题五按导弹分别计量}
+\label{fig:alltimelines}
+\end{figure}
+
+图\ref{fig:q5ablation}只改变判定层，不改变任何投放参数：任务过滤与全烟团单云并集均给出 $29.529412\,\mathrm s$，空间协同判据给出 $29.878594\,\mathrm s$。这说明数值增加不是重新调参造成，而是修正了多烟团遮蔽的逻辑量词顺序。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.76\textwidth]{figures/q5-internal-ablation.png}
+\caption{问题五任务过滤、跨导弹作用与空间协同判据的内部消融}
+\label{fig:q5ablation}
+\end{figure}
+
+最终字典序目标为
+\begin{equation}
+\boxed{(F_1,F_2)=(29.878594,\ 7.609770)\ \mathrm s}.
+\label{eq:q5-answer}
+\end{equation}
+完整策略已写入 \texttt{result3.xlsx}。由于该问题包含离散分配和高维非光滑连续优化，式\eqref{eq:q5-answer}是经过容量探针、坐标精修和高分辨率复算的最佳已发现值，不宣称已给出全局上界。

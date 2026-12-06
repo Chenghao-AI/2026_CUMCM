@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "project": "a题",
+  "year": "2025",
+  "quality_profile": "contest-specific",
+  "current_stage": "release",
+  "created_at": "2026-09-04T01:37:58.837901+00:00",
+  "updated_at": "2026-09-04T17:12:00+00:00",
+  "stages": {
+    "intake": {
+      "status": "completed",
+      "artifacts": [
+        "input/input-manifest.csv",
+        "input/2025年A题.pdf",
+        "input/附件/result1.xlsx",
+        "input/附件/result2.xlsx",
+        "input/附件/result3.xlsx"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T01:46:15.678158+00:00"
+    },
+    "framing": {
+      "status": "completed",
+      "artifacts": [
+        "analysis/problem-brief.md",
+        "analysis/assumptions.md",
+        "analysis/model-candidates.md",
+        "analysis/solution-architecture.md"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T02:32:00+00:00"
+    },
+    "literature": {
+      "status": "completed",
+      "artifacts": [
+        "sources/literature-search-matrix.csv",
+        "sources/source-registry.csv",
+        "sources/search-log.md",
+        "analysis/literature-review.md",
+        "sources/papers/S001-smoke-jamming-strategy.pdf"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T01:46:15.678158+00:00"
+    },
+    "data": {
+      "status": "completed",
+      "artifacts": [
+        "data/data-audit.md",
+        "data/processed/result1-audit.md",
+        "data/processed/result2-audit.md",
+        "data/processed/result3-audit.md"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T02:32:00+00:00"
+    },
+    "modeling": {
+      "status": "completed",
+      "artifacts": [
+        "models/src/smoke_geometry.py",
+        "models/src/optimize_strategies.py",
+        "models/src/optimize_q5_collective.py",
+        "models/src/finalize_solutions.py",
+        "experiments/results/EXP202-final-solutions.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T17:05:00+00:00"
+    },
+    "validation": {
+      "status": "completed",
+      "artifacts": [
+        "experiments/results/EXP201-validation-summary.json",
+        "experiments/validation-report.md",
+        "state/audit-model-final.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T17:07:00+00:00"
+    },
+    "writing": {
+      "status": "completed",
+      "artifacts": [
+        "paper/main.tex",
+        "paper/main.pdf",
+        "paper/visual-qa.md",
+        "supporting/results/result1.xlsx",
+        "supporting/results/result2.xlsx",
+        "supporting/results/result3.xlsx"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T17:09:00+00:00"
+    },
+    "review": {
+      "status": "completed",
+      "artifacts": [
+        "reviews/review-20260905-final.md",
+        "state/audit-report-final.json",
+        "state/audit-submission-final.json"
+      ],
+      "blockers": [],
+      "verified_at": "2026-09-04T17:11:00+00:00"
+    },
+    "release": {
+      "status": "pending",
+      "artifacts": [
+        "paper/main.pdf",
+        "release-candidate/2025A-支撑材料.zip"
+      ],
+      "blockers": [
+        "awaiting user final approval"
+      ],
+      "verified_at": null
+    }
+  }
+}

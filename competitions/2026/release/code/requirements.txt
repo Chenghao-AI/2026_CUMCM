@@ -1,0 +1,11 @@
+# 支撑材料源代码运行依赖（Python 3.10+，开发环境为 3.12 / 3.14）
+# 安装：python -m pip install -r requirements.txt
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+openpyxl>=3.1
+
+# 仅问题四移动边界主程序 03_problem4/Q4.py 与其 Radau 复核 Q4_Radau_validation.py 需要：
+numba>=0.59
+# 其余所有程序（含问题四的非均匀收缩 program4_moisture_strain.py）均不依赖 numba。

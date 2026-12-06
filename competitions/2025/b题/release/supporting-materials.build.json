@@ -1,0 +1,196 @@
+{
+  "output": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2025\\b题\\release\\supporting-materials.zip",
+  "size_bytes": 2836399,
+  "sha256": "b314ecf0f3b0b0b5e194c65e039c30623109472650a7abacabf4ee18d620161c",
+  "manifest_updated": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2025\\b题\\supporting\\supporting-materials-manifest.csv",
+  "files": [
+    {
+      "path": "data/scripts/prepare_spectra.py",
+      "sha256": "d4e090555329d3d89d693f1ace00d70a9645d570745aa7eab490b75f0130a98e"
+    },
+    {
+      "path": "models/src/optics.py",
+      "sha256": "b5c3b43ec86d57924fef10583ae7b6fbe62b97baba50fb3bd4b4e0b205b395d3"
+    },
+    {
+      "path": "models/src/run_models.py",
+      "sha256": "fa2bec60a5e1914941366886bfac5e3eaba328f484978ec0e6a0a28635f56023"
+    },
+    {
+      "path": "models/src/validate_models.py",
+      "sha256": "761e111b56f5b7256162f3661b6407dbce856dd32e4d3f7dd0a33606992467b1"
+    },
+    {
+      "path": "models/src/seed_robustness.py",
+      "sha256": "9baaeaeb884c284417329da7a4e74f5e10ec287767fd17df5d05ff95e320fd45"
+    },
+    {
+      "path": "models/src/multibeam_diagnostics.py",
+      "sha256": "837d58fc61e9e5b2c688011de81d7200d5210005bbfccf86b265db489c7913ce"
+    },
+    {
+      "path": "models/src/partial_coherence.py",
+      "sha256": "c8690827a430e71c09952e53067f31a0a69a7ef7c691d12dad1b6fe3c4a69d0d"
+    },
+    {
+      "path": "models/src/block_holdout.py",
+      "sha256": "8d423b10327fdb589ad2ac623d9c6396eda466b8f791cdb2e6e6eef6332dbd0c"
+    },
+    {
+      "path": "models/src/dynamic_extrema.py",
+      "sha256": "748f0321313723e8dd307f4eab5a2e8e4418b3fbb313fd1cef7172193a80b416"
+    },
+    {
+      "path": "models/src/si_convergence_model.py",
+      "sha256": "f897e571b458ad7ca4f7186b32130629596cf9ad7c79d0f3ea86677f0e3c1db1"
+    },
+    {
+      "path": "models/configs/r3-default.json",
+      "sha256": "4cb3d16aa30a92be75988d2ece85ab853b48a2b69978867ace4fdfdcc8ef48cb"
+    },
+    {
+      "path": "models/requirements.txt",
+      "sha256": "7e7b4c990605a5f7fe85702bf01bae0a62800c1b9b6b73c5a882fa4d1eab4f53"
+    },
+    {
+      "path": "supporting/README.md",
+      "sha256": "0536ffabb070f4e65f73c323c2a748c3a2e195d95c7335e0be9eba51f8fb25dd"
+    },
+    {
+      "path": "supporting/requirements.txt",
+      "sha256": "60c1140f0b6c4d98f154f23d7ecdad7c76cbb96aaee353f2f549049540fcaffd"
+    },
+    {
+      "path": "supporting/reproduce.ps1",
+      "sha256": "902b70451af4e71835e58f921b6ba1ca7d1486ecf50f93c48d566116cc12768c"
+    },
+    {
+      "path": "experiments/experiment-registry.csv",
+      "sha256": "272a1cbe796fb245a2fd62de172aa7028a0f3e984f62eab6816f2d9279d32d49"
+    },
+    {
+      "path": "experiments/results/EXP001-model-results.json",
+      "sha256": "c9d29ab4bad0ee60b9ed8c014fda467e47886d63d196f9deae9512031ea8bca4"
+    },
+    {
+      "path": "experiments/results/EXP001-fit-curves.csv",
+      "sha256": "78687af9875ae683ba4c40a3cac1d3c4905846119709819c239fca187bca1e1b"
+    },
+    {
+      "path": "experiments/results/EXP002-validation-results.json",
+      "sha256": "c796a0629b25c4ed33333cc265ba1184da39731ccd0b8c7ad5092262db443b4f"
+    },
+    {
+      "path": "experiments/results/EXP002-sensitivity-table.csv",
+      "sha256": "2dcd5216429127e0b85c407d402ba34e4ba4515ad6be10436e95341c0be9447f"
+    },
+    {
+      "path": "experiments/results/EXP003-seed-robustness.json",
+      "sha256": "23b10395b438a30c8a8769260246af6cbded3d7cbd62050d40390dd6ac2da313"
+    },
+    {
+      "path": "experiments/results/EXP004-multibeam-diagnostics.json",
+      "sha256": "681684903749f0a9d1b2d4e049b33a68d826a2183d7a103f442240e931314554"
+    },
+    {
+      "path": "experiments/results/EXP005-partial-coherence.json",
+      "sha256": "8a7c8a075b6a95987c9d1a750e24df0ccb4be97c52aa83be72f188b156405001"
+    },
+    {
+      "path": "experiments/results/EXP006-block-holdout.json",
+      "sha256": "7b392d9d84f32912859d63d507af82b01de62ec3d1dbf581e3121de2e0bc8b5c"
+    },
+    {
+      "path": "experiments/results/EXP007-dynamic-extrema.json",
+      "sha256": "784385c2f5ae3e4dfd160747fd52b2ed44d77293fe012d9eedb985852036fb43"
+    },
+    {
+      "path": "experiments/results/EXP008-si-convergence.json",
+      "sha256": "57fb548d166e602392416385e12ecc20bb92f0c5f698ff1e53398c242f3f47e8"
+    },
+    {
+      "path": "experiments/results/EXP008-si-convergence-predictions.csv",
+      "sha256": "b5385b76e974d655251da51f72ce7f7244c8752ab4b8dbd484839b6f8c4cd896"
+    },
+    {
+      "path": "analysis/structural-diagnostics.md",
+      "sha256": "da7b744e24f684aa9837403d2b6ee5146e81b8bed6aa7cd4e60e4d989fac2c9a"
+    },
+    {
+      "path": "paper/claim-evidence-matrix.csv",
+      "sha256": "6f57f7109a58989ca80d4ca7bc5a780237b2ce2fe830ba47f03334eab15e3551"
+    },
+    {
+      "path": "sources/source-registry.csv",
+      "sha256": "18b37110df25798cc64a504cf745b1560bfb0cdf089d75d0071d45bf73e95729"
+    },
+    {
+      "path": "paper/2025年B题-碳化硅外延层厚度的确定.tex",
+      "sha256": "13fa796eb363b84489659acf23189ade23e3fb89081a25a604aad5c09e0233ff"
+    },
+    {
+      "path": "paper/sections/physical-derivation.tex",
+      "sha256": "b901f3e2d286c34341d1eb278832511e6e8192ed2db55853eb5d741f90a2f759"
+    },
+    {
+      "path": "paper/sections/data-details.tex",
+      "sha256": "96b53e9693332792bdb2fb8e21afe596e599861b986320b454ba3029721f5b5f"
+    },
+    {
+      "path": "paper/sections/algorithm-details.tex",
+      "sha256": "ce5ea931692468e586560a348d636c078e47f4f7ba87cca1aa6b611dfd7966a2"
+    },
+    {
+      "path": "paper/sections/multibeam-details.tex",
+      "sha256": "08c0a8333d28902c38ed41830bc855691e600e923e56b2b11af071c0ad4dc098"
+    },
+    {
+      "path": "paper/sections/result-details.tex",
+      "sha256": "ac5e9575059dac06b0ce30ae097d3ffc0b5fa1eeb91bf02c977b75d36f3eaa76"
+    },
+    {
+      "path": "paper/sections/validation-details.tex",
+      "sha256": "b88dd77591312cbfc445605cdd29fd6bc7aa3528e82dda21e060cf392f0fb110"
+    },
+    {
+      "path": "paper/sections/experiment-details.tex",
+      "sha256": "9eb929f1af09ed989b4d85db239da7c85d5c06b1eb9d3d9c64369004c3a2e981"
+    },
+    {
+      "path": "paper/scripts/build_academic_figures.py",
+      "sha256": "624813e1ac2c80e974db9ac4b5d83fefc39df168013b8dbe2e512c1c813a2dd4"
+    },
+    {
+      "path": "paper/figures-academic/fig1-raw-spectra.png",
+      "sha256": "20850f9236bad06d7b40394e4e5d8c15f52376ac6e346659a3128a5cb98f2e23"
+    },
+    {
+      "path": "paper/figures-academic/fig2-main-fits.png",
+      "sha256": "820135765578a1ee46c1fe25ce8f02123964127dfc37eac386d692286e460116"
+    },
+    {
+      "path": "paper/figures-academic/fig3-si-convergence.png",
+      "sha256": "0b24adae5829644269c056e3bb876aa543e086317b2b1815bab6e7a81b7946b7"
+    },
+    {
+      "path": "paper/figures-academic/fig4-extrema-check.png",
+      "sha256": "2e603c2a3cb6eb7cfb8e2c2a77ae51a57523d6a01720f0838a0608f7ab439a6b"
+    },
+    {
+      "path": "paper/figures-academic/fig5-sensitivity.png",
+      "sha256": "8636bc381ed5b60297eb7bb0cb5f25ab981a280ddaf5e00ae1f9e5217c98c7cc"
+    },
+    {
+      "path": "paper/figures-academic/fig6-si-solver-traces.png",
+      "sha256": "85f210f9fb4a52f5676022a43fbbe0326820bd5784c8d24021d00d5e0fbcec08"
+    },
+    {
+      "path": "paper/figures-academic/fig7-si-thickness-profile.png",
+      "sha256": "0772c1dcc25514373fba0c42b0615d4af4603990452cd973ac339fbd78499bad"
+    },
+    {
+      "path": "paper/figures-academic/fig8-si-band-rmse.png",
+      "sha256": "bd280109c6e3bdbf6b34db76888966e887b8fbf26e20e8b3fb4a2e299c9b04f5"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\usepackage[left=2.5cm,right=2.5cm,top=2.45cm,bottom=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,longtable,tabularx,array,multirow}
+\usepackage{graphicx,float,enumitem,caption,subcaption,xcolor,listings,hyperref,setspace}
+\usepackage{tikz,siunitx}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\hypersetup{hidelinks}
+\setstretch{1.25}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font=small,labelsep=quad}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{plain}
+\ctexset{
+  section={format=\centering\heiti\zihao{4},beforeskip=1.1ex,afterskip=0.8ex},
+  subsection={format=\heiti\zihao{-4},beforeskip=0.9ex,afterskip=0.5ex},
+  subsubsection={format=\heiti\zihao{5},beforeskip=0.6ex,afterskip=0.3ex}
+}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Qhead}[1]{\noindent\textbf{#1}}
+
+\title{基于视线锥全覆盖与多烟团协同判定的烟幕干扰弹投放策略}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+针对五架无人机协同投放烟幕干扰弹、延长三枚来袭导弹对真目标失视时间的问题，本文建立“解析运动学—圆柱目标视线全覆盖—多烟团空间协同—连续事件求根—离散连续优化”的统一模型。真目标不被简化为单点，而被保留为半径 $7\,\mathrm m$、高 $10\,\mathrm m$ 的实体圆柱；对每个目标点先在全部有效烟团中选取几何裕度最小者，再对目标点取最坏值，从而允许不同烟团分别截断圆柱不同部位的视线。烟团任务标签仅用于解释策略，每团烟幕均对三枚导弹复算。全部结论按同一严格口径高分辨率求根，并以固定步长积分、网格加密、判据变化和参数变化检验稳定性。
+
+\Qhead{问题一：}代入 FY1 以 $120\,\mathrm{m/s}$ 朝假目标飞行、$1.5\,\mathrm s$ 投放、$3.6\,\mathrm s$ 后起爆的固定条件，得到投放点 $(17620.000,0,1800.000)\,\mathrm m$、起爆点 $(17188.000,0,1736.453)\,\mathrm m$。起爆时刻为 $5.1\,\mathrm s$，之后云心按 $3\,\mathrm{m/s}$ 下沉；最坏视线裕度在 $t=8.047622\,\mathrm s$ 和 $9.418525\,\mathrm s$ 两次过零，区间中点仍保持严格负裕度，故对 M1 的有效遮蔽时长为 \textbf{$1.370903\,\mathrm s$}。
+
+\Qhead{问题二：}以航向角、速度、投放时刻和引信延时为四维决策变量，采用 Sobol 初始化差分进化搜索可行盆地，再以连续端点求根精修。最优已发现策略为航向 \textbf{$5.455920^\circ$}、速度 \textbf{$139.894711\,\mathrm{m/s}$}、\textbf{$0.525639\,\mathrm s$} 投放、延时 \textbf{$0.362189\,\mathrm s$}，对应起爆点 $(17923.640,11.809,1799.357)\,\mathrm m$；起爆后约 $6.37\times10^{-4}\,\mathrm s$ 即进入全覆盖，严格区间为 $[0.888465,5.476444]\,\mathrm s$，时长为 \textbf{$4.587979\,\mathrm s$}。十次固定种子局部复算均回到同一终值，说明该可行盆地具有稳定性。
+
+\Qhead{问题三：}在 FY1 航向、速度共享且相邻投放至少间隔 $1\,\mathrm s$ 的约束下，对三枚烟幕弹的投放时序与延时联合优化。共享航向为 \textbf{$179.647720^\circ$}、速度为 \textbf{$139.999777\,\mathrm{m/s}$}，相邻投放间隔为 $3.689519$ 和 $1.870995\,\mathrm s$。三枚弹均产生正边际贡献，协同判据得到的有效区间从 $5.204632\,\mathrm s$ 延续至 $12.815043\,\mathrm s$，总时长为 \textbf{$7.610412\,\mathrm s$}；完整策略已写入 \texttt{result1.xlsx}。
+
+\Qhead{问题四：}将 FY1、FY2、FY3 的单弹子问题先分别搜索，再在同一判据下进行多起点精修。三个有效窗口为 $[0.888465,5.476444]$、$[12.586086,16.577781]$ 和 $[23.057748,26.224084]\,\mathrm s$，长度分别为 $4.587979$、$3.991695$ 和 $3.166337\,\mathrm s$；窗口互不重叠，故并集恰等于个体时长之和，总遮蔽时长达到 \textbf{$11.746011\,\mathrm s$}，对应参数已写入 \texttt{result2.xlsx}。
+
+\Qhead{问题五：}采用字典序目标：先最大化 $T_1+T_2+T_3$，再在总量近似不变时提高 $\min(T_1,T_2,T_3)$。经候选生成、容量增广和同机跨导弹耦合精修，最终保留 \textbf{10 枚正效弹}。在全部烟团均对全部导弹生效、且允许多烟团空间互补的统一判据下，M1、M2、M3 分别获得 \textbf{$7.609770$、$14.295733$、$7.973091\,\mathrm s$}，总量为 \textbf{$29.878594\,\mathrm s$}，最短值为 \textbf{$7.609770\,\mathrm s$}；策略已写入 \texttt{result3.xlsx}。固定参数消融表明，M2 中由空间协同补出的有效时长约为 $0.349181\,\mathrm s$，该增量来自判定逻辑而非重复计时。
+
+本文将轨迹参数、起爆坐标、单云团窗口、分导弹并集与约束余量逐层保存；正文数值、图表和三份结果工作簿均由同一终版参数复算生成。模型不对随机优化作无证据的全局最优承诺，而以多起点稳定性、分辨率收敛、独立积分和完整约束审计限定结论的可信范围。
+
+\noindent\textbf{关键词：}烟幕遮蔽；视线几何；圆柱全覆盖；差分进化；区间并集；多目标优化
+\end{abstract}
+\clearpage
+
+\input{sections/01-problem-analysis}
+\input{sections/02-unified-model}
+\input{sections/03-question1}
+\input{sections/04-question2}
+\input{sections/05-question3}
+\input{sections/06-question4}
+\input{sections/07-question5}
+\input{sections/08-validation}
+\input{sections/09-conclusion}
+\input{sections/10-references-appendix}
+
+\end{document}

@@ -1,0 +1,419 @@
+{
+  "experiment_id": "EXP002",
+  "baseline": {
+    "SiC_phase": {
+      "SiC_10deg": {
+        "period_fft_cm1": 252.7068159999847,
+        "period_hilbert_cm1": 248.87757360397367,
+        "thickness_fft_um": 7.742862886191905,
+        "thickness_hilbert_um": 7.861994949402573,
+        "reference_index": 2.5612496949731396
+      },
+      "SiC_15deg": {
+        "period_fft_cm1": 254.74477419353298,
+        "period_hilbert_cm1": 251.44393811833697,
+        "thickness_fft_um": 7.702675361893274,
+        "thickness_hilbert_um": 7.80379240969458,
+        "reference_index": 2.5612496949731396
+      },
+      "Si_10deg": {
+        "period_fft_cm1": 426.8696216215958,
+        "period_hilbert_cm1": 429.86169666281955,
+        "thickness_fft_um": 3.4283242310895927,
+        "thickness_hilbert_um": 3.4044611992244582,
+        "reference_index": 3.421
+      },
+      "Si_15deg": {
+        "period_fft_cm1": 429.77349659861346,
+        "period_hilbert_cm1": 432.8270075238799,
+        "thickness_fft_um": 3.410544997422195,
+        "thickness_hilbert_um": 3.386484261308895,
+        "reference_index": 3.421
+      }
+    },
+    "SiC_double_beam_um": 7.4339890197015155,
+    "SiC_multibeam_um": 7.434989019701516
+  },
+  "bic_ablation": {
+    "SiC": {
+      "double_beam_ric": -138478.03406855382,
+      "multibeam_ric": -138520.57430422882,
+      "delta_multibeam_minus_double": -42.54023567499826
+    },
+    "Si": {
+      "double_beam_ric": -86767.47479818264,
+      "multibeam_ric": -88096.39473710087,
+      "delta_multibeam_minus_double": -1328.9199389182322
+    }
+  },
+  "profile_scenarios": [
+    {
+      "lane": "band",
+      "model": "double_beam",
+      "scenario": "1200-4000",
+      "thickness_um": 7.439989019701516,
+      "score": 1.810035480953449e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "band",
+      "model": "double_beam",
+      "scenario": "1500-3500",
+      "thickness_um": 7.439989019701516,
+      "score": 1.900656850763618e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "band",
+      "model": "double_beam",
+      "scenario": "1800-4000",
+      "thickness_um": 7.427989019701515,
+      "score": 1.1993998273886914e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "angle",
+      "model": "double_beam",
+      "scenario": "SiC_10deg",
+      "thickness_um": 7.460989019701516,
+      "score": 3.5634269455964807e-07,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "angle",
+      "model": "double_beam",
+      "scenario": "SiC_15deg",
+      "thickness_um": 7.400989019701515,
+      "score": 1.1027677336761794e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "band",
+      "model": "multibeam",
+      "scenario": "1200-4000",
+      "thickness_um": 7.440989019701516,
+      "score": 1.8125048273762203e-06,
+      "grid_min_um": 6.984989019701516,
+      "grid_max_um": 7.884989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "band",
+      "model": "multibeam",
+      "scenario": "1500-3500",
+      "thickness_um": 7.437989019701516,
+      "score": 1.901639693867181e-06,
+      "grid_min_um": 6.984989019701516,
+      "grid_max_um": 7.884989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "band",
+      "model": "multibeam",
+      "scenario": "1800-4000",
+      "thickness_um": 7.4259890197015155,
+      "score": 1.1973777456720305e-06,
+      "grid_min_um": 6.984989019701516,
+      "grid_max_um": 7.884989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "angle",
+      "model": "multibeam",
+      "scenario": "SiC_10deg",
+      "thickness_um": 7.458989019701516,
+      "score": 3.579855495108445e-07,
+      "grid_min_um": 6.984989019701516,
+      "grid_max_um": 7.884989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "angle",
+      "model": "multibeam",
+      "scenario": "SiC_15deg",
+      "thickness_um": 7.398989019701516,
+      "score": 1.0873212517704752e-06,
+      "grid_min_um": 6.984989019701516,
+      "grid_max_um": 7.884989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "optical_parameter",
+      "model": "double_beam",
+      "scenario": "eps_inf_x0.98",
+      "thickness_um": 7.508989019701516,
+      "score": 1.5629266118785015e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "optical_parameter",
+      "model": "double_beam",
+      "scenario": "eps_inf_x1.02",
+      "thickness_um": 7.358989019701515,
+      "score": 1.6160053564043092e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "qc",
+      "model": "double_beam",
+      "scenario": "exclude_flagged",
+      "thickness_um": 7.4339890197015155,
+      "score": 1.589215837438868e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    },
+    {
+      "lane": "qc",
+      "model": "double_beam",
+      "scenario": "include_flagged",
+      "thickness_um": 7.4339890197015155,
+      "score": 1.589215837438868e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false
+    }
+  ],
+  "jackknife_blocks": [
+    {
+      "thickness_um": 7.427989019701515,
+      "score": 1.2098533195541006e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        1500.0,
+        1812.5
+      ]
+    },
+    {
+      "thickness_um": 7.436989019701516,
+      "score": 1.389576138729185e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        1812.5,
+        2125.0
+      ]
+    },
+    {
+      "thickness_um": 7.4339890197015155,
+      "score": 1.3097273677626566e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        2125.0,
+        2437.5
+      ]
+    },
+    {
+      "thickness_um": 7.436989019701516,
+      "score": 1.603581566786691e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        2437.5,
+        2750.0
+      ]
+    },
+    {
+      "thickness_um": 7.436989019701516,
+      "score": 1.7035809078763832e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        2750.0,
+        3062.5
+      ]
+    },
+    {
+      "thickness_um": 7.436989019701516,
+      "score": 1.7940513017656824e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        3062.5,
+        3375.0
+      ]
+    },
+    {
+      "thickness_um": 7.436989019701516,
+      "score": 1.795184804207235e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        3375.0,
+        3687.5
+      ]
+    },
+    {
+      "thickness_um": 7.4339890197015155,
+      "score": 1.7757413921254094e-06,
+      "grid_min_um": 6.983989019701515,
+      "grid_max_um": 7.883989019701516,
+      "boundary_hit": false,
+      "omitted_cm1": [
+        3687.5,
+        4000.0
+      ]
+    }
+  ],
+  "jackknife_summary": {
+    "mean_um": 7.4351140197015155,
+    "standard_error_um": 0.007875000000000298,
+    "min_um": 7.427989019701515,
+    "max_um": 7.436989019701516,
+    "blocks": 8
+  },
+  "phase_index_sensitivity": [
+    {
+      "series_id": "SiC_10deg",
+      "index_factor": 0.98,
+      "thickness_fft_um": 7.90163279090889,
+      "thickness_hilbert_um": 8.023207695559824
+    },
+    {
+      "series_id": "SiC_10deg",
+      "index_factor": 1.0,
+      "thickness_fft_um": 7.742862886191905,
+      "thickness_hilbert_um": 7.861994949402573
+    },
+    {
+      "series_id": "SiC_10deg",
+      "index_factor": 1.02,
+      "thickness_fft_um": 7.590361539971852,
+      "thickness_hilbert_um": 7.707147210086758
+    },
+    {
+      "series_id": "SiC_15deg",
+      "index_factor": 0.98,
+      "thickness_fft_um": 7.861545115033767,
+      "thickness_hilbert_um": 7.964747729169851
+    },
+    {
+      "series_id": "SiC_15deg",
+      "index_factor": 1.0,
+      "thickness_fft_um": 7.702675361893274,
+      "thickness_hilbert_um": 7.80379240969458
+    },
+    {
+      "series_id": "SiC_15deg",
+      "index_factor": 1.02,
+      "thickness_fft_um": 7.550130315285474,
+      "thickness_hilbert_um": 7.649244824482336
+    }
+  ],
+  "residual_diagnostics": [
+    {
+      "sample": "SiC",
+      "model": "double_beam",
+      "series_id": "SiC_10deg",
+      "mean": 7.5708243609776e-05,
+      "rmse": 0.0015368721211899293,
+      "mae": 0.0008926581188266218,
+      "max_abs": 0.010180733524476515,
+      "lag1_autocorrelation": 0.9955676304109091
+    },
+    {
+      "sample": "SiC",
+      "model": "double_beam",
+      "series_id": "SiC_15deg",
+      "mean": 4.2913207911487445e-05,
+      "rmse": 0.0015387438963476423,
+      "mae": 0.0011920894278195178,
+      "max_abs": 0.007182042219984391,
+      "lag1_autocorrelation": 0.9951496205211845
+    },
+    {
+      "sample": "SiC",
+      "model": "multibeam",
+      "series_id": "SiC_10deg",
+      "mean": 7.239518059865983e-05,
+      "rmse": 0.0015235604462279912,
+      "mae": 0.0008725351980636068,
+      "max_abs": 0.010199768482055699,
+      "lag1_autocorrelation": 0.9954911909584301
+    },
+    {
+      "sample": "SiC",
+      "model": "multibeam",
+      "series_id": "SiC_15deg",
+      "mean": 4.269927828882579e-05,
+      "rmse": 0.0015504780787630348,
+      "mae": 0.0012051210364201644,
+      "max_abs": 0.007152344944551636,
+      "lag1_autocorrelation": 0.9952211621335308
+    },
+    {
+      "sample": "Si",
+      "model": "double_beam",
+      "series_id": "Si_10deg",
+      "mean": 0.001372520113862467,
+      "rmse": 0.021234296172131156,
+      "mae": 0.012744448309755194,
+      "max_abs": 0.09193735113201595,
+      "lag1_autocorrelation": 0.9999548318899845
+    },
+    {
+      "sample": "Si",
+      "model": "double_beam",
+      "series_id": "Si_15deg",
+      "mean": 0.0022408210229654265,
+      "rmse": 0.025242934109893075,
+      "mae": 0.015376807292366425,
+      "max_abs": 0.10361322577435333,
+      "lag1_autocorrelation": 0.9999617770598279
+    },
+    {
+      "sample": "Si",
+      "model": "multibeam",
+      "series_id": "Si_10deg",
+      "mean": 0.002061690426582653,
+      "rmse": 0.02190112316448493,
+      "mae": 0.013308597150727361,
+      "max_abs": 0.09919280778411643,
+      "lag1_autocorrelation": 0.9999543126051867
+    },
+    {
+      "sample": "Si",
+      "model": "multibeam",
+      "series_id": "Si_15deg",
+      "mean": 0.003152891459939888,
+      "rmse": 0.025632642704230605,
+      "mae": 0.015107591909048604,
+      "max_abs": 0.1106895563520135,
+      "lag1_autocorrelation": 0.9999609058430204
+    }
+  ],
+  "synthetic_recovery": {
+    "truth_um": 7.4,
+    "recovered_um": 7.397989019701516,
+    "absolute_error_um": 0.002010980298484455,
+    "noise_sd_reflectance": 0.0015,
+    "seed": 20250903
+  },
+  "multibeam_limit_test": {
+    "max_abs_difference": 0.0,
+    "expected": "approximately_zero"
+  }
+}

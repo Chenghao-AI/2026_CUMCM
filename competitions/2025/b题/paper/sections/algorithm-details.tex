@@ -1,0 +1,137 @@
+\subsubsection{Fourier 主频初值的构造}
+
+原始反射谱包含缓慢变化的基线和近周期条纹。若直接进行离散 Fourier 变换，低频基线会在零频附近形成较强能量并泄漏至厚度主频。本文先用低阶慢变函数 $g(\wn)$ 去趋势，得到
+\begin{equation}
+  y_i=R(\wn_i)-g(\wn_i),
+\end{equation}
+再乘 Hanning 窗
+\begin{equation}
+  w_i=\frac12\left[1-\cos\left(\frac{2\pi i}{N-1}\right)\right],
+  \qquad z_i=w_iy_i.
+\end{equation}
+窗口抑制有限波段截断造成的旁瓣。对近似等间距波数网格，计算
+\begin{equation}
+  Z_k=\sum_{i=0}^{N-1}z_i\exp\left(-\frac{2\pi\mathrm{i}ki}{N_f}\right),
+\end{equation}
+其中 $N_f\geq N$ 为零填充后的变换长度。排除零频邻域后，取 $|Z_k|$ 最大的频率作为条纹频率 $f_{\wn}$，再由式\eqref{eq:period}换算厚度。零填充只使离散谱峰读数更平滑，不会提高原始光谱的分辨率，故该结果只用于全局搜索初始化。
+
+常折射率 Fourier 初值在两个 SiC 角度下分别为 $7.743\unit{\mu m}$ 和 $7.703\unit{\mu m}$，量级一致但高于色散全谱值。这个偏差方向与式\eqref{eq:local-frequency}相符：当 $q+\wn q'$ 与固定参考 $q$ 不同时，平均主频对应的等效折射因子会偏离单点折射率。
+
+\subsubsection{Hilbert 连续相位估计}
+
+为降低只读取一个 Fourier 峰的离散误差，对去趋势序列构造解析信号
+\begin{equation}
+  a(\wn)=y(\wn)+\mathrm{i}\,\mathcal{H}[y](\wn)
+  =A(\wn)\exp[\mathrm{i}\varphi(\wn)],
+\end{equation}
+其中 $\mathcal{H}$ 为 Hilbert 变换，$A$ 为瞬时幅值，$\varphi$ 为包裹相位。对 $\varphi$ 解缠后，以稳健直线拟合估计其平均斜率
+\begin{equation}
+  \widehat f_{\wn}=\frac{1}{2\pi}
+  \frac{\dd\varphi}{\dd\wn}.
+\end{equation}
+为避免低幅值区域的相位跳跃主导回归，只在条纹幅值高于内部阈值的连续区段估计斜率。Hilbert 结果与 Fourier 结果共同限定厚度初始区间；二者共享同一去趋势数据，因此属于相互补充的频域估计，而不是完全独立的外部验证。
+
+\subsubsection{角度标定项的变量投影}
+
+给定物理参数 $\bm\theta$ 后，式\eqref{eq:calibration}中的 $a_j,b_j,c_j$ 对模型是线性的。令
+\begin{equation}
+  \bm X_j(\bm\theta)=
+  \begin{bmatrix}
+  R_j(\wn_1;\bm\theta)&1&x_1\\
+  \vdots&\vdots&\vdots\\
+  R_j(\wn_N;\bm\theta)&1&x_N
+  \end{bmatrix},
+  \qquad
+  \bm u_j=(a_j,b_j,c_j)^{\mathsf T},
+\end{equation}
+则在平方损失下
+\begin{equation}
+  \widehat{\bm u}_j(\bm\theta)=
+  \arg\min_{a_j>0,b_j,c_j}
+  \|\bm r_j^{\mathrm{obs}}-\bm X_j(\bm\theta)\bm u_j\|_2^2.
+  \label{eq:variable-projection}
+\end{equation}
+SiC 稳健损失采用迭代重加权最小二乘求解同一线性子问题。这样，外层非线性搜索只处理厚度和介电参数，角度标定项在每个候选点上解析或准解析地消去。变量投影减少了搜索维数，并防止比例、偏置与厚度在同一步随机漂移。
+
+为保护物理结构，标定项只允许一阶慢变。若增加高阶多项式、局部样条或逐段自由尺度，它们可能吸收真实包络，从而降低残差却削弱模型辨识。本文通过比较未经截断的分波段残差和完整包络，确认标定项没有替代 Drude 色散或 Airy 高阶项。
+
+\subsubsection{有界全局搜索与局部细化}
+
+非线性参数向量包括厚度、外延层与衬底的等离子体波数和阻尼。目标面可能因条纹级次出现多个局部极小值。本文先在物理边界内进行固定种子的全局候选搜索，保留若干低损失解；随后对每个候选进行投影坐标细化。第 $t$ 次更新某一参数时，比较正、负两个方向的试探点
+\begin{equation}
+  \theta_k^{(t)}\pm s_k^{(t)},
+\end{equation}
+若改善目标，则接受较优点；否则缩小步长。所有试探点由投影算子
+\begin{equation}
+  \Pi_{[l_k,u_k]}(x)=\min\{u_k,\max(l_k,x)\}
+\end{equation}
+限制在预设边界内。停止条件由目标改善和参数步长共同控制：当一轮坐标扫描没有产生有效改善，且所有标准化步长均降到阈值以下时停止。为检查局部解依赖，主模型至少使用三个随机种子；复杂的 Airy 模型还将双光束最优解作为显式暖启动候选。
+
+这一暖启动具有物理依据。多光束模型在高阶往返因子趋近 0 时应连续退化为双光束模型，因此其最优目标不应差于同一参数下的双光束结果。若独立随机搜索给出相反排序，优先解释为复杂模型漏解，而不是据此否定嵌套关系。将 M1 解加入 M2 候选集合后，再比较局部精修结果，能够区分“模型没有收益”和“求解器没有找到可比解”。
+
+\subsubsection{总算法流程}
+
+图\ref{fig:workflow}给出从附件到最终厚度的计算流程。图中矩形表示确定性处理或模型计算，菱形表示必须通过的物理判据。整体趋势检验位于模型选择之前：若观测的收敛、尾部或转折未被再现，算法返回介电函数、边界条件和目标函数，而不是继续输出终值。
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=6mm and 12mm,
+  block/.style={rectangle,draw=black,rounded corners=1pt,align=center,minimum width=3.2cm,minimum height=0.82cm,font=\small},
+  decision/.style={diamond,draw=black,aspect=2.2,align=center,inner sep=1pt,font=\small},
+  line/.style={-{Latex[length=2mm]},semithick}
+]
+\node[block] (input) {附件读取与质量标记\\保留原始波数网格};
+\node[block,below=of input] (feature) {去趋势与 Hanning 窗\\Fourier/Hilbert 初值};
+\node[block,below=of feature] (m1) {Lorentz--Drude 复折射率\\双角度严格双光束 M1};
+\node[decision,below=8mm of m1] (trend1) {全域相位与\\包络一致？};
+\node[block,below left=8mm and 17mm of trend1] (diagnose) {回查数据语义、介电函数、\\标定项与损失权重};
+\node[block,below right=8mm and 17mm of trend1] (m2) {M1 暖启动\\Airy / 部分相干 M2--M3};
+\node[decision,below=10mm of m2] (evidence) {信息准则、留出与\\物理量级一致？};
+\node[block,below left=8mm and 17mm of evidence] (reject) {保留简单模型\\登记复杂模型失败};
+\node[block,below right=8mm and 17mm of evidence] (validate) {频段、角度、参数、删块、\\多起点与交叉估计};
+\node[block,below=8mm of validate] (report) {确定有效数字与适用边界\\生成论文、附录和支撑材料};
+\draw[line] (input)--(feature);
+\draw[line] (feature)--(m1);
+\draw[line] (m1)--(trend1);
+\draw[line] (trend1)--node[above left,font=\scriptsize]{否}(diagnose);
+\draw[line] (diagnose.west) -- ++(-8mm,0) |- (m1.west);
+\draw[line] (trend1)--node[above right,font=\scriptsize]{是}(m2);
+\draw[line] (m2)--(evidence);
+\draw[line] (evidence)--node[above left,font=\scriptsize]{否}(reject);
+\draw[line] (evidence)--node[above right,font=\scriptsize]{是}(validate);
+\draw[line] (validate)--(report);
+\end{tikzpicture}
+}
+\caption{双角度光谱厚度反演与多光束判定流程}
+\label{fig:workflow}
+\end{figure}
+
+\subsubsection{参数边界、初始化与输出}
+
+表\ref{tab:solver-spec}说明各类参数在算法中的作用。固定材料常数与有界待估参数严格区分；角度标定项由变量投影求解，不与材料参数共同作无界随机搜索。每个实验记录配置文件、随机种子、输入、输出和摘要指标，使论文数值可从同一命令复现。
+
+\begin{table}[H]
+  \centering
+  \caption{数值求解中的参数分组与约束}
+  \label{tab:solver-spec}
+  \small
+  \begin{tabularx}{0.95\textwidth}{L{3.0cm} L{3.6cm} L{3.6cm} X}
+    \toprule
+    参数类别 & 代表参数 & 求解方式 & 约束目的 \\
+    \midrule
+    几何参数 & 厚度 $d$ & Fourier/Hilbert 初始化，有界全局搜索与剖面细化 & 避免条纹级次局部极小值 \\
+    固定材料参数 & $\nu_T,\nu_L,\Gamma_T,\Gamma_L$ & 采用核验文献数量级 & 降低厚度与介电参数共线性 \\
+    自由载流子参数 & $\nu_p,\gamma$ & 物理边界内多起点搜索 & 描述动态复折射率与吸收 \\
+    相干参数 & $\eta\in[0,1]$ & 端点与一维剖面比较 & 连接双光束和完全相干模型 \\
+    仪器标定参数 & $a_j>0,b_j,c_j$ & 每个候选物理谱上的变量投影 & 只吸收尺度与慢变偏差 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{计算复杂度与可复现性}
+
+设每条光谱有 $N$ 个点、物理参数维数为 $p$、全局候选数为 $M$。一次 Fresnel 全谱计算的复杂度为 $O(N)$，一次候选评价包含两个角度，仍为 $O(N)$；全局阶段约为 $O(MN)$，局部坐标细化约为 $O(TpN)$，其中 $T$ 为迭代轮数。变量投影只求三列设计矩阵的加权最小二乘，对总成本影响较小。所有数组运算均按波数向量化，避免逐点解释器循环。
+
+可复现性由四类信息保证：原始输入与处理后数据的哈希；固定配置中的参数边界；实验登记中的随机种子与命令；JSON/CSV 输出中的完整参数和预测曲线。论文中的保留位数不影响复现，完整浮点结果保存在实验输出中。

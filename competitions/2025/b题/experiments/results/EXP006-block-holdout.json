@@ -1,0 +1,210 @@
+{
+  "experiment_id": "EXP006",
+  "design": "five_contiguous_band_holdouts; thickness and angle-specific nuisance refit on training; optical parameters fixed from EXP001",
+  "results": [
+    {
+      "sample": "SiC",
+      "model": "double_beam",
+      "folds": [
+        {
+          "holdout_cm1": [
+            1500.0,
+            2000.0
+          ],
+          "train_thickness_um": 7.423989019701516,
+          "heldout_robust_loss": 3.888473717000012e-06
+        },
+        {
+          "holdout_cm1": [
+            2000.0,
+            2500.0
+          ],
+          "train_thickness_um": 7.4339890197015155,
+          "heldout_robust_loss": 2.5922115411384244e-06
+        },
+        {
+          "holdout_cm1": [
+            2500.0,
+            3000.0
+          ],
+          "train_thickness_um": 7.4419890197015155,
+          "heldout_robust_loss": 1.4585506060383256e-06
+        },
+        {
+          "holdout_cm1": [
+            3000.0,
+            3500.0
+          ],
+          "train_thickness_um": 7.439989019701516,
+          "heldout_robust_loss": 6.384965661817464e-07
+        },
+        {
+          "holdout_cm1": [
+            3500.0,
+            4000.0
+          ],
+          "train_thickness_um": 7.437989019701515,
+          "heldout_robust_loss": 7.141248395402507e-07
+        }
+      ],
+      "mean_heldout_robust_loss": 1.858371453979752e-06,
+      "thickness_range_um": [
+        7.423989019701516,
+        7.4419890197015155
+      ]
+    },
+    {
+      "sample": "SiC",
+      "model": "multibeam",
+      "folds": [
+        {
+          "holdout_cm1": [
+            1500.0,
+            2000.0
+          ],
+          "train_thickness_um": 7.424989019701516,
+          "heldout_robust_loss": 3.818528845312471e-06
+        },
+        {
+          "holdout_cm1": [
+            2000.0,
+            2500.0
+          ],
+          "train_thickness_um": 7.432989019701516,
+          "heldout_robust_loss": 2.583846074372306e-06
+        },
+        {
+          "holdout_cm1": [
+            2500.0,
+            3000.0
+          ],
+          "train_thickness_um": 7.436989019701516,
+          "heldout_robust_loss": 1.3179405879941825e-06
+        },
+        {
+          "holdout_cm1": [
+            3000.0,
+            3500.0
+          ],
+          "train_thickness_um": 7.438989019701516,
+          "heldout_robust_loss": 6.255127712583555e-07
+        },
+        {
+          "holdout_cm1": [
+            3500.0,
+            4000.0
+          ],
+          "train_thickness_um": 7.436989019701516,
+          "heldout_robust_loss": 7.313216320583106e-07
+        }
+      ],
+      "mean_heldout_robust_loss": 1.8154299821991253e-06,
+      "thickness_range_um": [
+        7.424989019701516,
+        7.438989019701516
+      ]
+    },
+    {
+      "sample": "Si",
+      "model": "double_beam",
+      "folds": [
+        {
+          "holdout_cm1": [
+            1500.0,
+            2000.0
+          ],
+          "train_thickness_um": 3.3979999999999997,
+          "heldout_robust_loss": 0.00031228107403647603
+        },
+        {
+          "holdout_cm1": [
+            2000.0,
+            2500.0
+          ],
+          "train_thickness_um": 3.59,
+          "heldout_robust_loss": 0.00022907211031172504
+        },
+        {
+          "holdout_cm1": [
+            2500.0,
+            3000.0
+          ],
+          "train_thickness_um": 3.574,
+          "heldout_robust_loss": 0.00015703470734079354
+        },
+        {
+          "holdout_cm1": [
+            3000.0,
+            3500.0
+          ],
+          "train_thickness_um": 3.384,
+          "heldout_robust_loss": 0.00019223954801213516
+        },
+        {
+          "holdout_cm1": [
+            3500.0,
+            4000.0
+          ],
+          "train_thickness_um": 3.386,
+          "heldout_robust_loss": 0.0002774567440003459
+        }
+      ],
+      "mean_heldout_robust_loss": 0.0002336168367402951,
+      "thickness_range_um": [
+        3.384,
+        3.59
+      ]
+    },
+    {
+      "sample": "Si",
+      "model": "multibeam",
+      "folds": [
+        {
+          "holdout_cm1": [
+            1500.0,
+            2000.0
+          ],
+          "train_thickness_um": 3.3930000000000002,
+          "heldout_robust_loss": 0.00029154446145852707
+        },
+        {
+          "holdout_cm1": [
+            2000.0,
+            2500.0
+          ],
+          "train_thickness_um": 3.399,
+          "heldout_robust_loss": 0.0001513154470360366
+        },
+        {
+          "holdout_cm1": [
+            2500.0,
+            3000.0
+          ],
+          "train_thickness_um": 3.5810000000000004,
+          "heldout_robust_loss": 0.00014192100026769953
+        },
+        {
+          "holdout_cm1": [
+            3000.0,
+            3500.0
+          ],
+          "train_thickness_um": 3.3950000000000005,
+          "heldout_robust_loss": 0.00022347959119282384
+        },
+        {
+          "holdout_cm1": [
+            3500.0,
+            4000.0
+          ],
+          "train_thickness_um": 3.4010000000000002,
+          "heldout_robust_loss": 0.00018063540515461942
+        }
+      ],
+      "mean_heldout_robust_loss": 0.00019777918102194128,
+      "thickness_range_um": [
+        3.3930000000000002,
+        3.5810000000000004
+      ]
+    }
+  ]
+}

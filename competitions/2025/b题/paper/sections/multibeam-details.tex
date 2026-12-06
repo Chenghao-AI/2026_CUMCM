@@ -1,0 +1,118 @@
+\subsubsection{Airy 公式的几何级数推导}
+
+式\eqref{eq:double}只保留界面 1--2 的第一次返回。若界面近似平行且各次往返保持相干，第 $m$ 次界面返回光相对第一次返回光多经历 $m-1$ 次层内往返，其公共比为
+\begin{equation}
+  g=-r_{10}r_{12}\exp(2\mathrm{i}\beta).
+  \label{eq:roundtrip-ratio}
+\end{equation}
+符号取决于 Fresnel 系数方向约定；利用 $r_{10}=-r_{01}$ 可与式\eqref{eq:airy}统一。除表面直接反射外，全部界面返回光之和为
+\begin{align}
+  r_{\mathrm{return}}
+  &=t_{01}t_{10}r_{12}\exp(2\mathrm{i}\beta)
+    \sum_{m=0}^{\infty}g^m \\
+  &=\frac{t_{01}t_{10}r_{12}\exp(2\mathrm{i}\beta)}{1-g},
+  \qquad |g|<1.
+\end{align}
+与 $r_{01}$ 相加，并利用无吸收界面的 Fresnel 恒等关系，可化为标准 Airy 形式。几何级数收敛条件 $|g|<1$ 同时包含界面反射和层内吸收：当每次往返的振幅衰减很快时，高阶项存在但不可见；当 $|g|$ 接近 1 时，高阶项会显著改变峰形和条纹精细度。
+
+将复相位写成
+\begin{equation}
+  \beta=\beta_r+\mathrm{i}\beta_i,
+  \qquad
+  \beta_i=2\pi\wn d\,\operatorname{Im}(\tilde n_1\cos\theta_1),
+\end{equation}
+则一次额外往返带来的吸收因子为 $\exp(-2\beta_i)$，公共比模长近似为
+\begin{equation}
+  |g|=|r_{10}r_{12}|\exp(-2\beta_i).
+  \label{eq:g-magnitude}
+\end{equation}
+式\eqref{eq:g-magnitude}使多光束“形成条件”转化为可以从拟合光学参数计算的量，而不只停留在定性表述。本文对 SiC 得到的高阶往返因子中位数为 0.00271，95\% 分位数为 0.00725，因此第二次以上返回光迅速衰减，厚度修正自然很小。
+
+\subsubsection{相干长度、平行度与仪器分辨率}
+
+几何级数描述了理想相干叠加，实际测量还受光源和仪器影响。设光源的有效光谱宽度为 $\Delta\nu$，相干长度数量级为
+\begin{equation}
+  L_c\sim\frac{c}{\Delta\nu}.
+\end{equation}
+若 $L_c$ 小于往返光程差 $2n_1d\cos\theta_1$，不同级次之间的相位关系在时间平均中消失。对 Fourier 变换红外光谱仪，相干性还与最大光程差和加窗方式相关，因此不能仅由材料反射率判断高阶条纹。
+
+若上下界面存在微小楔角 $\alpha$，光斑直径为 $D$，则光斑内厚度变化约为 $D\alpha$。对应的相位展宽为
+\begin{equation}
+  \Delta\Phi_{\mathrm{wedge}}approx4\pi\wn qD\alpha.
+\end{equation}
+当该展宽达到 $2\pi$ 数量级，不同位置的高阶条纹会相互平均。类似地，表面粗糙度导致随机相位和散射损失。本文没有光斑尺寸、楔角或粗糙度附件，故用 $\eta$ 概括这些高阶相干损失，而不把 $\eta$ 反演成某一唯一几何参数。
+
+仪器必须至少在一个自由光谱范围内提供足够采样。由式\eqref{eq:period}，相邻同类条纹间距约为
+\begin{equation}
+  \Delta\wn_{\mathrm{FSR}}\simeq\frac{1}{2dq}.
+\end{equation}
+若仪器分辨率与该间距同量级，条纹会被仪器线形平滑；若测量频段只覆盖少数周期，厚度与慢变基线的分离也会变差。本题每条谱约 7469 点并覆盖多个周期，采样本身足以支持相位估计；多光束能否识别主要由界面复反射、吸收和动态色散决定。
+
+\subsubsection{部分相干模型的统计含义}
+
+式\eqref{eq:partial}把第 $m$ 个高阶往返项乘以 $\eta^{m-1}$，等价于把公共比从 $g$ 改为 $\eta g$。因此，$\eta$ 衡量高阶级次相对于第一次返回光的平均保留程度：$\eta=0$ 时只剩第一次返回，$\eta=1$ 时保留完整几何级数。由于多种物理过程都可降低 $\eta$，其估计只能回答“数据更接近哪个端点”，不能唯一识别相干长度、粗糙度或楔角。
+
+模型比较遵循三项联合判据。第一，复杂模型必须降低带参数惩罚的信息准则；第二，连续留出波段的预测损失应改善；第三，估计的公共比和厚度变化应与物理量级一致。只满足第一项时，改善可能来自额外自由度；只满足第三项时，只能说明高阶项可能存在；三项方向一致时，才将其用于修正厚度。
+
+\subsubsection{Drude 模型的动力学来源}
+
+硅片的收敛包络来自自由载流子对介电函数实部和虚部的共同改变。对电荷量 $-e$、有效质量 $m^*$ 的载流子，在频率为 $\omega$ 的外电场下，经典运动方程为
+\begin{equation}
+  m^*\frac{\dd^2x}{\dd t^2}+m^*\gamma\frac{\dd x}{\dd t}
+  =-eE_0\exp(-\mathrm{i}\omega t).
+\end{equation}
+取稳态解 $x=x_0\exp(-\mathrm{i}\omega t)$，得到
+\begin{equation}
+  x_0=\frac{eE_0}{m^*(\omega^2+\mathrm{i}\gamma\omega)}.
+\end{equation}
+载流子数密度为 $N$ 时，极化强度 $P=-Nex$，代入 $\bm D=\varepsilon_0\varepsilon_\infty\bm E+\bm P$，可得
+\begin{equation}
+  \varepsilon(\omega)=\varepsilon_\infty-
+  \frac{\omega_p^2}{\omega^2+\mathrm{i}\gamma\omega},
+  \qquad
+  \omega_p^2=\frac{Ne^2}{\varepsilon_0m^*}.
+  \label{eq:drude-omega}
+\end{equation}
+将角频率换成光谱波数即得式\eqref{eq:si-drude}。由式\eqref{eq:drude-omega}还可写出
+\begin{equation}
+  N=\frac{\varepsilon_0m^*(2\pi c\nu_p)^2}{e^2}.
+  \label{eq:density}
+\end{equation}
+本文只用式\eqref{eq:density}检查载流子浓度数量级。因为实际有效质量、非抛物线能带及温度均会影响换算，没有 Hall 数据时不把该派生量作为题目主结果。
+
+\subsubsection{Lorentz 声子项的来源}
+
+SiC 的强红外晶格响应可由受迫阻尼振子描述。设正负离子相对位移为 $x$，回复频率为 $\omega_T$，阻尼为 $\Gamma$，则
+\begin{equation}
+  \ddot x+\Gamma\dot x+\omega_T^2x=\frac{qE}{\mu},
+\end{equation}
+其中 $\mu$ 为约化质量。稳态极化率具有
+\begin{equation}
+  \chi(\omega)\propto
+  \frac{1}{\omega_T^2-\omega^2-\mathrm{i}\Gamma\omega}
+\end{equation}
+的形式。利用纵光学与横光学声子频率之间的 Lyddane--Sachs--Teller 关系，可将介电函数整理为式\eqref{eq:ld}的分式形式，再叠加自由载流子 Drude 项。该模型在 SiC 红外反射与外延层厚度反演研究中有实验基础\cite{macmillan1998,oishi2006,yoshida2012,tang2009,li2010}。
+
+在远离声子共振的高波数区，Lorentz 项变化较慢，条纹主要用于识别厚度；接近声子区时，介电函数实部和虚部快速变化，反射率接近高值且相位导数增大，厚度、声子阻尼和标定误差更难分离。故本文把强声子区用于观察物理形态，而将 SiC 主厚度拟合限定在高波数弱吸收区，并通过替代频段检查该选择是否决定结果。
+
+\subsubsection{硅片包络收敛的机理解释}
+
+常折射率模型中，$r_{01}$、$r_{12}$ 和吸收因子几乎不随波数变化，式\eqref{eq:double-expanded}的干涉幅值也近似恒定，只能生成等幅振荡。双 Drude 模型中，外延层与高掺杂衬底的 $\tilde n_1(\wn)$、$\tilde n_2(\wn)$ 随波数以不同速度趋向各自高频极限，界面系数 $r_{12}(\wn)$ 和传播吸收随之变化。因此，条纹包络由
+\begin{equation}
+  A(\wn)\approx
+  2\lvert r_{01}^{*}t_{01}t_{10}r_{12}\rvert
+  \exp[-2\operatorname{Im}\beta(\wn)]
+  \label{eq:envelope}
+\end{equation}
+共同控制。外延层和衬底的等离子体波数相差一个数量级，使低波数界面反差较大；波数升高后自由载流子项按 $\wn^{-2}$ 衰减，复折射率差及吸收改变，振幅逐步收敛。
+
+图\ref{fig:band-rmse}给出三个模型在七个波段中的 RMSE。加入双 Drude 色散后，低波数误差首先大幅下降，说明色散负责包络主形态；在此基础上加入 Airy 高阶项后，各波段误差进一步下降或保持同量级，说明多光束负责剩余的峰形与相位细节。该顺序与式\eqref{eq:envelope}和式\eqref{eq:airy}的机制分工一致。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig8-si-band-rmse.png}
+  \caption{硅片三个嵌套模型在不同波段的均方根误差}
+  \label{fig:band-rmse}
+\end{figure}
+
+在 $450$--$1000\unit{cm^{-1}}$，即使双 Drude--Airy 已显著改善，残差仍高于高波数各段。这与连续留出中最低波数段最难预测相互印证，说明该区同时承载最强自由载流子识别信息和最大模型风险。论文因此保留全频段主拟合，并把最低波数留出表现作为参数解释的边界，而不通过截断稳健损失把它自动降权。

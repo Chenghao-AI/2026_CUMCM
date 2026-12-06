@@ -1,0 +1,29 @@
+{
+  "origin": "independent multi-start refinement prompted by internal exemplar audit",
+  "criterion": "strict full cover on deterministic cylinder grid",
+  "FY2": {
+    "seed": 20254201,
+    "duration_seconds": 3.9916951539556127,
+    "intervals": [[12.586085558699944, 16.577780712655557]],
+    "plan": {
+      "uav": "FY2", "missile": "M1",
+      "heading_deg": 309.0623279360913,
+      "speed": 139.9549066363938,
+      "release_time": 8.4860263350414,
+      "delay": 4.098877721191392
+    }
+  },
+  "FY3": {
+    "seed": 20254601,
+    "duration_seconds": 3.1663367042636352,
+    "intervals": [[23.057747647956116, 26.22408435221975]],
+    "plan": {
+      "uav": "FY3", "missile": "M1",
+      "heading_deg": 73.23621876605529,
+      "speed": 139.99833303994086,
+      "release_time": 23.044003169517282,
+      "delay": 0.01
+    }
+  },
+  "selection_note": "Selected only after independent high-resolution recomputation; no exemplar-reported value was used as an objective."
+}

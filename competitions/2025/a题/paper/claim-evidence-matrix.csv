@@ -1,0 +1,8 @@
+claim_id,subproblem,claim_text,claim_type,model_or_method,experiment_ids,figure_or_table,source_ids,support_level,uncertainty_type,internal_evidence,limitations,paper_location,status,comparison_status
+C01,Q1,固定策略严格全遮蔽时长为1.370903秒,numeric,连续事件求根,EXP001;EXP201;EXP202,问题一中间量表与时序图,S001;S005,supported,numerical-discretization,三层网格收敛且固定步长复算一致,仅适用题面理想球云,问题一,已支持,internally-triangulated
+C02,Q2,最佳已发现单弹时长为4.587979秒,numeric,Sobol初始化差分进化与连续端点精修,EXP002;EXP102;EXP201;EXP202,问题二参数表响应面与多起点图,S003;S004,partially-supported,stochastic-solver,十个固定种子均回到同一终值,无解析全局最优证书且参数存在平坦脊,问题二,部分支持,internally-triangulated
+C03,Q3,FY1三弹协同时长为7.610412秒,numeric,共享航向速度的多烟团最大最小裕度,EXP003;EXP103;EXP201;EXP202,result1与逐弹协同表,S003;S004,partially-supported,stochastic-solver,三弹均有正边际贡献且微小单云间隙由空间互补填补,全维多种子数量有限,问题三,部分支持,internally-triangulated
+C04,Q4,三机错峰并集时长为11.746011秒,numeric,三个单机子问题及可分上界审计,EXP004;EXP104;EXP204;EXP201;EXP202,result2与可加性审计表,S003;S004,partially-supported,stochastic-solver,三段互不重叠且联合值等于个体值之和,各四维子问题无解析全局证书,问题四,部分支持,internally-triangulated
+C05,Q5,十枚正效弹总遮蔽时长为29.878594秒,numeric,全部烟团对全部导弹的空间协同复算,EXP105;EXP106;EXP107;EXP203;EXP205;EXP201;EXP202,result3与判据层消融图,S003;S004,partially-supported,model-and-solver,容量约束通过且360乘11点集复算确认,混合离散连续问题无全局上界,问题五,部分支持,internal-discrepancy-resolved
+C06,Q5,Q5最短单导弹遮蔽时长为7.609770秒,numeric,字典序目标,EXP205;EXP201;EXP202,分导弹协同时段与目标汇总表,,partially-supported,objective-definition,三枚导弹均取得正覆盖且同时报告总量与最短值,总量优先并非纯最大最小目标,问题五,部分支持,internal-discrepancy-resolved
+C07,all,终层网格变化小于0.000061秒且独立积分最大差异0.008005秒,estimate,分辨率收敛与独立固定步长积分,EXP201;EXP202,验证收敛表与交叉算法表,,supported,numerical-discretization,事件求根与不使用根的固定步长算法均未漏窗,固定步长自身存在0.01秒端点量化,综合验证,已支持,internally-triangulated

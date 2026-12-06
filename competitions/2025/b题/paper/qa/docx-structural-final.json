@@ -1,0 +1,24 @@
+{
+  "docx": "C:\\Users\\24307\\Desktop\\2026_math_model\\competitions\\2025\\b题\\paper\\2025年B题-碳化硅外延层厚度的确定.docx",
+  "sections": [
+    {
+      "width_mm": 210.01,
+      "height_mm": 297.0,
+      "top_mm": 25.4,
+      "bottom_mm": 25.4,
+      "left_mm": 25.4,
+      "right_mm": 25.4
+    }
+  ],
+  "paragraphs": 191,
+  "headings": 52,
+  "tables": 16,
+  "drawings": 5,
+  "media_files": 5,
+  "drawing_descriptions": 5,
+  "core_metadata_nonempty": {},
+  "absolute_path_leak": false,
+  "identity_hits": [],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,105 @@
+\subsubsection{传播几何与相位公式的详细推导}
+
+为说明式\eqref{eq:phase}中各因子的来源，在外延层截面内建立坐标系：$z$ 轴沿界面法向，$x$ 轴沿入射面。第一束光在空气/外延层界面直接反射；第二束光折射进入外延层，在外延层/衬底界面反射后返回。设第二束光在层内单程传播距离为 $AB=d/\cos\theta_1$，往返传播距离为 $2d/\cos\theta_1$。若只计算这段路径，会得到 $2n_1d/\cos\theta_1$，但两束出射光的等相位面并不经过同一点，还必须减去空气中横向错位对应的光程。
+
+第二束光返回表面时相对第一束光的横向位移为
+\begin{equation}
+  AC=2d\tan\theta_1 .
+\end{equation}
+将第一束光的出射波面推进至通过第二束光出射点的参考面，还需扣除空气段对应的附加光程。该项为 $n_0AC\sin\theta_0$，因此两束光的几何光程差为
+\begin{align}
+  \Delta_{\mathrm{opt}}
+  &=\frac{2n_1d}{\cos\theta_1}
+    -2n_0d\tan\theta_1\sin\theta_0 \\
+  &=\frac{2d}{\cos\theta_1}
+    \left(n_1-n_0\sin\theta_0\sin\theta_1\right).
+\end{align}
+由 Snell 定律 $n_0\sin\theta_0=n_1\sin\theta_1$，上式化为
+\begin{equation}
+  \Delta_{\mathrm{opt}}=2n_1d\cos\theta_1=2dq(\wn,\theta_0).
+  \label{eq:opd-detail}
+\end{equation}
+波数 $\wn=1/\lambda_0$，故传播相位差为 $2\pi\wn\Delta_{\mathrm{opt}}=4\pi d\wn q$。若某一界面反射引入 $\pi$ 相变，则将其计入 $\phi_r$；同类极值之间该常数相位相消，所以不影响式\eqref{eq:period}的周期关系。这一推导说明，相位中出现的是法向有效折射因子 $n_1\cos\theta_1$，而不是简单的 $n_1$ 或层内几何距离。
+
+当 $n_1$ 随波数变化时，相邻极值不再严格等距。令极值级次为整数 $m$，有
+\begin{equation}
+  2d\wn_mq(\wn_m,\theta_0)+\frac{\phi_r(\wn_m)}{2\pi}=m.
+  \label{eq:order}
+\end{equation}
+对波数求导可得局部条纹频率
+\begin{equation}
+  \frac{\dd m}{\dd\wn}
+  =2d\left[q+\wn\frac{\partial q}{\partial\wn}\right]
+  +\frac{1}{2\pi}\frac{\dd\phi_r}{\dd\wn}.
+  \label{eq:local-frequency}
+\end{equation}
+式\eqref{eq:local-frequency}给出常折射率公式的误差来源：它只保留 $2dq$，忽略了色散项 $2d\wn\partial q/\partial\wn$ 和反射相位导数。Fourier 主频对应整个频段的平均局部频率，因而适合确定厚度尺度；全谱复折射率模型则显式恢复被平均掉的波数依赖。
+
+\subsubsection{Fresnel 系数的边界条件来源}
+
+Fresnel 系数由界面两侧电磁场切向分量连续得到。对 $s$ 偏振，电场垂直入射面，设入射、反射和透射电场振幅分别为 $E_i$、$E_r$、$E_t$，边界条件为
+\begin{equation}
+  E_i+E_r=E_t,
+  \qquad
+  n_i\cos\theta_i(E_i-E_r)=n_j\cos\theta_jE_t.
+\end{equation}
+消去 $E_t$ 即得
+\begin{equation}
+  r_{ij}^{s}=\frac{E_r}{E_i}
+  =\frac{\tilde n_i\cos\theta_i-\tilde n_j\cos\theta_j}
+  {\tilde n_i\cos\theta_i+\tilde n_j\cos\theta_j},
+  \qquad
+  t_{ij}^{s}=\frac{E_t}{E_i}
+  =\frac{2\tilde n_i\cos\theta_i}
+  {\tilde n_i\cos\theta_i+\tilde n_j\cos\theta_j}.
+  \label{eq:fresnel-s}
+\end{equation}
+对 $p$ 偏振，磁场垂直入射面，切向场连续条件给出
+\begin{equation}
+  r_{ij}^{p}=\frac{\tilde n_j\cos\theta_i-\tilde n_i\cos\theta_j}
+  {\tilde n_j\cos\theta_i+\tilde n_i\cos\theta_j},
+  \qquad
+  t_{ij}^{p}=\frac{2\tilde n_i\cos\theta_i}
+  {\tilde n_j\cos\theta_i+\tilde n_i\cos\theta_j}.
+  \label{eq:fresnel-p}
+\end{equation}
+对于吸收介质，$\tilde n$ 与 $\cos\theta$ 均可为复数。数值计算中由横向波矢守恒求
+\begin{equation}
+  \cos\theta_j=\sqrt{1-\left(\frac{n_0\sin\theta_0}{\tilde n_j}\right)^2},
+\end{equation}
+并选择使波在介质内部衰减而非增长的平方根支路，即满足法向传播常数的虚部非负。该支路选择是复折射率计算中不可省略的物理条件，否则会得到随深度放大的非被动解。
+
+第二束光在界面 0--1 处透射、界面 1--2 处反射、再从 1--0 透射，故其相对入射光的复振幅为
+\begin{equation}
+  \frac{E_2}{E_0}=t_{01}t_{10}r_{12}\exp(2\mathrm{i}\beta).
+\end{equation}
+与表面反射 $E_1/E_0=r_{01}$ 相加即得式\eqref{eq:double}。展开强度可进一步写成
+\begin{align}
+  R_{(2)}
+  &=|r_{01}|^2+|t_{01}t_{10}r_{12}|^2 \\
+  &\quad+2\operatorname{Re}\!\left[
+  r_{01}^{*}t_{01}t_{10}r_{12}\exp(2\mathrm{i}\beta)
+  \right].
+  \label{eq:double-expanded}
+\end{align}
+前两项构成慢变基线，第三项产生干涉条纹。条纹相位主要由 $\operatorname{Re}\beta$ 决定，包络则同时由 Fresnel 系数和 $\operatorname{Im}\beta$ 决定。这一分解为问题三的模型判断提供了直接依据：若模型能够追随相位却无法再现包络，说明传播损耗或界面复反射率的波数依赖仍被遗漏。
+
+\subsubsection{极值条件与厚度可辨识性}
+
+将式\eqref{eq:double-expanded}的干涉项记为 $A(\wn)\cos\Psi(\wn)$。若 $A$ 在一个条纹周期内变化缓慢，则极大值与极小值近似满足
+\begin{equation}
+  \Psi(\wn_m)=2\operatorname{Re}\beta(\wn_m)
+  +\arg\!\left[r_{01}^{*}t_{01}t_{10}r_{12}\right]
+  =m\pi.
+\end{equation}
+相邻同类极值的 $m$ 相差 2，而相邻异类极值的 $m$ 相差 1。本文在极值序列法中只使用同类极小值，从而避免峰、谷交替导致的半周期误判。由于反射相位会在强吸收和介电函数快速变化区显著改变，SiC 主极值分析限定在 $1500$--$4000\unit{cm^{-1}}$，而不把低波数声子区强行套入缓变条件。
+
+厚度和折射率在相位中以乘积出现，单条光谱不能完全区分二者。双角度观测将同一 $d$ 与两个不同的
+\begin{equation}
+  q_j(\wn)=\sqrt{n_1^2(\wn)-\sin^2\theta_{0,j}}
+\end{equation}
+关联，增加了几何约束；同时，文献锚定的介电函数限制了 $n_1(\wn)$ 可采用的形状。两种约束共同提高厚度可辨识性，但不能消除材料参数的系统误差，因此仍需对 $\varepsilon_\infty$ 等关键锚点作显式扰动。
+
+\subsubsection{量纲核对与近法向极限}
+
+波数单位为 $\mathrm{cm^{-1}}$，厚度进入相位时必须换算为厘米，即 $d_{\mathrm{cm}}=10^{-4}d_{\mu\mathrm{m}}$。式\eqref{eq:phase}中的 $d_{\mathrm{cm}}\wn$ 无量纲，$q$ 亦无量纲，因此相位单位为弧度。若 $\theta_0\to0$，则 $q\to n_1$，式\eqref{eq:period}退化为熟知的 $d=(2n_1\Delta\wn)^{-1}$；若 $n_1=n_2$，则 $r_{12}=0$，界面返回光消失，双光束和多光束均退化为单界面反射。这两个极限既核对了推导，也用于实现测试。
