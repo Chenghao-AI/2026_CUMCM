@@ -1,0 +1,58 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main45-verified.aux
+The style file: gbt7714-numerical.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 150 items from 100.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: reference.bib
+You've used 7 entries,
+            5374 wiz_defined-function locations,
+            1095 strings with 9430 characters,
+and the built_in function-call counts, 75209 in all, are:
+= -- 1435
+> -- 8753
+< -- 11005
++ -- 3019
+- -- 507
+* -- 480
+:= -- 10415
+add.period$ -- 25
+call.type$ -- 7
+change.case$ -- 60
+chr.to.int$ -- 2698
+cite$ -- 7
+duplicate$ -- 180
+empty$ -- 702
+format.name$ -- 242
+if$ -- 19506
+int.to.chr$ -- 1
+int.to.str$ -- 8
+missing$ -- 0
+newline$ -- 54
+num.names$ -- 21
+pop$ -- 3562
+preamble$ -- 1
+purify$ -- 7
+quote$ -- 0
+skip$ -- 8298
+stack$ -- 0
+substring$ -- 3652
+swap$ -- 7
+text.length$ -- 171
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 77
+warning$ -- 0
+while$ -- 186
+width$ -- 0
+write$ -- 123

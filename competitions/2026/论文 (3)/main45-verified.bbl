@@ -1,0 +1,65 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}
+  \def\eprint#1#2{#2}
+\else
+  \def\doi#1{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+  \let\eprint\href
+\fi
+
+\bibitem[Kim et~al.(1999)Kim, Kim, Park, and Lee]{kim1999ginseng}
+KIM M~H, KIM C~S, PARK S~J, et~al.
+\newblock Numerical study of tempering effect on hot-air drying of
+  ginseng\allowbreak[J].
+\newblock Food Engineering Progress, 1999, 3\allowbreak (1): 15-21.
+
+\bibitem[Jiang et~al.(2021)Jiang, Li, Zielinska, Liu, Gao, Wang, and
+  Zheng]{jiang2021panax}
+JIANG D, LI C, ZIELINSKA S, et~al.
+\newblock Process performance and quality attributes of temperature and
+  step-down relative humidity controlled hot air drying of {Panax notoginseng}
+  roots\allowbreak[J/OL].
+\newblock International Journal of Agricultural and Biological Engineering,
+  2021, 14\allowbreak (6): 244-257.
+\newblock DOI: \doi{10.25165/j.ijabe.20211406.6198}.
+
+\bibitem[Ferreira et~al.(2020)Ferreira, Silva, Queiroz, Figueiredo, Gomes,
+  Melo, Santos, Lima, Branco, Hamawand, and Lima]{ferreira2020cumbeba}
+FERREIRA J~P~L, SILVA W~P, QUEIROZ A~J~M, et~al.
+\newblock Description of cumbeba ({Tacinga inamoena}) waste drying at different
+  temperatures using diffusion models\allowbreak[J/OL].
+\newblock Foods, 2020, 9\allowbreak (12): 1818.
+\newblock DOI: \doi{10.3390/foods9121818}.
+
+\bibitem[Curcio et~al.(2009)Curcio and Aversa]{curcio2009transport}
+CURCIO S, AVERSA M.
+\newblock Transport phenomena and shrinkage modeling during convective drying
+  of vegetables\allowbreak[C]//\allowbreak
+Proceedings of the COMSOL Conference 2009 Milan.
+\newblock Milan, Italy, 2009.
+
+\bibitem[Curcio et~al.(2014)Curcio and Aversa]{curcio2014shrinkage}
+CURCIO S, AVERSA M.
+\newblock Influence of shrinkage on convective drying of fresh vegetables: A
+  theoretical model\allowbreak[J/OL].
+\newblock Journal of Food Engineering, 2014, 123: 36-49.
+\newblock DOI: \doi{10.1016/j.jfoodeng.2013.09.014}.
+
+\bibitem[Choi et~al.(1992)Choi, Lee, Park, Kim, and Rhee]{choi1992ginseng}
+CHOI B~M, LEE J~H, PARK S~J, et~al.
+\newblock Equilibrium moisture content of korean ginseng\allowbreak[J].
+\newblock Journal of Biosystems Engineering, 1992, 17\allowbreak (3): 247-259.
+
+\bibitem[Chilton et~al.(1934)Chilton and Colburn]{chilton1934analogy}
+CHILTON T~H, COLBURN A~P.
+\newblock Mass transfer (absorption) coefficients: Prediction from data on heat
+  transfer and fluid friction\allowbreak[J/OL].
+\newblock Industrial \& Engineering Chemistry, 1934, 26\allowbreak (11):
+  1183-1187.
+\newblock DOI: \doi{10.1021/ie50299a012}.
+
+\end{thebibliography}
